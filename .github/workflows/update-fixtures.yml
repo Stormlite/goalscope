@@ -7,7 +7,7 @@ on:
       - 'scripts/update_fixtures.py'
       - '.github/workflows/update-fixtures.yml'
   schedule:
-    - cron: "13 */6 * * *"
+    - cron: "13 11,23 * * *"
   workflow_dispatch:
 
 permissions:
