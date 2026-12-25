@@ -12,17 +12,21 @@ function renderFeed() {
   if (!rows.length) {
     const message = predictionData.status === 'awaiting_data_provider'
       ? 'Live fixtures are not connected yet. No predictions or fixtures are invented.'
-      : 'No fixtures were returned for this date.';
+      : 'No upcoming fixtures were returned for this date.';
     feed.innerHTML = '<div class="empty-state">' + message + '</div>';
     return;
   }
   feed.innerHTML = rows.map(item => {
-    const selections = (item.selections || []).filter(selection => Number.isFinite(Number(selection.probability)));
-    const markets = selections.map(selection =>
-      '<div class="selection"><span>' + escapeHtml(selection.market) + '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong></div>'
-    ).join('');
-    const state = markets ? '<div class="selections">' + markets + '</div>' : '<p class="fixture-time">Fixture confirmed · Model analysis pending</p>';
-    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(item.kickoff_utc || 'Kickoff time pending') + ' UTC</p>' + state + '</article>';
+    const markets = (item.selections || []).map(selection => {
+      const qualified = selection.qualifies === true;
+      return '<div class="selection"><span>' + escapeHtml(selection.market) +
+        (qualified ? ' <em class="qualifies">≥80% filter</em>' : '') +
+        '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong></div>';
+    }).join('');
+    const estimate = item.model_status === 'experimental_estimate'
+      ? '<p class="model-caption">Experimental Poisson estimate · λ ' + Number(item.home_expected_goals).toFixed(2) + ' – ' + Number(item.away_expected_goals).toFixed(2) + '</p>'
+      : '<p class="model-caption">' + escapeHtml(item.model_note || 'Model estimate withheld') + '</p>';
+    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(item.kickoff_utc || 'Kickoff time pending') + ' UTC</p>' + estimate + (markets ? '<div class="selections">' + markets + '</div>' : '') + '</article>';
   }).join('');
 }
 document.querySelectorAll('.tab').forEach(button => {
@@ -37,7 +41,9 @@ fetch('./data/predictions.json', { cache: 'no-store' })
   .then(response => { if (!response.ok) throw new Error('Feed unavailable'); return response.json(); })
   .then(data => {
     predictionData = data;
-    if (meta) meta.textContent = data.generated_at ? 'Last updated: ' + data.generated_at + ' UTC · ' + (data.fixtures || []).length + ' fixtures' : 'Data feed: awaiting provider connection';
+    if (meta) meta.textContent = data.generated_at
+      ? 'Updated ' + data.generated_at + ' UTC · ' + (data.fixture_count ?? (data.fixtures || []).length) + ' upcoming fixtures · ' + (data.modeled_fixture_count ?? 0) + ' modeled'
+      : 'Data feed: awaiting provider connection';
     renderFeed();
   })
   .catch(() => {
