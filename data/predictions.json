@@ -1,944 +1,16 @@
 {
-  "generated_at": "2026-12-25T23:35:34+00:00",
+  "generated_at": "2026-12-25T23:39:37+00:00",
   "timezone": "UTC",
   "provider": "API-Football",
-  "status": "fixtures_only",
+  "status": "experimental_model",
+  "model_version": "poisson-home-away-v0.1-experimental",
+  "selection_threshold_percent": 80.0,
+  "fixture_count": 307,
+  "modeled_fixture_count": 0,
+  "qualified_market_count": 0,
+  "league_standings_requests": 0,
+  "league_standings_limit": 45,
   "fixtures": [
-    {
-      "id": 1647261,
-      "day": "today",
-      "competition": "Senior Shield",
-      "country": "Hong-Kong",
-      "home_team": "Wofoo Tai Po",
-      "away_team": "Eastern",
-      "kickoff_utc": "2026-12-25 07:00:00",
-      "status": "PEN",
-      "selections": []
-    },
-    {
-      "id": 1640150,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Bangladesh",
-      "home_team": "PWD Sports Club",
-      "away_team": "Bashundhara Kings",
-      "kickoff_utc": "2026-12-25 08:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1640153,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Bangladesh",
-      "home_team": "Mohammedan Dhaka",
-      "away_team": "Chattogram",
-      "kickoff_utc": "2026-12-25 08:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1640149,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Bangladesh",
-      "home_team": "Dhaka Wanderers",
-      "away_team": "Bangladesh Police",
-      "kickoff_utc": "2026-12-25 08:45:00",
-      "status": "NS",
-      "selections": []
-    },
-    {
-      "id": 1621440,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Maccabi K. Ata Bialik",
-      "away_team": "Beitar Nahariya",
-      "kickoff_utc": "2026-12-25 09:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621723,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Hapoel Marmorek",
-      "away_team": "FC Jerusalem",
-      "kickoff_utc": "2026-12-25 10:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621726,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Nordia Jerusalem",
-      "away_team": "Hapoel Sderot",
-      "kickoff_utc": "2026-12-25 10:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1630489,
-      "day": "today",
-      "competition": "Birinci Dasta",
-      "country": "Azerbaijan",
-      "home_team": "Zaqatala",
-      "away_team": "Şahdağ",
-      "kickoff_utc": "2026-12-25 10:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621436,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Hapoel Migdal HaEmek",
-      "away_team": "Tira",
-      "kickoff_utc": "2026-12-25 10:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621728,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Shimshon Tel Aviv",
-      "away_team": "Hapoel Herzliya",
-      "kickoff_utc": "2026-12-25 10:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1628911,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Holon Yermiyahu",
-      "away_team": "Ironi Beit Shemesh",
-      "kickoff_utc": "2026-12-25 10:40:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621439,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Maccabi Nujeidat Ahmed",
-      "away_team": "Hapoel Ironi Karmiel",
-      "kickoff_utc": "2026-12-25 11:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621906,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Hapoel Ihud Bnei Jatt",
-      "away_team": "Ironi Baka El Garbiya",
-      "kickoff_utc": "2026-12-25 11:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1628081,
-      "day": "today",
-      "competition": "Iraqi League",
-      "country": "Iraq",
-      "home_team": "Al Shorta",
-      "away_team": "Al Quwa Al Jawiya",
-      "kickoff_utc": "2026-12-25 11:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1649626,
-      "day": "today",
-      "competition": "Persian Gulf Pro League",
-      "country": "Iran",
-      "home_team": "Nassaji Mazandaran",
-      "away_team": "Sanat Naft",
-      "kickoff_utc": "2026-12-25 11:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634515,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Al Sahel",
-      "away_team": "Al Qalah",
-      "kickoff_utc": "2026-12-25 11:55:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1602790,
-      "day": "today",
-      "competition": "Thai League 2",
-      "country": "Thailand",
-      "home_team": "Chainat",
-      "away_team": "Police Tero",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1621434,
-      "day": "today",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Hapoel Bnei Musmus",
-      "away_team": "Tzeirey Tamra",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634517,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Al Nairyah",
-      "away_team": "Arar",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1645734,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Syria",
-      "home_team": "Al Ittihad",
-      "away_team": "Damascus Al-Ahli",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1645735,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Syria",
-      "home_team": "Al Karama",
-      "away_team": "Shorta",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1645736,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Syria",
-      "home_team": "Al Nawaeir",
-      "away_team": "Foutoua",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1645737,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Syria",
-      "home_team": "Al Wahda",
-      "away_team": "Horriya",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1645738,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Syria",
-      "home_team": "Hottin",
-      "away_team": "Al Taliya",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1648063,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Hapoel Katamon",
-      "away_team": "Hapoel Haifa",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1648064,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Hapoel Kfar Shalem",
-      "away_team": "Hapoel Afula",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "AET",
-      "selections": []
-    },
-    {
-      "id": 1648066,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Hapoel Rishon LeZion",
-      "away_team": "Hapoel Petah Tikva",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "ABD",
-      "selections": []
-    },
-    {
-      "id": 1648067,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Ironi Modi'in",
-      "away_team": "Hapoel Ramat Gan",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1648069,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Kiryat Yam SC",
-      "away_team": "Ironi Kiryat Shmona",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "PEN",
-      "selections": []
-    },
-    {
-      "id": 1648073,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Kafr Qasim",
-      "away_team": "Maccabi Petah Tikva",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1648074,
-      "day": "today",
-      "competition": "State Cup",
-      "country": "Israel",
-      "home_team": "Maccabi Netanya",
-      "away_team": "Hapoel Kfar Saba",
-      "kickoff_utc": "2026-12-25 12:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634518,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Al Baten",
-      "away_team": "Al Gottah",
-      "kickoff_utc": "2026-12-25 12:10:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1633941,
-      "day": "today",
-      "competition": "V.League 1",
-      "country": "Vietnam",
-      "home_team": "Công An Nhân Dân",
-      "away_team": "Bắc Ninh",
-      "kickoff_utc": "2026-12-25 12:15:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1594955,
-      "day": "today",
-      "competition": "Second League",
-      "country": "Egypt",
-      "home_team": "El Seka El Hadid",
-      "away_team": "Pharco",
-      "kickoff_utc": "2026-12-25 12:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1594956,
-      "day": "today",
-      "competition": "Second League",
-      "country": "Egypt",
-      "home_team": "Dayrout",
-      "away_team": "Tersana",
-      "kickoff_utc": "2026-12-25 12:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1594957,
-      "day": "today",
-      "competition": "Second League",
-      "country": "Egypt",
-      "home_team": "Proxy",
-      "away_team": "El Dakhleya",
-      "kickoff_utc": "2026-12-25 12:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1595155,
-      "day": "today",
-      "competition": "Second League",
-      "country": "Egypt",
-      "home_team": "Mega Sport",
-      "away_team": "El Mansura",
-      "kickoff_utc": "2026-12-25 12:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1628084,
-      "day": "today",
-      "competition": "Iraqi League",
-      "country": "Iraq",
-      "home_team": "Ghaz Al Shamal",
-      "away_team": "Naft",
-      "kickoff_utc": "2026-12-25 12:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634521,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Hetten FC",
-      "away_team": "Al Qwarah",
-      "kickoff_utc": "2026-12-25 12:35:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634519,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Al-Ain",
-      "away_team": "Al-Wajj",
-      "kickoff_utc": "2026-12-25 12:40:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1644319,
-      "day": "today",
-      "competition": "Division 1",
-      "country": "United-Arab-Emirates",
-      "home_team": "Emirates Club",
-      "away_team": "Dibba Al Hisn",
-      "kickoff_utc": "2026-12-25 12:45:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1649627,
-      "day": "today",
-      "competition": "Persian Gulf Pro League",
-      "country": "Iran",
-      "home_team": "Persepolis FC",
-      "away_team": "Chadormalu SC",
-      "kickoff_utc": "2026-12-25 12:45:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1654617,
-      "day": "today",
-      "competition": "Sultan Cup",
-      "country": "Oman",
-      "home_team": "Al-Shabab",
-      "away_team": "Mjees",
-      "kickoff_utc": "2026-12-25 12:45:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1643086,
-      "day": "today",
-      "competition": "Pro League",
-      "country": "United-Arab-Emirates",
-      "home_team": "Al-Jazira",
-      "away_team": "Al-Dhafra",
-      "kickoff_utc": "2026-12-25 12:50:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1643153,
-      "day": "today",
-      "competition": "Pro League U23",
-      "country": "United-Arab-Emirates",
-      "home_team": "Khorfakkan U23",
-      "away_team": "Al Nasr U23",
-      "kickoff_utc": "2026-12-25 12:50:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1643157,
-      "day": "today",
-      "competition": "Pro League U23",
-      "country": "United-Arab-Emirates",
-      "home_team": "Al Ain U23",
-      "away_team": "Al Sharjah U23",
-      "kickoff_utc": "2026-12-25 12:50:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1644320,
-      "day": "today",
-      "competition": "Division 1",
-      "country": "United-Arab-Emirates",
-      "home_team": "Al Arabi",
-      "away_team": "Forte Virtus",
-      "kickoff_utc": "2026-12-25 12:50:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1600800,
-      "day": "today",
-      "competition": "Ligi kuu Bara",
-      "country": "Tanzania",
-      "home_team": "Singida Black Stars",
-      "away_team": "Tabora United",
-      "kickoff_utc": "2026-12-25 13:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1607500,
-      "day": "today",
-      "competition": "Ligue 1",
-      "country": "Tunisia",
-      "home_team": "CA Bizertin",
-      "away_team": "Progrès Sakiet Eddaïer",
-      "kickoff_utc": "2026-12-25 13:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1607505,
-      "day": "today",
-      "competition": "Ligue 1",
-      "country": "Tunisia",
-      "home_team": "Stade Tunisien",
-      "away_team": "Jeunesse Sportive Omrane",
-      "kickoff_utc": "2026-12-25 13:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1628083,
-      "day": "today",
-      "competition": "Iraqi League",
-      "country": "Iraq",
-      "home_team": "Al Zawra'a",
-      "away_team": "Al-Karma",
-      "kickoff_utc": "2026-12-25 13:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1649327,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Libya",
-      "home_team": "Al Watan",
-      "away_team": "Al-Magd",
-      "kickoff_utc": "2026-12-25 13:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1649332,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Libya",
-      "home_team": "Al-Sharara",
-      "away_team": "Al-Nasr",
-      "kickoff_utc": "2026-12-25 13:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1649628,
-      "day": "today",
-      "competition": "Persian Gulf Pro League",
-      "country": "Iran",
-      "home_team": "Foolad FC",
-      "away_team": "Gol Gohar",
-      "kickoff_utc": "2026-12-25 13:30:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1649646,
-      "day": "today",
-      "competition": "League",
-      "country": "Jordan",
-      "home_team": "Al Ramtha",
-      "away_team": "Al Wihdat",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659786,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "USM Annaba",
-      "away_team": "MSP Batna",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659787,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "CA Batna",
-      "away_team": "CR Béni Thour",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659788,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "JS Jijel",
-      "away_team": "MO Bejaia",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659789,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "GC Mascara",
-      "away_team": "Taghit",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659791,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Hussein Dey",
-      "away_team": "ASM Oran",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659792,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Khroub",
-      "away_team": "Nrb Beni Oulbene",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659793,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Koléa",
-      "away_team": "Tiaret",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659794,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Mostaganem",
-      "away_team": "RC Arba",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659795,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Paradou AC",
-      "away_team": "NC Magra",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659796,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Sidi Benali",
-      "away_team": "RC Kouba",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659797,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "JSM Skikda",
-      "away_team": "MO Constantine",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659798,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Teleghma",
-      "away_team": "IRB Nezla",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659799,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "WA Tlemcen",
-      "away_team": "WA Mostaganem",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659800,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "US Chaouia",
-      "away_team": "Azazga",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1659801,
-      "day": "today",
-      "competition": "Ligue 2",
-      "country": "Algeria",
-      "home_team": "Blida",
-      "away_team": "El Bayadh",
-      "kickoff_utc": "2026-12-25 14:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1602244,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Ghana",
-      "home_team": "Port City",
-      "away_team": "Swedru All Blacks",
-      "kickoff_utc": "2026-12-25 15:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1628080,
-      "day": "today",
-      "competition": "Iraqi League",
-      "country": "Iraq",
-      "home_team": "Al Minaa Basra",
-      "away_team": "Al-Jolan SC",
-      "kickoff_utc": "2026-12-25 15:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1631068,
-      "day": "today",
-      "competition": "Division One League",
-      "country": "Ghana",
-      "home_team": "Attram de Visser",
-      "away_team": "Home Stars",
-      "kickoff_utc": "2026-12-25 15:00:00",
-      "status": "NS",
-      "selections": []
-    },
-    {
-      "id": 1649328,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Libya",
-      "home_team": "Assabah SC",
-      "away_team": "Al-Ittihad",
-      "kickoff_utc": "2026-12-25 15:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1651273,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Bahrain",
-      "home_team": "Al Ittifaq Maqaba",
-      "away_team": "A'Ali",
-      "kickoff_utc": "2026-12-25 15:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1651274,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Bahrain",
-      "home_team": "Manama",
-      "away_team": "Al Najma",
-      "kickoff_utc": "2026-12-25 15:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1643087,
-      "day": "today",
-      "competition": "Pro League",
-      "country": "United-Arab-Emirates",
-      "home_team": "Shabab Al Ahli Dubai",
-      "away_team": "Al Wahda FC",
-      "kickoff_utc": "2026-12-25 15:35:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634516,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Mudhar Club",
-      "away_team": "Afif",
-      "kickoff_utc": "2026-12-25 15:40:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1654618,
-      "day": "today",
-      "competition": "Sultan Cup",
-      "country": "Oman",
-      "home_team": "Al Nasr",
-      "away_team": "Fanja",
-      "kickoff_utc": "2026-12-25 15:45:00",
-      "status": "PEN",
-      "selections": []
-    },
-    {
-      "id": 1649331,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Libya",
-      "home_team": "Al Ahli Benghazi",
-      "away_team": "Al Sadaqa",
-      "kickoff_utc": "2026-12-25 16:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1657502,
-      "day": "today",
-      "competition": "Botola Pro",
-      "country": "Morocco",
-      "home_team": "Kawkab Marrakech",
-      "away_team": "FUS Rabat",
-      "kickoff_utc": "2026-12-25 16:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1634520,
-      "day": "today",
-      "competition": "Division 2",
-      "country": "Saudi-Arabia",
-      "home_team": "Baish",
-      "away_team": "Al Safa",
-      "kickoff_utc": "2026-12-25 16:20:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1611466,
-      "day": "today",
-      "competition": "Ligue 1",
-      "country": "Algeria",
-      "home_team": "USM Alger",
-      "away_team": "MC Alger",
-      "kickoff_utc": "2026-12-25 17:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1660713,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Mauritania",
-      "home_team": "AC Douane",
-      "away_team": "Police",
-      "kickoff_utc": "2026-12-25 17:00:00",
-      "status": "FT",
-      "selections": []
-    },
-    {
-      "id": 1660714,
-      "day": "today",
-      "competition": "Premier League",
-      "country": "Mauritania",
-      "home_team": "Gendrim",
-      "away_team": "Nouakchott King's",
-      "kickoff_utc": "2026-12-25 19:50:00",
-      "status": "FT",
-      "selections": []
-    },
     {
       "id": 1647355,
       "day": "tomorrow",
@@ -948,7 +20,9 @@
       "away_team": "Kowloon City",
       "kickoff_utc": "2026-12-26 07:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1610688,
@@ -959,7 +33,9 @@
       "away_team": "Dangkor Senchey",
       "kickoff_utc": "2026-12-26 08:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1622898,
@@ -970,7 +46,9 @@
       "away_team": "Persebaya Surabaya",
       "kickoff_utc": "2026-12-26 08:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1622899,
@@ -981,7 +59,9 @@
       "away_team": "Dewa United",
       "kickoff_utc": "2026-12-26 08:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1640151,
@@ -992,7 +72,9 @@
       "away_team": "Abahani",
       "kickoff_utc": "2026-12-26 08:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1640152,
@@ -1003,7 +85,9 @@
       "away_team": "Brothers Union",
       "kickoff_utc": "2026-12-26 08:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1640154,
@@ -1014,7 +98,9 @@
       "away_team": "Fortis",
       "kickoff_utc": "2026-12-26 08:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1593726,
@@ -1025,7 +111,9 @@
       "away_team": "Newcastle Jets",
       "kickoff_utc": "2026-12-26 08:40:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580832,
@@ -1036,7 +124,9 @@
       "away_team": "Cardiff Draconians",
       "kickoff_utc": "2026-12-26 11:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1598126,
@@ -1047,7 +137,9 @@
       "away_team": "Bangkok United",
       "kickoff_utc": "2026-12-26 11:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1602791,
@@ -1058,7 +150,9 @@
       "away_team": "Chiangmai United",
       "kickoff_utc": "2026-12-26 11:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1610689,
@@ -1069,7 +163,9 @@
       "away_team": "Svay Rieng",
       "kickoff_utc": "2026-12-26 11:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1598125,
@@ -1080,7 +176,9 @@
       "away_team": "Ayutthaya FC",
       "kickoff_utc": "2026-12-26 11:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1602792,
@@ -1091,7 +189,9 @@
       "away_team": "Nong Bua Pitchaya",
       "kickoff_utc": "2026-12-26 11:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576044,
@@ -1102,7 +202,9 @@
       "away_team": "Penybont",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1598124,
@@ -1113,7 +215,9 @@
       "away_team": "Uthai Thani",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1602793,
@@ -1124,7 +228,9 @@
       "away_team": "Chanthaburi",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1622900,
@@ -1135,7 +241,9 @@
       "away_team": "Isenmulang Kalteng",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1622901,
@@ -1146,7 +254,9 @@
       "away_team": "PSM Makassar",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1622902,
@@ -1157,7 +267,9 @@
       "away_team": "Persija",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1629460,
@@ -1168,7 +280,9 @@
       "away_team": "Corum U19",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1634522,
@@ -1179,7 +293,9 @@
       "away_team": "Al Shoalah",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1641400,
@@ -1190,7 +306,9 @@
       "away_team": "Welwalo Adigrat Uni",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1645733,
@@ -1201,7 +319,9 @@
       "away_team": "Tishreen",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1645739,
@@ -1212,7 +332,9 @@
       "away_team": "Homs Al Fidaa",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1646242,
@@ -1223,7 +345,9 @@
       "away_team": "Maniema Union",
       "kickoff_utc": "2026-12-26 12:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1633969,
@@ -1234,7 +358,9 @@
       "away_team": "Bình Phước",
       "kickoff_utc": "2026-12-26 12:15:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1634523,
@@ -1245,7 +371,9 @@
       "away_team": "Al-Kawkab",
       "kickoff_utc": "2026-12-26 12:20:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1634524,
@@ -1256,7 +384,9 @@
       "away_team": "Al Rawdhah",
       "kickoff_utc": "2026-12-26 12:25:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1634525,
@@ -1267,7 +397,9 @@
       "away_team": "Jubbah",
       "kickoff_utc": "2026-12-26 12:25:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557527,
@@ -1278,7 +410,9 @@
       "away_team": "Leeds",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1558717,
@@ -1289,7 +423,9 @@
       "away_team": "Charleroi",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563348,
@@ -1300,7 +436,9 @@
       "away_team": "Burnley",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563355,
@@ -1311,7 +449,9 @@
       "away_team": "Middlesbrough",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585413,
@@ -1322,7 +462,9 @@
       "away_team": "Woking",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585416,
@@ -1333,7 +475,9 @@
       "away_team": "Worthing",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587974,
@@ -1344,7 +488,9 @@
       "away_team": "South Shields",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1598127,
@@ -1355,7 +501,9 @@
       "away_team": "Rayong FC",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1602794,
@@ -1366,7 +514,9 @@
       "away_team": "Mahasarakham United",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628422,
@@ -1377,7 +527,9 @@
       "away_team": "FK Kukesi",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628423,
@@ -1388,7 +540,9 @@
       "away_team": "Iliria Fushë-Krujë",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628424,
@@ -1399,7 +553,9 @@
       "away_team": "Korabi Peshkopi",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628426,
@@ -1410,7 +566,9 @@
       "away_team": "Besëlidhja Lezhë",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628427,
@@ -1421,7 +579,9 @@
       "away_team": "Pogradeci",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1641398,
@@ -1432,7 +592,9 @@
       "away_team": "Hadiya Hosaena",
       "kickoff_utc": "2026-12-26 12:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1634527,
@@ -1443,7 +605,9 @@
       "away_team": "Al Sharq",
       "kickoff_utc": "2026-12-26 12:40:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576051,
@@ -1454,7 +618,9 @@
       "away_team": "Briton Ferry",
       "kickoff_utc": "2026-12-26 12:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1644321,
@@ -1465,7 +631,9 @@
       "away_team": "Palm City",
       "kickoff_utc": "2026-12-26 12:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1644322,
@@ -1476,7 +644,9 @@
       "away_team": "Al Bataeh",
       "kickoff_utc": "2026-12-26 12:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1654619,
@@ -1487,7 +657,9 @@
       "away_team": "Al Seeb",
       "kickoff_utc": "2026-12-26 12:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1634528,
@@ -1498,7 +670,9 @@
       "away_team": "Qilwah",
       "kickoff_utc": "2026-12-26 12:50:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1643155,
@@ -1509,7 +683,9 @@
       "away_team": "Al Jazira U23",
       "kickoff_utc": "2026-12-26 12:50:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1643156,
@@ -1520,7 +696,9 @@
       "away_team": "Shabab Al-Ahli Dubai U23",
       "kickoff_utc": "2026-12-26 12:50:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580591,
@@ -1531,7 +709,9 @@
       "away_team": "Ruthin Town",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587969,
@@ -1542,7 +722,9 @@
       "away_team": "Oxford City",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588523,
@@ -1553,7 +735,9 @@
       "away_team": "Dagenham & Redbridge",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588525,
@@ -1564,7 +748,9 @@
       "away_team": "Dover",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588527,
@@ -1575,7 +761,9 @@
       "away_team": "Billericay Town",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596614,
@@ -1586,7 +774,9 @@
       "away_team": "Workington",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597069,
@@ -1597,7 +787,9 @@
       "away_team": "Leighton Town",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597072,
@@ -1608,7 +800,9 @@
       "away_team": "Leiston",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597531,
@@ -1619,7 +813,9 @@
       "away_team": "Bracknell Town",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597535,
@@ -1630,7 +826,9 @@
       "away_team": "Hanwell Town",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1607499,
@@ -1641,7 +839,9 @@
       "away_team": "ES Tunis",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1607503,
@@ -1652,18 +852,9 @@
       "away_team": "AS Marsa",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
-    },
-    {
-      "id": 1621433,
-      "day": "tomorrow",
-      "competition": "Liga Alef",
-      "country": "Israel",
-      "home_team": "Hapoel Ironi Arraba",
-      "away_team": "Tzeirei Umm al-Fahm",
-      "kickoff_utc": "2026-12-26 13:00:00",
-      "status": "CANC",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1630487,
@@ -1674,7 +865,9 @@
       "away_team": "Şimal",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1630611,
@@ -1685,7 +878,9 @@
       "away_team": "Red Arrows",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1630697,
@@ -1696,7 +891,9 @@
       "away_team": "NAPSA Stars",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1630704,
@@ -1707,7 +904,9 @@
       "away_team": "Man Utd Zambia Academy",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1632588,
@@ -1718,7 +917,9 @@
       "away_team": "Etincelles",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1632589,
@@ -1729,7 +930,9 @@
       "away_team": "Marines",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1632590,
@@ -1740,7 +943,9 @@
       "away_team": "APR",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1632591,
@@ -1751,7 +956,9 @@
       "away_team": "Al Hilal Omdurman",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1639160,
@@ -1762,7 +969,9 @@
       "away_team": "Al-Rayyan SC",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1639163,
@@ -1773,7 +982,9 @@
       "away_team": "Al-Duhail SC",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1641396,
@@ -1784,7 +995,9 @@
       "away_team": "Mebrat Hayl",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1641397,
@@ -1795,7 +1008,9 @@
       "away_team": "Ethiopia Bunna",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1646249,
@@ -1806,7 +1021,9 @@
       "away_team": "Anges Verts",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1648075,
@@ -1817,7 +1034,9 @@
       "away_team": "Hapoel Beer Sheva",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649756,
@@ -1828,7 +1047,9 @@
       "away_team": "Étoile du Congo",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1651517,
@@ -1839,7 +1060,9 @@
       "away_team": "EM Mahdia",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1659790,
@@ -1850,7 +1073,9 @@
       "away_team": "MC Saida",
       "kickoff_utc": "2026-12-26 13:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649324,
@@ -1861,7 +1086,9 @@
       "away_team": "Al Shomooa SC",
       "kickoff_utc": "2026-12-26 13:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649326,
@@ -1872,7 +1099,9 @@
       "away_team": "Al Malaab El Libby",
       "kickoff_utc": "2026-12-26 13:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649330,
@@ -1883,7 +1112,9 @@
       "away_team": "Al Hilal",
       "kickoff_utc": "2026-12-26 13:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564975,
@@ -1894,7 +1125,9 @@
       "away_team": "Moyola Park",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580592,
@@ -1905,7 +1138,9 @@
       "away_team": "Llanuwchllyn",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580593,
@@ -1916,7 +1151,9 @@
       "away_team": "Gresford Athletic",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580594,
@@ -1927,7 +1164,9 @@
       "away_team": "Mold Alexandra",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580595,
@@ -1938,7 +1177,9 @@
       "away_team": "Guilsfield",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580596,
@@ -1949,7 +1190,9 @@
       "away_team": "Bangor City 1876 FC",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580831,
@@ -1960,7 +1203,9 @@
       "away_team": "Baglan Dragons",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580833,
@@ -1971,7 +1216,9 @@
       "away_team": "Pontardawe Town",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580834,
@@ -1982,7 +1229,9 @@
       "away_team": "Swansea University",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580835,
@@ -1993,7 +1242,9 @@
       "away_team": "Pontypridd Town",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580836,
@@ -2004,7 +1255,9 @@
       "away_team": "Newport City",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580837,
@@ -2015,7 +1268,9 @@
       "away_team": "Aberystwyth Town",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588526,
@@ -2026,7 +1281,9 @@
       "away_team": "Chesham United",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628086,
@@ -2037,7 +1294,9 @@
       "away_team": "Gharraf",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1646246,
@@ -2048,7 +1307,9 @@
       "away_team": "Rangers",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649757,
@@ -2059,7 +1320,9 @@
       "away_team": "Léopards de Dolisié",
       "kickoff_utc": "2026-12-26 14:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576045,
@@ -2070,7 +1333,9 @@
       "away_team": "Airbus UK",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576046,
@@ -2081,7 +1346,9 @@
       "away_team": "Cardiff MET",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576047,
@@ -2092,7 +1359,9 @@
       "away_team": "The New Saints",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576048,
@@ -2103,7 +1372,9 @@
       "away_team": "Ammanford AFC",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576049,
@@ -2114,7 +1385,9 @@
       "away_team": "Flint Town United",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1576050,
@@ -2125,7 +1398,9 @@
       "away_team": "Colwyn Bay",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580597,
@@ -2136,7 +1411,9 @@
       "away_team": "Caersws",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1580598,
@@ -2147,7 +1424,9 @@
       "away_team": "Holyhead Hotspur",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652106,
@@ -2158,7 +1437,9 @@
       "away_team": "Oyem AC",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652108,
@@ -2169,7 +1450,9 @@
       "away_team": "Pélican",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652110,
@@ -2180,7 +1463,9 @@
       "away_team": "Ogooue FC",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652112,
@@ -2191,7 +1476,9 @@
       "away_team": "Bitam",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661418,
@@ -2202,7 +1489,9 @@
       "away_team": "Riadi Salmi",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661419,
@@ -2213,7 +1502,9 @@
       "away_team": "Mouloudia Oujda",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661420,
@@ -2224,7 +1515,9 @@
       "away_team": "Chabab Atl. Khenifra",
       "kickoff_utc": "2026-12-26 14:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1547073,
@@ -2235,7 +1528,9 @@
       "away_team": "Buckie Thistle",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1547074,
@@ -2246,7 +1541,9 @@
       "away_team": "Rothes",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1547075,
@@ -2257,7 +1554,9 @@
       "away_team": "Invergordon",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1547078,
@@ -2268,7 +1567,9 @@
       "away_team": "Keith",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556742,
@@ -2279,7 +1580,9 @@
       "away_team": "Motherwell",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556743,
@@ -2290,7 +1593,9 @@
       "away_team": "ST Mirren",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556744,
@@ -2301,7 +1606,9 @@
       "away_team": "Dundee Utd",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556747,
@@ -2312,7 +1619,9 @@
       "away_team": "Aberdeen",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556923,
@@ -2323,7 +1632,9 @@
       "away_team": "Raith Rovers",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556924,
@@ -2334,7 +1645,9 @@
       "away_team": "Stenhousemuir",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556925,
@@ -2345,7 +1658,9 @@
       "away_team": "Queen's Park",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557102,
@@ -2356,7 +1671,9 @@
       "away_team": "Peterhead",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557103,
@@ -2367,7 +1684,9 @@
       "away_team": "Queen of the South",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557104,
@@ -2378,7 +1697,9 @@
       "away_team": "Airdrie United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557530,
@@ -2389,7 +1710,9 @@
       "away_team": "Sunderland",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557531,
@@ -2400,7 +1723,9 @@
       "away_team": "Brighton",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557533,
@@ -2411,7 +1736,9 @@
       "away_team": "Brentford",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557536,
@@ -2422,7 +1749,9 @@
       "away_team": "Bournemouth",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557839,
@@ -2433,7 +1762,9 @@
       "away_team": "Clyde",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557841,
@@ -2444,7 +1775,9 @@
       "away_team": "Stirling Albion",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557842,
@@ -2455,7 +1788,9 @@
       "away_team": "Edinburgh City",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1558720,
@@ -2466,7 +1801,9 @@
       "away_team": "Cercle Brugge",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1562152,
@@ -2477,7 +1814,9 @@
       "away_team": "Limavady United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1562153,
@@ -2488,7 +1827,9 @@
       "away_team": "Ballymena United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1562154,
@@ -2499,7 +1840,9 @@
       "away_team": "Cliftonville FC",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1562155,
@@ -2510,7 +1853,9 @@
       "away_team": "Portadown",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1562156,
@@ -2521,7 +1866,9 @@
       "away_team": "Linfield",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1562157,
@@ -2532,7 +1879,9 @@
       "away_team": "Carrick Rangers",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563347,
@@ -2543,7 +1892,9 @@
       "away_team": "Birmingham",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563349,
@@ -2554,7 +1905,9 @@
       "away_team": "Millwall",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563350,
@@ -2565,7 +1918,9 @@
       "away_team": "Southampton",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563351,
@@ -2576,7 +1931,9 @@
       "away_team": "West Brom",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563352,
@@ -2587,7 +1944,9 @@
       "away_team": "Watford",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563353,
@@ -2598,7 +1957,9 @@
       "away_team": "Derby",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563354,
@@ -2609,7 +1970,9 @@
       "away_team": "Bristol City",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563356,
@@ -2620,7 +1983,9 @@
       "away_team": "Wrexham",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563357,
@@ -2631,7 +1996,9 @@
       "away_team": "Norwich",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563358,
@@ -2642,7 +2009,9 @@
       "away_team": "Swansea",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563923,
@@ -2653,7 +2022,9 @@
       "away_team": "Colchester",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563924,
@@ -2664,7 +2035,9 @@
       "away_team": "Walsall",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563925,
@@ -2675,7 +2048,9 @@
       "away_team": "Port Vale",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563926,
@@ -2686,7 +2061,9 @@
       "away_team": "Northampton",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563927,
@@ -2697,7 +2074,9 @@
       "away_team": "Gillingham",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563928,
@@ -2708,7 +2087,9 @@
       "away_team": "Newport County",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563929,
@@ -2719,7 +2100,9 @@
       "away_team": "Crewe",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563930,
@@ -2730,7 +2113,9 @@
       "away_team": "York",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563931,
@@ -2741,7 +2126,9 @@
       "away_team": "Rochdale",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563932,
@@ -2752,7 +2139,9 @@
       "away_team": "Grimsby",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563933,
@@ -2763,7 +2152,9 @@
       "away_team": "Swindon Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1563934,
@@ -2774,7 +2165,9 @@
       "away_team": "Accrington ST",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564475,
@@ -2785,7 +2178,9 @@
       "away_team": "Stockport County",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564476,
@@ -2796,7 +2191,9 @@
       "away_team": "Sheffield Wednesday",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564477,
@@ -2807,7 +2204,9 @@
       "away_team": "Wigan",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564478,
@@ -2818,7 +2217,9 @@
       "away_team": "Blackpool",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564479,
@@ -2829,7 +2230,9 @@
       "away_team": "AFC Wimbledon",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564480,
@@ -2840,7 +2243,9 @@
       "away_team": "Bromley",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564481,
@@ -2851,7 +2256,9 @@
       "away_team": "Barnsley",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564482,
@@ -2862,7 +2269,9 @@
       "away_team": "Leyton Orient",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564483,
@@ -2873,7 +2282,9 @@
       "away_team": "Cambridge United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564484,
@@ -2884,7 +2295,9 @@
       "away_team": "Plymouth",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564485,
@@ -2895,7 +2308,9 @@
       "away_team": "Wycombe",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564486,
@@ -2906,7 +2321,9 @@
       "away_team": "Reading",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564974,
@@ -2917,7 +2334,9 @@
       "away_team": "Loughgall",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564977,
@@ -2928,7 +2347,9 @@
       "away_team": "Annagh United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564978,
@@ -2939,7 +2360,9 @@
       "away_team": "Strabane Athletic",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564979,
@@ -2950,7 +2373,9 @@
       "away_team": "Newington Youth",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564980,
@@ -2961,7 +2386,9 @@
       "away_team": "Ards",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1564981,
@@ -2972,7 +2399,9 @@
       "away_team": "Newry City AFC",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578842,
@@ -2983,7 +2412,9 @@
       "away_team": "Pollok",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578843,
@@ -2994,7 +2425,9 @@
       "away_team": "Kilwinning Rangers",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578847,
@@ -3005,7 +2438,9 @@
       "away_team": "Cumbernauld Colts",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578848,
@@ -3016,7 +2451,9 @@
       "away_team": "Newton Stewart",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578849,
@@ -3027,7 +2464,9 @@
       "away_team": "Bo'ness United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578851,
@@ -3038,7 +2477,9 @@
       "away_team": "Brechin",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578853,
@@ -3049,7 +2490,9 @@
       "away_team": "Broxburn Athletic",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578854,
@@ -3060,7 +2503,9 @@
       "away_team": "Cowdenbeath",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1578856,
@@ -3071,7 +2516,9 @@
       "away_team": "Bonnyrigg Rose Athletic",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585414,
@@ -3082,7 +2529,9 @@
       "away_team": "AFC Fylde",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585415,
@@ -3093,7 +2542,9 @@
       "away_team": "Wealdstone",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585417,
@@ -3104,7 +2555,9 @@
       "away_team": "Carlisle",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585418,
@@ -3115,7 +2568,9 @@
       "away_team": "FC Halifax Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585419,
@@ -3126,7 +2581,9 @@
       "away_team": "Boston United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585420,
@@ -3137,7 +2594,9 @@
       "away_team": "Forest Green",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585421,
@@ -3148,7 +2607,9 @@
       "away_team": "Altrincham",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585422,
@@ -3159,7 +2620,9 @@
       "away_team": "Tamworth",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585423,
@@ -3170,7 +2633,9 @@
       "away_team": "AFC Hornchurch",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1585424,
@@ -3181,7 +2646,9 @@
       "away_team": "Sutton Utd",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587970,
@@ -3192,7 +2659,9 @@
       "away_team": "AFC Telford United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587971,
@@ -3203,7 +2672,9 @@
       "away_team": "Morecambe",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587972,
@@ -3214,7 +2685,9 @@
       "away_team": "Scarborough Athletic",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587973,
@@ -3225,7 +2698,9 @@
       "away_team": "Bedford Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587975,
@@ -3236,7 +2711,9 @@
       "away_team": "Merthyr Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587976,
@@ -3247,7 +2724,9 @@
       "away_team": "Spalding United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587977,
@@ -3258,7 +2737,9 @@
       "away_team": "Buxton",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587978,
@@ -3269,7 +2750,9 @@
       "away_team": "Southport",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587979,
@@ -3280,7 +2763,9 @@
       "away_team": "Spennymoor Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1587980,
@@ -3291,7 +2776,9 @@
       "away_team": "Hednesford Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588521,
@@ -3302,7 +2789,9 @@
       "away_team": "Braintree",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588522,
@@ -3313,7 +2802,9 @@
       "away_team": "Horsham",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588524,
@@ -3324,7 +2815,9 @@
       "away_team": "Farnham Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588528,
@@ -3335,7 +2828,9 @@
       "away_team": "Weston-super-Mare",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588529,
@@ -3346,7 +2841,9 @@
       "away_team": "Maidenhead",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588530,
@@ -3357,7 +2854,9 @@
       "away_team": "AFC Totton",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588531,
@@ -3368,7 +2867,9 @@
       "away_team": "Torquay",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1588532,
@@ -3379,7 +2880,9 @@
       "away_team": "Hampton & Richmond",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596606,
@@ -3390,7 +2893,9 @@
       "away_team": "Curzon Ashton",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596607,
@@ -3401,7 +2906,9 @@
       "away_team": "Cleethorpes Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596608,
@@ -3412,7 +2919,9 @@
       "away_team": "Bury",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596609,
@@ -3423,7 +2932,9 @@
       "away_team": "Guiseley AFC",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596610,
@@ -3434,7 +2945,9 @@
       "away_team": "Ashton United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596611,
@@ -3445,7 +2958,9 @@
       "away_team": "Alfreton Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596612,
@@ -3456,7 +2971,9 @@
       "away_team": "Bamber Bridge",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596613,
@@ -3467,7 +2984,9 @@
       "away_team": "Quorn",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596615,
@@ -3478,7 +2997,9 @@
       "away_team": "Warrington Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1596616,
@@ -3489,7 +3010,9 @@
       "away_team": "Redcar Athletic",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597070,
@@ -3500,7 +3023,9 @@
       "away_team": "Peterborough Sports",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597071,
@@ -3511,7 +3036,9 @@
       "away_team": "Banbury United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597073,
@@ -3522,7 +3049,9 @@
       "away_team": "Leamington",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597075,
@@ -3533,7 +3062,9 @@
       "away_team": "Alvechurch",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597076,
@@ -3544,7 +3075,9 @@
       "away_team": "Stratford Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597077,
@@ -3555,7 +3088,9 @@
       "away_team": "Bromsgrove Sporting",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597231,
@@ -3566,7 +3101,9 @@
       "away_team": "Anstey Nomads",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597530,
@@ -3577,7 +3114,9 @@
       "away_team": "Wimborne Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597533,
@@ -3588,7 +3127,9 @@
       "away_team": "Poole Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597534,
@@ -3599,7 +3140,9 @@
       "away_team": "Chippenham Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597536,
@@ -3610,7 +3153,9 @@
       "away_team": "Evesham United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597537,
@@ -3621,7 +3166,9 @@
       "away_team": "Taunton Town",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597538,
@@ -3632,7 +3179,9 @@
       "away_team": "Havant & Wville",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597540,
@@ -3643,7 +3192,9 @@
       "away_team": "Bath City",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1602238,
@@ -3654,7 +3205,9 @@
       "away_team": "Berekum Chelsea",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1602245,
@@ -3665,7 +3218,9 @@
       "away_team": "Asante Kotoko",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1620779,
@@ -3676,7 +3231,9 @@
       "away_team": "Bani Gansè",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1620780,
@@ -3687,7 +3244,9 @@
       "away_team": "Ayema",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1620781,
@@ -3698,7 +3257,9 @@
       "away_team": "Cavaliers",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1620782,
@@ -3709,7 +3270,9 @@
       "away_team": "AS Sobemap",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1620783,
@@ -3720,7 +3283,9 @@
       "away_team": "Buffles",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628425,
@@ -3731,7 +3296,9 @@
       "away_team": "Oriku",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631071,
@@ -3742,7 +3309,9 @@
       "away_team": "Skyy",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631072,
@@ -3753,7 +3322,9 @@
       "away_team": "Accra Lions",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631073,
@@ -3764,7 +3335,9 @@
       "away_team": "7th Wave",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631076,
@@ -3775,7 +3348,9 @@
       "away_team": "Tamale City",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631078,
@@ -3786,7 +3361,9 @@
       "away_team": "Okwawu",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631079,
@@ -3797,7 +3374,9 @@
       "away_team": "Ebony FC",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631080,
@@ -3808,7 +3387,9 @@
       "away_team": "Fettehman United",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631081,
@@ -3819,7 +3400,9 @@
       "away_team": "Wa Power",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631084,
@@ -3830,7 +3413,9 @@
       "away_team": "Steadfast",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631085,
@@ -3841,7 +3426,9 @@
       "away_team": "Ebusua Dwarfs",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631087,
@@ -3852,7 +3439,9 @@
       "away_team": "Kotoku Royals",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1631088,
@@ -3863,7 +3452,9 @@
       "away_team": "Pro-Sports Academy",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1641393,
@@ -3874,7 +3465,9 @@
       "away_team": "Bahardar",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649647,
@@ -3885,7 +3478,9 @@
       "away_team": "Al Buqa'a",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649758,
@@ -3896,7 +3491,9 @@
       "away_team": "Kondzo",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1651275,
@@ -3907,7 +3504,9 @@
       "away_team": "Al Riffa",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1651276,
@@ -3918,7 +3517,9 @@
       "away_team": "East Riffa",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652107,
@@ -3929,7 +3530,9 @@
       "away_team": "Stade Migoveen",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652109,
@@ -3940,7 +3543,9 @@
       "away_team": "FC 105",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1652111,
@@ -3951,7 +3556,9 @@
       "away_team": "Cercle Mbéri",
       "kickoff_utc": "2026-12-26 15:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1597074,
@@ -3962,7 +3569,9 @@
       "away_team": "Hitchin Town",
       "kickoff_utc": "2026-12-26 15:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628087,
@@ -3973,7 +3582,9 @@
       "away_team": "Al Karkh",
       "kickoff_utc": "2026-12-26 15:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1639165,
@@ -3984,7 +3595,9 @@
       "away_team": "Al Wakrah",
       "kickoff_utc": "2026-12-26 15:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1648070,
@@ -3995,7 +3608,9 @@
       "away_team": "Hapoel Ra'anana",
       "kickoff_utc": "2026-12-26 15:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1666436,
@@ -4006,7 +3621,9 @@
       "away_team": "San-Pédro",
       "kickoff_utc": "2026-12-26 15:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1666437,
@@ -4017,7 +3634,9 @@
       "away_team": "Stella",
       "kickoff_utc": "2026-12-26 15:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1654620,
@@ -4028,7 +3647,9 @@
       "away_team": "Al-Nahda",
       "kickoff_utc": "2026-12-26 15:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1649399,
@@ -4039,7 +3660,9 @@
       "away_team": "Khaleej Sart",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1653317,
@@ -4050,7 +3673,9 @@
       "away_team": "Al-Ahly Merowe",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1653318,
@@ -4061,7 +3686,9 @@
       "away_team": "Al Amir Dongola",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1657503,
@@ -4072,7 +3699,9 @@
       "away_team": "CR Khemis Zemamra",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1660715,
@@ -4083,7 +3712,9 @@
       "away_team": "Tevragh-Zeïne",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1660716,
@@ -4094,7 +3725,9 @@
       "away_team": "Nouakchott Academie",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661434,
@@ -4105,7 +3738,9 @@
       "away_team": "Binga",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661435,
@@ -4116,7 +3751,9 @@
       "away_team": "USFAS Bamako",
       "kickoff_utc": "2026-12-26 16:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1601674,
@@ -4127,7 +3764,9 @@
       "away_team": "Juve Stabia",
       "kickoff_utc": "2026-12-26 16:15:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1660717,
@@ -4138,7 +3777,9 @@
       "away_team": "N'Zidane",
       "kickoff_utc": "2026-12-26 16:15:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1628088,
@@ -4149,7 +3790,9 @@
       "away_team": "Duhok",
       "kickoff_utc": "2026-12-26 16:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1611421,
@@ -4160,7 +3803,9 @@
       "away_team": "Olympique Akbou",
       "kickoff_utc": "2026-12-26 17:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1660718,
@@ -4171,7 +3816,9 @@
       "away_team": "Pompiers",
       "kickoff_utc": "2026-12-26 17:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661421,
@@ -4182,7 +3829,9 @@
       "away_team": "Olympique Safi",
       "kickoff_utc": "2026-12-26 17:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1558722,
@@ -4193,7 +3842,9 @@
       "away_team": "KVC Westerlo",
       "kickoff_utc": "2026-12-26 17:15:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557532,
@@ -4204,7 +3855,9 @@
       "away_team": "Liverpool",
       "kickoff_utc": "2026-12-26 17:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1556746,
@@ -4215,7 +3868,9 @@
       "away_team": "Rangers",
       "kickoff_utc": "2026-12-26 17:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1621438,
@@ -4226,7 +3881,9 @@
       "away_team": "Hapoel Nazareth Illit",
       "kickoff_utc": "2026-12-26 17:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1648060,
@@ -4237,7 +3894,9 @@
       "away_team": "Ashdod",
       "kickoff_utc": "2026-12-26 18:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1657504,
@@ -4248,7 +3907,9 @@
       "away_team": "FAR Rabat",
       "kickoff_utc": "2026-12-26 18:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1621435,
@@ -4259,7 +3920,9 @@
       "away_team": "Hapoel Tirat HaCarmel",
       "kickoff_utc": "2026-12-26 18:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1661436,
@@ -4270,7 +3933,9 @@
       "away_team": "Onze Créateurs",
       "kickoff_utc": "2026-12-26 18:30:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1558723,
@@ -4281,7 +3946,9 @@
       "away_team": "SK Beveren",
       "kickoff_utc": "2026-12-26 19:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1558724,
@@ -4292,7 +3959,9 @@
       "away_team": "Union St. Gilloise",
       "kickoff_utc": "2026-12-26 19:45:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1660719,
@@ -4303,7 +3972,9 @@
       "away_team": "Armée",
       "kickoff_utc": "2026-12-26 19:50:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1557535,
@@ -4314,7 +3985,9 @@
       "away_team": "Manchester City",
       "kickoff_utc": "2026-12-26 20:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     },
     {
       "id": 1657505,
@@ -4325,8 +3998,23 @@
       "away_team": "Maghreb Fès",
       "kickoff_utc": "2026-12-26 20:00:00",
       "status": "NS",
-      "selections": []
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings"
     }
   ],
-  "note": "Fixture metadata only. Probabilities are withheld until independently validated market models are available."
+  "provider_errors": [
+    "League 716 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 410 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 274 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 398 season 2027: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 188 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 111 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 296 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 297 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 110 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}",
+    "League 1240 season 2026: API-Football API error: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+  ],
+  "note": "Experimental Poisson estimates from current league home/away standings. Not calibrated or proven; no result is guaranteed. Selections are marked by the configured probability threshold.",
+  "history_records_added": 0
 }
