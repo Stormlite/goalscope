@@ -1,77 +1,262 @@
 #!/usr/bin/env python3
-"""Fetch today's and tomorrow's fixtures from API-Football.
+"""GoalScope fixture ingestion and experimental Poisson goals model.
 
-This stage publishes fixture metadata only. It deliberately does not create
-probabilities; market models will be enabled only after sufficient licensed
-historical/statistical inputs are available and validated.
+Uses API-Football fixtures + league standings. This is an experimental,
+transparent baseline—not a calibrated betting model. It publishes no market
+selection unless the estimated probability meets the configured threshold and
+both teams have adequate home/away sample sizes.
 """
 import json
+import math
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-API_URL = "https://v3.football.api-sports.io/fixtures"
+BASE_URL = "https://v3.football.api-sports.io"
 OUTPUT = Path("data/predictions.json")
+MIN_SPLIT_MATCHES = 6
+MAX_STANDINGS_REQUESTS = 45
+SELECTION_THRESHOLD = 80.0
+PRIOR_MATCHES = 8.0
+MODEL_VERSION = "poisson-home-away-v0.1-experimental"
+UPCOMING_STATUSES = {"NS", "TBD"}
 
-def fetch_fixtures(api_key: str, day):
-    query = urllib.parse.urlencode({"date": day.isoformat(), "timezone": "UTC"})
+def api_get(api_key, endpoint, params):
+    query = urllib.parse.urlencode(params)
     request = urllib.request.Request(
-        f"{API_URL}?{query}",
+        f"{BASE_URL}/{endpoint}?{query}",
         headers={"x-apisports-key": api_key, "Accept": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with urllib.request.urlopen(request, timeout=35) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(f"API-Football returned HTTP {exc.code}: {detail}") from exc
+        detail = exc.read().decode("utf-8", errors="replace")[:400]
+        raise RuntimeError(f"API-Football HTTP {exc.code}: {detail}") from exc
     errors = payload.get("errors")
     if errors:
         raise RuntimeError(f"API-Football API error: {errors}")
-    matches = []
-    for item in payload.get("response", []):
-        fixture = item.get("fixture") or {}
-        teams = item.get("teams") or {}
-        league = item.get("league") or {}
-        kickoff = fixture.get("date") or ""
-        matches.append({
-            "id": fixture.get("id"),
-            "day": "today" if day == today else "tomorrow",
-            "competition": league.get("name") or "Competition unavailable",
-            "country": league.get("country") or "",
-            "home_team": (teams.get("home") or {}).get("name") or "Home team",
-            "away_team": (teams.get("away") or {}).get("name") or "Away team",
-            "kickoff_utc": kickoff.replace("T", " ").replace("+00:00", ""),
-            "status": (fixture.get("status") or {}).get("short") or "NS",
-            "selections": [],
-        })
-    return matches
+    return payload.get("response") or []
+
+def poisson_probs(lam, max_goals=12):
+    probs = [math.exp(-lam)]
+    for k in range(1, max_goals + 1):
+        probs.append(probs[-1] * lam / k)
+    # Keep a final tail bucket so totals remain normalized.
+    tail = max(0.0, 1.0 - sum(probs))
+    probs[-1] += tail
+    return probs
+
+def model_markets(home_lambda, away_lambda):
+    hp = poisson_probs(home_lambda)
+    ap = poisson_probs(away_lambda)
+    total = [0.0] * (len(hp) + len(ap) - 1)
+    for h, ph in enumerate(hp):
+        for a, pa in enumerate(ap):
+            total[h + a] += ph * pa
+    under = [sum(total[:line + 1]) for line in range(len(total))]
+    p_over_05 = 1.0 - under[0]
+    p_over_15 = 1.0 - under[1]
+    p_over_25 = 1.0 - under[2]
+    p_over_35 = 1.0 - under[3]
+    p_btts = (1.0 - hp[0]) * (1.0 - ap[0])
+    return {
+        "Over 0.5 goals": p_over_05 * 100,
+        "Over 1.5 goals": p_over_15 * 100,
+        "Over 2.5 goals": p_over_25 * 100,
+        "Over 3.5 goals": p_over_35 * 100,
+        "Both teams to score": p_btts * 100,
+    }
+
+def number(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
+
+def build_league_model(standings_response):
+    try:
+        rows = standings_response[0]["league"]["standings"][0]
+    except (IndexError, KeyError, TypeError):
+        return None
+    teams = {}
+    home_played = away_played = home_goals = away_goals = 0.0
+    for row in rows:
+        team_id = (row.get("team") or {}).get("id")
+        home = row.get("home") or {}
+        away = row.get("away") or {}
+        hgp = number(home.get("played"))
+        agp = number(away.get("played"))
+        hgf = number((home.get("goals") or {}).get("for"))
+        hga = number((home.get("goals") or {}).get("against"))
+        agf = number((away.get("goals") or {}).get("for"))
+        aga = number((away.get("goals") or {}).get("against"))
+        if team_id is None:
+            continue
+        teams[team_id] = {
+            "home_played": hgp, "home_for": hgf, "home_against": hga,
+            "away_played": agp, "away_for": agf, "away_against": aga,
+        }
+        home_played += hgp
+        away_played += agp
+        home_goals += hgf
+        away_goals += agf
+    if home_played <= 0 or away_played <= 0:
+        return None
+    return {
+        "teams": teams,
+        "home_avg": home_goals / home_played,
+        "away_avg": away_goals / away_played,
+    }
+
+def shrink(rate, matches, prior):
+    # Empirical-Bayes style shrinkage toward the league average.
+    return (rate * matches + prior * PRIOR_MATCHES) / (matches + PRIOR_MATCHES)
+
+def estimate_fixture(fixture, league_models):
+    league_id = fixture.get("league_id")
+    home_id = fixture.get("home_id")
+    away_id = fixture.get("away_id")
+    model = league_models.get((league_id, fixture.get("season")))
+    if not model:
+        return None, "No usable league standings"
+    home = model["teams"].get(home_id)
+    away = model["teams"].get(away_id)
+    if not home or not away:
+        return None, "Team missing from league standings"
+    if min(home["home_played"], away["away_played"]) < MIN_SPLIT_MATCHES:
+        return None, f"Insufficient home/away sample (minimum {MIN_SPLIT_MATCHES} each)"
+    h_avg, a_avg = model["home_avg"], model["away_avg"]
+    if h_avg <= 0 or a_avg <= 0:
+        return None, "Invalid league scoring baseline"
+    home_attack = shrink(home["home_for"] / home["home_played"], home["home_played"], h_avg)
+    away_defence = shrink(away["away_against"] / away["away_played"], away["away_played"], h_avg)
+    away_attack = shrink(away["away_for"] / away["away_played"], away["away_played"], a_avg)
+    home_defence = shrink(home["home_against"] / home["home_played"], home["home_played"], a_avg)
+    home_lambda = max(0.15, min(3.8, home_attack * away_defence / h_avg))
+    away_lambda = max(0.15, min(3.8, away_attack * home_defence / a_avg))
+    markets = model_markets(home_lambda, away_lambda)
+    selections = [
+        {"market": name, "probability": round(prob, 1), "qualifies": prob >= SELECTION_THRESHOLD}
+        for name, prob in markets.items()
+    ]
+    return {
+        "model": MODEL_VERSION,
+        "experimental": True,
+        "home_expected_goals": round(home_lambda, 2),
+        "away_expected_goals": round(away_lambda, 2),
+        "selections": selections,
+        "threshold": SELECTION_THRESHOLD,
+        "sample": {
+            "home_home_matches": int(home["home_played"]),
+            "away_away_matches": int(away["away_played"]),
+        },
+    }, None
 
 def main():
     api_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
     if not api_key:
-        print("Missing API_FOOTBALL_KEY secret. Add it in GitHub Settings > Secrets and variables > Actions.")
+        print("Missing API_FOOTBALL_KEY Actions secret.")
         return 2
-    global today
-    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
+    today = now.date()
     tomorrow = today + timedelta(days=1)
-    fixtures = fetch_fixtures(api_key, today) + fetch_fixtures(api_key, tomorrow)
-    fixtures.sort(key=lambda row: row["kickoff_utc"])
+    raw = api_get(api_key, "fixtures", {"date": today.isoformat(), "timezone": "UTC"})
+    raw += api_get(api_key, "fixtures", {"date": tomorrow.isoformat(), "timezone": "UTC"})
+    fixtures = []
+    league_keys = []
+    for item in raw:
+        fixture = item.get("fixture") or {}
+        status = (fixture.get("status") or {}).get("short") or "NS"
+        kickoff_text = fixture.get("date") or ""
+        try:
+            kickoff = datetime.fromisoformat(kickoff_text.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if status not in UPCOMING_STATUSES or kickoff <= now:
+            continue
+        teams = item.get("teams") or {}
+        league = item.get("league") or {}
+        home, away = teams.get("home") or {}, teams.get("away") or {}
+        row = {
+            "id": fixture.get("id"),
+            "day": "today" if kickoff.date() == today else "tomorrow",
+            "competition": league.get("name") or "Competition unavailable",
+            "country": league.get("country") or "",
+            "league_id": league.get("id"),
+            "season": league.get("season"),
+            "home_id": home.get("id"),
+            "away_id": away.get("id"),
+            "home_team": home.get("name") or "Home team",
+            "away_team": away.get("name") or "Away team",
+            "kickoff_utc": kickoff.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+            "status": status,
+            "selections": [],
+            "model_status": "pending",
+        }
+        fixtures.append(row)
+        key = (row["league_id"], row["season"])
+        if key[0] and key[1] is not None and key not in league_keys:
+            league_keys.append(key)
+
+    league_models = {}
+    errors = []
+    for key in league_keys[:MAX_STANDINGS_REQUESTS]:
+        try:
+            response = api_get(api_key, "standings", {"league": key[0], "season": key[1]})
+            model = build_league_model(response)
+            if model:
+                league_models[key] = model
+        except Exception as exc:
+            errors.append(f"League {key[0]} season {key[1]}: {str(exc)[:180]}")
+        time.sleep(0.15)
+
+    modeled = 0
+    qualified = 0
+    for fixture in fixtures:
+        estimate, reason = estimate_fixture(fixture, league_models)
+        if estimate:
+            fixture.update(estimate)
+            fixture["model_status"] = "experimental_estimate"
+            modeled += 1
+            qualified += sum(1 for selection in estimate["selections"] if selection["qualifies"])
+        else:
+            fixture["model_status"] = "withheld"
+            fixture["model_note"] = reason
+            fixture["selections"] = []
+
+    for fixture in fixtures:
+        fixture.pop("league_id", None)
+        fixture.pop("season", None)
+        fixture.pop("home_id", None)
+        fixture.pop("away_id", None)
+
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "timezone": "UTC",
         "provider": "API-Football",
-        "status": "fixtures_only",
+        "status": "experimental_model",
+        "model_version": MODEL_VERSION,
+        "selection_threshold_percent": SELECTION_THRESHOLD,
+        "fixture_count": len(fixtures),
+        "modeled_fixture_count": modeled,
+        "qualified_market_count": qualified,
+        "league_standings_requests": len(league_models),
+        "league_standings_limit": MAX_STANDINGS_REQUESTS,
         "fixtures": fixtures,
-        "note": "Fixture metadata only. Probabilities are withheld until independently validated market models are available.",
+        "provider_errors": errors[:10],
+        "note": "Experimental Poisson estimates from current league home/away standings. Not calibrated or proven; no result is guaranteed. Selections are marked by the configured probability threshold.",
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Saved {len(fixtures)} fixtures for {today} and {tomorrow}.")
+    print(f"Fixtures: {len(fixtures)} | Modeled: {modeled} | Threshold-qualified markets: {qualified} | Standings loaded: {len(league_models)}")
+    if errors:
+        print("Provider warnings: " + " | ".join(errors[:3]))
     return 0
 
 if __name__ == "__main__":
