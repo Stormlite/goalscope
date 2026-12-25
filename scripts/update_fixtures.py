@@ -19,6 +19,7 @@ from pathlib import Path
 
 BASE_URL = "https://v3.football.api-sports.io"
 OUTPUT = Path("data/predictions.json")
+HISTORY = Path("data/prediction-history.jsonl")
 MIN_SPLIT_MATCHES = 6
 MAX_STANDINGS_REQUESTS = 45
 SELECTION_THRESHOLD = 80.0
@@ -252,9 +253,43 @@ def main():
         "provider_errors": errors[:10],
         "note": "Experimental Poisson estimates from current league home/away standings. Not calibrated or proven; no result is guaranteed. Selections are marked by the configured probability threshold.",
     }
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    existing = set()
+    if HISTORY.exists():
+        for line in HISTORY.read_text(encoding="utf-8").splitlines():
+            try:
+                record = json.loads(line)
+                existing.add((record.get("fixture_id"), record.get("model_version")))
+            except json.JSONDecodeError:
+                continue
+    new_records = []
+    for fixture in fixtures:
+        if fixture.get("model_status") != "experimental_estimate":
+            continue
+        key = (fixture.get("id"), MODEL_VERSION)
+        if key in existing:
+            continue
+        new_records.append({
+            "fixture_id": fixture.get("id"),
+            "kickoff_utc": fixture.get("kickoff_utc"),
+            "competition": fixture.get("competition"),
+            "home_team": fixture.get("home_team"),
+            "away_team": fixture.get("away_team"),
+            "recorded_at": data["generated_at"],
+            "model_version": MODEL_VERSION,
+            "experimental": True,
+            "home_expected_goals": fixture.get("home_expected_goals"),
+            "away_expected_goals": fixture.get("away_expected_goals"),
+            "selections": fixture.get("selections", []),
+        })
+    if new_records:
+        with HISTORY.open("a", encoding="utf-8") as handle:
+            for record in new_records:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+    data["history_records_added"] = len(new_records)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Fixtures: {len(fixtures)} | Modeled: {modeled} | Threshold-qualified markets: {qualified} | Standings loaded: {len(league_models)}")
+    print(f"Fixtures: {len(fixtures)} | Modeled: {modeled} | Threshold-qualified markets: {qualified} | History records added: {len(new_records)} | Standings loaded: {len(league_models)}")
     if errors:
         print("Provider warnings: " + " | ".join(errors[:3]))
     return 0
