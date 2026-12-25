@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -33,7 +35,7 @@ jobs:
         run: python scripts/update_fixtures.py
       - name: Commit updated fixture feed
         run: |
-          if git diff --quiet -- data/predictions.json; then
+          if git diff --quiet -- data/predictions.json data/prediction-history.jsonl; then
             echo "Fixture feed unchanged."
             exit 0
           fi
@@ -41,8 +43,22 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "Refresh GoalScope fixture feed"
-          # Connector edits may land while this job is running. Rebase the
-          # generated data commit on the latest main branch before pushing.
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+
+          # Retry if another actor updates main between fetch and push.
+          for attempt in 1 2 3 4 5; do
+            echo "Sync attempt $attempt of 5"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "::error::Could not rebase fixture data onto latest main. No remote history was overwritten."
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Fixture feed pushed successfully."
+              exit 0
+            fi
+            echo "Push raced with another update; retrying after fetching latest main."
+            sleep $((attempt * 2))
+          done
+          echo "::error::Could not push fixture feed after five synchronization attempts."
+          exit 1
