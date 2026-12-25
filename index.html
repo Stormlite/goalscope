@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="GoalScope — transparent football match analysis and prediction tracking.">
+  <title>GoalScope | Football Insights</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">G</span><span>Goal<span class="accent">Scope</span></span></a>
+    <nav><a href="#today">Today</a><a href="#tomorrow">Tomorrow</a><a href="#markets">Markets</a><a href="#performance">Performance</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">DATA-LED FOOTBALL ANALYSIS</p>
+      <h1>See the game<br><span class="accent">more clearly.</span></h1>
+      <p class="intro">A transparent football insights platform. Explore fixtures, market probabilities and measured model performance — without pretending predictions are certainties.</p>
+      <div class="hero-meta"><span class="status-dot"></span> Model publication status: setup in progress</div>
+    </section>
+    <section class="section" id="today">
+      <div class="section-heading"><div><p class="eyebrow">MATCH CENTRE</p><h2>Fixture outlook</h2></div><div class="tabs" role="tablist"><button class="tab active" data-day="today">Today</button><button class="tab" data-day="tomorrow">Tomorrow</button></div></div>
+      <div class="notice"><strong>Prediction feed is being configured.</strong><p>Fixtures and probabilities will appear here once a licensed data provider and scheduled model pipeline are connected. No selections are fabricated.</p></div>
+      <div id="fixture-feed" class="fixture-feed"><div class="empty-state">No verified predictions have been published yet.</div></div>
+    </section>
+    <section class="section" id="markets">
+      <p class="eyebrow">MARKET EXPLORER</p><h2>Independent market models</h2>
+      <div class="market-grid">
+        <article class="market-card"><span>01</span><h3>Match outcomes</h3><p>1X2, double chance, draw-no-bet and handicaps.</p></article>
+        <article class="market-card"><span>02</span><h3>Goals</h3><p>Totals, both teams to score, team totals and first-half goals.</p></article>
+        <article class="market-card"><span>03</span><h3>Corners</h3><p>Match, team and first-half corner markets.</p></article>
+        <article class="market-card"><span>04</span><h3>Cards</h3><p>Match, team and first-half bookings where data supports them.</p></article>
+      </div>
+    </section>
+    <section class="section" id="performance"><p class="eyebrow">ACCOUNTABILITY</p><h2>Performance, not promises</h2><div class="notice"><p>Historical accuracy, calibration, sample size and market-level performance will be shown after predictions and outcomes are recorded. An 80% publication threshold is a filter, not a guarantee of an 80% long-run hit rate.</p></div></section>
+  </main>
+  <footer><span>GoalScope</span><span>Evidence first. Transparency always.</span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
