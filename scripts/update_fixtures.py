@@ -285,7 +285,7 @@ def main():
     if new_records:
         with HISTORY.open("a", encoding="utf-8") as handle:
             for record in new_records:
-                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
     data["history_records_added"] = len(new_records)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
