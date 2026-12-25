@@ -1,6 +1,11 @@
 name: Refresh GoalScope fixtures
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_fixtures.py'
+      - '.github/workflows/update-fixtures.yml'
   schedule:
     - cron: "13 */6 * * *"
   workflow_dispatch:
