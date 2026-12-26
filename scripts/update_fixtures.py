@@ -175,43 +175,36 @@ def football_data_get(token, path, params=None):
         detail = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
 
-def football_data_league_model(payload):
-    # v4 returns multiple typed tables in one response for LEAGUE competitions.
-    # Select each type explicitly; never let HOME satisfy the AWAY lookup.
-    standings = payload.get("standings") or []
-    def rows_from(table_type):
-        return next(
-            (x.get("table", []) for x in standings if x.get("type") == table_type),
-            []
-        )
-    home_rows = rows_from("HOME")
-    away_rows = rows_from("AWAY")
-    if not home_rows or not away_rows:
-        return None
+def football_data_league_model_from_matches(payload):
+    # Build genuine home/away splits from finished current-season match scores.
+    # This avoids assuming the provider's standings response includes split tables.
     teams = {}
     home_played = away_played = home_goals = away_goals = 0.0
-    for row in home_rows:
-        team_id = (row.get("team") or {}).get("id")
-        if team_id is None:
+    for match in payload.get("matches") or []:
+        if match.get("status") != "FINISHED":
             continue
-        played = number(row.get("playedGames"))
-        gf, ga = number(row.get("goalsFor")), number(row.get("goalsAgainst"))
-        teams.setdefault(team_id, {}).update({
-            "home_played": played, "home_for": gf, "home_against": ga
-        })
-        home_played += played
-        home_goals += gf
-    for row in away_rows:
-        team_id = (row.get("team") or {}).get("id")
-        if team_id is None:
+        score = (match.get("score") or {}).get("fullTime") or {}
+        home_goals_scored, away_goals_scored = score.get("home"), score.get("away")
+        home_team = match.get("homeTeam") or {}
+        away_team = match.get("awayTeam") or {}
+        home_id, away_id = home_team.get("id"), away_team.get("id")
+        if (home_id is None or away_id is None or
+                home_goals_scored is None or away_goals_scored is None):
             continue
-        played = number(row.get("playedGames"))
-        gf, ga = number(row.get("goalsFor")), number(row.get("goalsAgainst"))
-        teams.setdefault(team_id, {}).update({
-            "away_played": played, "away_for": gf, "away_against": ga
-        })
-        away_played += played
-        away_goals += gf
+        home_goals_scored = number(home_goals_scored)
+        away_goals_scored = number(away_goals_scored)
+        home = teams.setdefault(home_id, {})
+        away = teams.setdefault(away_id, {})
+        home["home_played"] = home.get("home_played", 0.0) + 1
+        home["home_for"] = home.get("home_for", 0.0) + home_goals_scored
+        home["home_against"] = home.get("home_against", 0.0) + away_goals_scored
+        away["away_played"] = away.get("away_played", 0.0) + 1
+        away["away_for"] = away.get("away_for", 0.0) + away_goals_scored
+        away["away_against"] = away.get("away_against", 0.0) + home_goals_scored
+        home_played += 1
+        away_played += 1
+        home_goals += home_goals_scored
+        away_goals += away_goals_scored
     if home_played <= 0 or away_played <= 0:
         return None
     return {
@@ -273,26 +266,19 @@ def main_football_data(token):
     standings_requests = 0
     for code, season_key in competition_keys:
         try:
-            # Official v4 docs: one standings request returns TOTAL, HOME and AWAY
-            # blocks for LEAGUE competitions. standingType is not a supported filter.
+            # The competition match subresource defaults to the current season.
+            # Request completed results once, then derive home/away splits directly.
             time.sleep(6.5)
-            standings_payload = football_data_get(
-                token, f"competitions/{code}/standings"
+            history_payload = football_data_get(
+                token, f"competitions/{code}/matches",
+                {"status": "FINISHED", "limit": 500}
             )
             standings_requests += 1
-            model = football_data_league_model(standings_payload)
+            model = football_data_league_model_from_matches(history_payload)
             if model:
                 league_models[(code, season_key)] = model
             else:
-                competition_type = (standings_payload.get("competition") or {}).get("type", "unknown")
-                returned_types = ",".join(
-                    str(x.get("type", "unknown"))
-                    for x in (standings_payload.get("standings") or [])
-                ) or "none"
-                errors.append(
-                    f"{code}: no usable HOME/AWAY tables "
-                    f"(competition type={competition_type}; returned types={returned_types})"
-                )
+                errors.append(f"{code}: no usable finished match scores in current-season history")
         except Exception as exc:
             errors.append(f"{code}: {str(exc)[:180]}")
 
@@ -324,8 +310,8 @@ def main_football_data(token):
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
-        "league_standings_requests": standings_requests,
-        "league_standings_limit": len(competition_keys),
+        "league_match_history_requests": standings_requests,
+        "league_match_history_limit": len(competition_keys),
         "fixtures": fixtures,
         "provider_errors": errors[:10],
         "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
