@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/update_fixtures.py
       - name: Fetch today's and tomorrow's fixtures
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
