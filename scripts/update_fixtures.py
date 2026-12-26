@@ -175,10 +175,16 @@ def football_data_get(token, path, params=None):
         detail = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
 
-def football_data_league_model(payload):
-    tables = payload.get("standings") or []
-    home_rows = next((x.get("table", []) for x in tables if x.get("type") == "HOME"), [])
-    away_rows = next((x.get("table", []) for x in tables if x.get("type") == "AWAY"), [])
+def football_data_league_model(home_payload, away_payload):
+    # Request HOME and AWAY tables explicitly: some API responses only return TOTAL by default.
+    def rows_from(payload):
+        return next(
+            (x.get("table", []) for x in (payload.get("standings") or [])
+             if x.get("type") in {"HOME", "AWAY"}),
+            []
+        )
+    home_rows = rows_from(home_payload)
+    away_rows = rows_from(away_payload)
     if not home_rows or not away_rows:
         return None
     teams = {}
@@ -261,19 +267,27 @@ def main_football_data(token):
             competition_keys.append(key)
 
     league_models, errors = {}, []
-    for index, (code, season_key) in enumerate(competition_keys):
+    standings_requests = 0
+    for code, season_key in competition_keys:
         try:
-            standings = football_data_get(token, f"competitions/{code}/standings")
-            model = football_data_league_model(standings)
+            home_table = football_data_get(
+                token, f"competitions/{code}/standings", {"standingType": "HOME"}
+            )
+            standings_requests += 1
+            time.sleep(6.2)
+            away_table = football_data_get(
+                token, f"competitions/{code}/standings", {"standingType": "AWAY"}
+            )
+            standings_requests += 1
+            model = football_data_league_model(home_table, away_table)
             if model:
                 league_models[(code, season_key)] = model
             else:
-                errors.append(f"{code}: no home/away league tables available")
+                errors.append(f"{code}: provider did not return usable HOME and AWAY tables")
         except Exception as exc:
             errors.append(f"{code}: {str(exc)[:180]}")
-        # Free plan is limited to 10 requests per minute.
-        if index < len(competition_keys) - 1:
-            time.sleep(6.2)
+        # Two standings calls per competition; keep below the 10 requests/minute free-tier limit.
+        time.sleep(6.2)
 
     modeled = qualified = 0
     for fixture in fixtures:
@@ -303,8 +317,8 @@ def main_football_data(token):
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
-        "league_standings_requests": len(league_models),
-        "league_standings_limit": len(competition_keys),
+        "league_standings_requests": standings_requests,
+        "league_standings_limit": len(competition_keys) * 2,
         "fixtures": fixtures,
         "provider_errors": errors[:10],
         "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
