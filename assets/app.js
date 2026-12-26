@@ -1,5 +1,6 @@
 const feed = document.getElementById('fixture-feed');
 const meta = document.getElementById('feed-meta');
+const pipelineStatus = document.getElementById('pipeline-status');
 let predictionData = { status: 'awaiting_data_provider', fixtures: [] };
 let selectedDay = 'today';
 
@@ -42,11 +43,20 @@ fetch('./data/predictions.json', { cache: 'no-store' })
   .then(data => {
     predictionData = data;
     if (meta) meta.textContent = data.generated_at
-      ? 'Updated ' + data.generated_at + ' UTC · ' + (data.fixture_count ?? (data.fixtures || []).length) + ' upcoming fixtures · ' + (data.modeled_fixture_count ?? 0) + ' modeled'
+      ? 'Updated ' + data.generated_at + ' UTC · ' + (data.fixture_count ?? (data.fixtures || []).length) + ' upcoming fixtures · ' + (data.modeled_fixture_count ?? 0) + ' modeled · ' + (data.qualified_market_count ?? 0) + ' markets above threshold'
       : 'Data feed: awaiting provider connection';
+    if (pipelineStatus) {
+      const provider = data.provider || 'Data provider';
+      const errors = Array.isArray(data.provider_errors) ? data.provider_errors.length : 0;
+      pipelineStatus.innerHTML = '<span class="status-dot"></span> ' + escapeHtml(provider) + ' feed connected · ' +
+        (data.modeled_fixture_count ?? 0) + ' fixtures modeled · ' +
+        (errors ? errors + ' provider warnings' : 'no provider warnings') +
+        (data.model_version ? ' · ' + escapeHtml(data.model_version) : '');
+    }
     renderFeed();
   })
   .catch(() => {
     if (meta) meta.textContent = 'Data feed unavailable';
+    if (pipelineStatus) pipelineStatus.textContent = 'Live data feed unavailable';
     if (feed) feed.innerHTML = '<div class="empty-state">The fixture data file could not be loaded. Please check again later.</div>';
   });
