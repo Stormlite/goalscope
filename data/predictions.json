@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T23:04:15+00:00",
+  "generated_at": "2026-12-26T23:35:21+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
   "model_version": "poisson-home-away-v0.2-experimental-football-data",
   "selection_threshold_percent": 80.0,
-  "fixture_count": 4,
-  "modeled_fixture_count": 0,
-  "qualified_market_count": 0,
+  "fixture_count": 7,
+  "modeled_fixture_count": 7,
+  "qualified_market_count": 10,
   "league_match_history_requests": 2,
   "league_match_history_limit": 2,
   "fixtures": [
@@ -20,9 +20,43 @@
       "away_team": "Chelsea FC",
       "kickoff_utc": "2026-12-27 14:00:00",
       "status": "TIMED",
-      "selections": [],
-      "model_status": "withheld",
-      "model_note": "No usable league standings"
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 97.3,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 87.6,
+          "qualifies": true
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 70.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 48.9,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 69.9,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.73,
+      "away_expected_goals": 1.89,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 8,
+        "away_away_matches": 7
+      }
     },
     {
       "id": 567395,
@@ -33,9 +67,43 @@
       "away_team": "CF Estrela da Amadora",
       "kickoff_utc": "2026-12-27 15:30:00",
       "status": "TIMED",
-      "selections": [],
-      "model_status": "withheld",
-      "model_note": "No usable league standings"
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.7,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 82.0,
+          "qualifies": true
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 60.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 38.4,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 62.0,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.74,
+      "away_expected_goals": 1.4,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 8,
+        "away_away_matches": 7
+      }
     },
     {
       "id": 560703,
@@ -46,9 +114,43 @@
       "away_team": "Nottingham Forest FC",
       "kickoff_utc": "2026-12-27 16:30:00",
       "status": "TIMED",
-      "selections": [],
-      "model_status": "withheld",
-      "model_note": "No usable league standings"
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 96.8,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 85.9,
+          "qualifies": true
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 67.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 45.2,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 67.4,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.8,
+      "away_expected_goals": 1.65,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 8
+      }
     },
     {
       "id": 560704,
@@ -59,15 +161,187 @@
       "away_team": "Arsenal FC",
       "kickoff_utc": "2026-12-27 19:00:00",
       "status": "TIMED",
-      "selections": [],
-      "model_status": "withheld",
-      "model_note": "No usable league standings"
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.7,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 79.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 56.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 33.7,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 57.7,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.22,
+      "away_expected_goals": 1.71,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 8
+      }
+    },
+    {
+      "id": 567399,
+      "day": "day_after_tomorrow",
+      "competition": "Primeira Liga",
+      "country": "Portugal",
+      "home_team": "CS Marítimo",
+      "away_team": "Sporting Clube de Braga",
+      "kickoff_utc": "2026-12-28 18:00:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 92.1,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 72.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 46.6,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 25.1,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 50.7,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.08,
+      "away_expected_goals": 1.46,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 8
+      }
+    },
+    {
+      "id": 567398,
+      "day": "day_after_tomorrow",
+      "competition": "Primeira Liga",
+      "country": "Portugal",
+      "home_team": "Gil Vicente FC",
+      "away_team": "FC Arouca",
+      "kickoff_utc": "2026-12-28 18:45:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 87.2,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 60.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 33.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 15.3,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 41.2,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.08,
+      "away_expected_goals": 0.98,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 8,
+        "away_away_matches": 8
+      }
+    },
+    {
+      "id": 567394,
+      "day": "day_after_tomorrow",
+      "competition": "Primeira Liga",
+      "country": "Portugal",
+      "home_team": "FC Porto",
+      "away_team": "CD Nacional",
+      "kickoff_utc": "2026-12-28 20:45:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.2,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 77.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 54.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 31.9,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 50.4,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.97,
+      "away_expected_goals": 0.88,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 7
+      }
     }
   ],
-  "provider_errors": [
-    "PL: no usable finished match scores in current-season history",
-    "PPL: no usable finished match scores in current-season history"
-  ],
+  "provider_errors": [],
   "note": "Experimental Poisson estimates from finished current-season match scores in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
-  "history_records_added": 0
+  "history_records_added": 7
 }
