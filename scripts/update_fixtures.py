@@ -263,8 +263,10 @@ def main_football_data(token):
             "model_status": "pending",
         }
         fixtures.append(row)
+        # Standings are meaningful for LEAGUE competitions. Cup formats may
+        # return no standings or group-specific tables, so skip those requests.
         key = (code, season_key)
-        if code and key not in competition_keys:
+        if comp.get("type") == "LEAGUE" and code and key not in competition_keys:
             competition_keys.append(key)
 
     league_models, errors = {}, []
