@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:48:44+00:00",
+  "generated_at": "2026-12-26T22:56:16+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
@@ -65,8 +65,8 @@
     }
   ],
   "provider_errors": [
-    "PL: provider did not return usable HOME and AWAY tables",
-    "PPL: provider did not return usable HOME and AWAY tables"
+    "PL: no usable HOME/AWAY tables (competition type=LEAGUE; returned types=TOTAL)",
+    "PPL: no usable HOME/AWAY tables (competition type=LEAGUE; returned types=TOTAL)"
   ],
   "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
   "history_records_added": 0
