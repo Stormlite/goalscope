@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """GoalScope fixture ingestion and experimental Poisson goals model.
 
-Uses API-Football fixtures + league standings. This is an experimental,
-transparent baseline—not a calibrated betting model. It publishes no market
-selection unless the estimated probability meets the configured threshold and
-both teams have adequate home/away sample sizes.
+Uses football-data.org current-season competition match history when configured,
+otherwise API-Football fixtures and standings. This is an experimental,
+transparent baseline—not a calibrated betting model. It withholds estimates
+when the underlying sample is insufficient.
 """
 import json
 import math
@@ -22,6 +22,7 @@ OUTPUT = Path("data/predictions.json")
 HISTORY = Path("data/prediction-history.jsonl")
 MIN_SPLIT_MATCHES = 6
 MAX_STANDINGS_REQUESTS = 45
+API_FOOTBALL_MIN_REQUEST_INTERVAL = 6.5
 SELECTION_THRESHOLD = 80.0
 PRIOR_MATCHES = 8.0
 MODEL_VERSION = "poisson-home-away-v0.1-experimental"
@@ -184,7 +185,9 @@ def football_data_league_model_from_matches(payload):
         if match.get("status") != "FINISHED":
             continue
         score = (match.get("score") or {}).get("fullTime") or {}
-        home_goals_scored, away_goals_scored = score.get("home"), score.get("away")
+        # football-data.org v4 names these keys homeTeam and awayTeam.
+        home_goals_scored = score.get("homeTeam")
+        away_goals_scored = score.get("awayTeam")
         home_team = match.get("homeTeam") or {}
         away_team = match.get("awayTeam") or {}
         home_id, away_id = home_team.get("id"), away_team.get("id")
@@ -243,7 +246,7 @@ def main_football_data(token):
             "id": item.get("id"),
             "day": "today" if kickoff.date() == today else "tomorrow",
             "competition": comp.get("name") or "Competition unavailable",
-            "country": (comp.get("area") or {}).get("name", ""),
+            "country": (item.get("area") or {}).get("name", ""),
             "league_id": code,
             "season": season_key,
             "home_id": home.get("id"),
@@ -271,7 +274,7 @@ def main_football_data(token):
             time.sleep(6.5)
             history_payload = football_data_get(
                 token, f"competitions/{code}/matches",
-                {"status": "FINISHED", "limit": 500}
+                {"status": "FINISHED"}
             )
             league_history_requests += 1
             model = football_data_league_model_from_matches(history_payload)
@@ -369,6 +372,7 @@ def main():
     today = now.date()
     tomorrow = today + timedelta(days=1)
     raw = api_get(api_key, "fixtures", {"date": today.isoformat(), "timezone": "UTC"})
+    time.sleep(API_FOOTBALL_MIN_REQUEST_INTERVAL)
     raw += api_get(api_key, "fixtures", {"date": tomorrow.isoformat(), "timezone": "UTC"})
     fixtures = []
     league_keys = []
@@ -410,13 +414,14 @@ def main():
     errors = []
     for key in league_keys[:MAX_STANDINGS_REQUESTS]:
         try:
+            time.sleep(API_FOOTBALL_MIN_REQUEST_INTERVAL)
             response = api_get(api_key, "standings", {"league": key[0], "season": key[1]})
             model = build_league_model(response)
             if model:
                 league_models[key] = model
         except Exception as exc:
             errors.append(f"League {key[0]} season {key[1]}: {str(exc)[:180]}")
-        time.sleep(0.15)
+        
 
     modeled = 0
     qualified = 0
@@ -448,7 +453,7 @@ def main():
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
-        "league_league_history_requests": len(league_models),
+        "league_standings_requests": len(league_models),
         "league_standings_limit": MAX_STANDINGS_REQUESTS,
         "fixtures": fixtures,
         "provider_errors": errors[:10],
