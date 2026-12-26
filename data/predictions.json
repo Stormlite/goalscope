@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:38:12+00:00",
+  "generated_at": "2026-12-26T22:45:37+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
@@ -8,8 +8,8 @@
   "fixture_count": 4,
   "modeled_fixture_count": 0,
   "qualified_market_count": 0,
-  "league_standings_requests": 0,
-  "league_standings_limit": 2,
+  "league_standings_requests": 4,
+  "league_standings_limit": 4,
   "fixtures": [
     {
       "id": 560706,
@@ -65,8 +65,8 @@
     }
   ],
   "provider_errors": [
-    "PL: no home/away league tables available",
-    "PPL: no home/away league tables available"
+    "PL: provider did not return usable HOME and AWAY tables",
+    "PPL: provider did not return usable HOME and AWAY tables"
   ],
   "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
   "history_records_added": 0
