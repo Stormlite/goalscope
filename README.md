@@ -2,12 +2,12 @@
 
 ## GoalScope implementation status
 
-The initial website shell is committed: a responsive dashboard, Today/Tomorrow controls, market categories, transparency notes, and a GitHub Pages deployment workflow. The fixture feed remains empty until a licensed data provider and market-specific prediction pipeline are configured. No fixture or probability data is fabricated.
+The site now has a live fixture feed, Today/Tomorrow controls, experimental goals estimates where current-season data is sufficient, a market roadmap, transparency notes, and GitHub Pages deployment. Only the goals baseline is implemented at present; the other market families remain planned and must not be represented as active predictions. No fixture or probability data is fabricated.
 
 To publish, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if needed. Then inspect the **Actions** tab for the Pages deployment.
 
 
-## Experimental goals baseline (v0.1)
+## Experimental goals baseline (v0.2)
 
 The fixture refresh job now:
 - Fetches upcoming fixtures for today and tomorrow in UTC.
