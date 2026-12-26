@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:45:37+00:00",
+  "generated_at": "2026-12-26T22:48:44+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
@@ -8,8 +8,8 @@
   "fixture_count": 4,
   "modeled_fixture_count": 0,
   "qualified_market_count": 0,
-  "league_standings_requests": 4,
-  "league_standings_limit": 4,
+  "league_standings_requests": 2,
+  "league_standings_limit": 2,
   "fixtures": [
     {
       "id": 560706,
