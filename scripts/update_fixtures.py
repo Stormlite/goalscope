@@ -159,7 +159,200 @@ def estimate_fixture(fixture, league_models):
         },
     }, None
 
+
+def football_data_get(token, path, params=None):
+    query = urllib.parse.urlencode(params or {})
+    url = "https://api.football-data.org/v4/" + path.lstrip("/")
+    if query:
+        url += "?" + query
+    request = urllib.request.Request(
+        url, headers={"X-Auth-Token": token, "Accept": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=35) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:400]
+        raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
+
+def football_data_league_model(payload):
+    tables = payload.get("standings") or []
+    home_rows = next((x.get("table", []) for x in tables if x.get("type") == "HOME"), [])
+    away_rows = next((x.get("table", []) for x in tables if x.get("type") == "AWAY"), [])
+    if not home_rows or not away_rows:
+        return None
+    teams = {}
+    home_played = away_played = home_goals = away_goals = 0.0
+    for row in home_rows:
+        team_id = (row.get("team") or {}).get("id")
+        if team_id is None:
+            continue
+        played = number(row.get("playedGames"))
+        gf, ga = number(row.get("goalsFor")), number(row.get("goalsAgainst"))
+        teams.setdefault(team_id, {}).update({
+            "home_played": played, "home_for": gf, "home_against": ga
+        })
+        home_played += played
+        home_goals += gf
+    for row in away_rows:
+        team_id = (row.get("team") or {}).get("id")
+        if team_id is None:
+            continue
+        played = number(row.get("playedGames"))
+        gf, ga = number(row.get("goalsFor")), number(row.get("goalsAgainst"))
+        teams.setdefault(team_id, {}).update({
+            "away_played": played, "away_for": gf, "away_against": ga
+        })
+        away_played += played
+        away_goals += gf
+    if home_played <= 0 or away_played <= 0:
+        return None
+    return {
+        "teams": teams,
+        "home_avg": home_goals / home_played,
+        "away_avg": away_goals / away_played,
+    }
+
+def main_football_data(token):
+    now = datetime.now(timezone.utc)
+    today = now.date()
+    tomorrow = today + timedelta(days=1)
+    # One request retrieves fixtures across the competitions available to this token.
+    matches_payload = football_data_get(token, "matches", {
+        "dateFrom": today.isoformat(), "dateTo": tomorrow.isoformat()
+    })
+    fixtures, competition_keys = [], []
+    for item in matches_payload.get("matches", []):
+        status = item.get("status")
+        if status not in {"SCHEDULED", "TIMED"}:
+            continue
+        kickoff_text = item.get("utcDate") or ""
+        try:
+            kickoff = datetime.fromisoformat(kickoff_text.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if kickoff <= now:
+            continue
+        comp = item.get("competition") or {}
+        season = item.get("season") or {}
+        home, away = item.get("homeTeam") or {}, item.get("awayTeam") or {}
+        code = comp.get("code")
+        season_key = (season.get("startDate") or str(today.year))[:4]
+        row = {
+            "id": item.get("id"),
+            "day": "today" if kickoff.date() == today else "tomorrow",
+            "competition": comp.get("name") or "Competition unavailable",
+            "country": (comp.get("area") or {}).get("name", ""),
+            "league_id": code,
+            "season": season_key,
+            "home_id": home.get("id"),
+            "away_id": away.get("id"),
+            "home_team": home.get("name") or "Home team",
+            "away_team": away.get("name") or "Away team",
+            "kickoff_utc": kickoff.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+            "status": status,
+            "selections": [],
+            "model_status": "pending",
+        }
+        fixtures.append(row)
+        key = (code, season_key)
+        if code and key not in competition_keys:
+            competition_keys.append(key)
+
+    league_models, errors = {}, []
+    for index, (code, season_key) in enumerate(competition_keys):
+        try:
+            standings = football_data_get(token, f"competitions/{code}/standings")
+            model = football_data_league_model(standings)
+            if model:
+                league_models[(code, season_key)] = model
+            else:
+                errors.append(f"{code}: no home/away league tables available")
+        except Exception as exc:
+            errors.append(f"{code}: {str(exc)[:180]}")
+        # Free plan is limited to 10 requests per minute.
+        if index < len(competition_keys) - 1:
+            time.sleep(6.2)
+
+    modeled = qualified = 0
+    for fixture in fixtures:
+        estimate, reason = estimate_fixture(fixture, league_models)
+        if estimate:
+            fixture.update(estimate)
+            fixture["model_status"] = "experimental_estimate"
+            modeled += 1
+            qualified += sum(1 for x in estimate["selections"] if x["qualifies"])
+        else:
+            fixture["model_status"] = "withheld"
+            fixture["model_note"] = reason
+            fixture["selections"] = []
+
+    for fixture in fixtures:
+        for key in ("league_id", "season", "home_id", "away_id"):
+            fixture.pop(key, None)
+
+    generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    data = {
+        "generated_at": generated,
+        "timezone": "UTC",
+        "provider": "football-data.org",
+        "status": "experimental_model",
+        "model_version": MODEL_VERSION + "-football-data",
+        "selection_threshold_percent": SELECTION_THRESHOLD,
+        "fixture_count": len(fixtures),
+        "modeled_fixture_count": modeled,
+        "qualified_market_count": qualified,
+        "league_standings_requests": len(league_models),
+        "league_standings_limit": len(competition_keys),
+        "fixtures": fixtures,
+        "provider_errors": errors[:10],
+        "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
+    }
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    existing = set()
+    if HISTORY.exists():
+        for line in HISTORY.read_text(encoding="utf-8").splitlines():
+            try:
+                record = json.loads(line)
+                existing.add((record.get("fixture_id"), record.get("model_version")))
+            except json.JSONDecodeError:
+                continue
+    new_records = []
+    for fixture in fixtures:
+        if fixture.get("model_status") != "experimental_estimate":
+            continue
+        key = (fixture.get("id"), MODEL_VERSION + "-football-data")
+        if key in existing:
+            continue
+        new_records.append({
+            "fixture_id": fixture.get("id"),
+            "kickoff_utc": fixture.get("kickoff_utc"),
+            "competition": fixture.get("competition"),
+            "home_team": fixture.get("home_team"),
+            "away_team": fixture.get("away_team"),
+            "recorded_at": generated,
+            "model_version": MODEL_VERSION + "-football-data",
+            "experimental": True,
+            "home_expected_goals": fixture.get("home_expected_goals"),
+            "away_expected_goals": fixture.get("away_expected_goals"),
+            "selections": fixture.get("selections", []),
+        })
+    if new_records:
+        with HISTORY.open("a", encoding="utf-8") as handle:
+            for record in new_records:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+    data["history_records_added"] = len(new_records)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print(f"Provider: football-data.org | Fixtures: {len(fixtures)} | Modeled: {modeled} | Qualified markets: {qualified} | Standings loaded: {len(league_models)}")
+    if errors:
+        print("Provider warnings: " + " | ".join(errors[:3]))
+    return 0
+
 def main():
+    football_data_token = os.environ.get("FOOTBALL_DATA_API_KEY", "").strip()
+    if football_data_token:
+        return main_football_data(football_data_token)
     api_key = os.environ.get("API_FOOTBALL_KEY", "").strip()
     if not api_key:
         print("Missing API_FOOTBALL_KEY Actions secret.")
