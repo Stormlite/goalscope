@@ -20,3 +20,10 @@ The fixture refresh job now:
 The baseline is not a validated betting system. League-table aggregates are a limited feature set and do not account for injuries, lineups, recent form, schedule congestion or market prices. No long-run hit rate is claimed. Historical evaluation and calibration are required before describing it as reliable.
 
 The scheduled fixture refreshes run at 11:13 and 23:13 UTC to capture next-day fixtures before midnight while keeping request use within the free tier's approximate 100-request daily allowance. Manual runs can consume additional requests.
+
+
+## Current-season data source option
+
+The API-Football free plan currently limits season access to 2022–2024, so its current 2026 standings requests are rejected. The refresh script now supports football-data.org as an alternate current-season source when the `FOOTBALL_DATA_API_KEY` Actions secret is configured. Its free tier covers 12 competitions, current-season fixtures/results and league tables, with delayed scores and a 10-requests-per-minute limit. The model only estimates fixtures where the provider supplies home and away tables and each side meets the minimum sample requirement. Other competitions remain unavailable on this source and are not assigned fabricated estimates.
+
+To enable it, create a free token at https://www.football-data.org/client/register and save it in GitHub Actions secrets as `FOOTBALL_DATA_API_KEY`. Keep it secret; do not put it in website code. If the secret is absent, the workflow falls back to the API-Football fixture feed, but current-season model estimates will remain unavailable on the free API-Football plan.
