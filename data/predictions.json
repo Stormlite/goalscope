@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26T23:00:00+00:00",
+  "generated_at": "2026-12-26T23:04:15+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
-  "model_version": "poisson-home-away-v0.1-experimental-football-data",
+  "model_version": "poisson-home-away-v0.2-experimental-football-data",
   "selection_threshold_percent": 80.0,
   "fixture_count": 4,
   "modeled_fixture_count": 0,
