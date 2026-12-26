@@ -51,7 +51,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             echo "Sync attempt $attempt of 5"
             git fetch origin main
-            if ! git rebase origin/main; then
+            if ! git rebase -X theirs origin/main; then
               echo "::error::Could not rebase fixture data onto latest main. No remote history was overwritten."
               git rebase --abort || true
               exit 1
