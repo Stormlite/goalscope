@@ -355,10 +355,10 @@ def main_football_data(token):
     if new_records:
         with HISTORY.open("a", encoding="utf-8") as handle:
             for record in new_records:
-                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
     data["history_records_added"] = len(new_records)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Provider: football-data.org | Fixtures: {len(fixtures)} | Modeled: {modeled} | Qualified markets: {qualified} | League histories loaded: {len(league_models)}")
     if errors:
         print("Provider warnings: " + " | ".join(errors[:3]))
