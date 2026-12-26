@@ -11,7 +11,7 @@ To publish, open **Settings → Pages** and select **GitHub Actions** as the bui
 
 The fixture refresh job now:
 - Fetches upcoming fixtures for today and tomorrow in UTC.
-- Requests standings only for competitions identified by the API as LEAGUE; cup competitions are skipped because their standings may be unavailable or group-specific.
+- Requests finished current-season match history only for competitions identified by the API as LEAGUE; derives home/away goal rates directly from match scores rather than assuming the standings endpoint returns split tables.
 - Builds a simple independent home/away Poisson estimate for Over 0.5, 1.5, 2.5, 3.5 and BTTS.
 - Requires at least six home matches for the home team and six away matches for the away team; otherwise it withholds the estimate.
 - Uses an 80% display filter, but clearly labels all outputs experimental and uncalibrated.
@@ -19,7 +19,7 @@ The fixture refresh job now:
 
 The baseline is not a validated betting system. League-table aggregates are a limited feature set and do not account for injuries, lineups, recent form, schedule congestion or market prices. No long-run hit rate is claimed. Historical evaluation and calibration are required before describing it as reliable.
 
-The scheduled fixture refreshes run at 11:13 and 23:13 UTC. Each run makes one fixtures request plus at most one standings request per eligible league competition (up to 12 in the Free-plan coverage), for a maximum of 13 requests per run / 26 per day across the two scheduled runs. Standings requests are spaced 6.5 seconds apart, including a delay after the fixtures request, to stay below the documented 10-requests-per-minute Free-plan limit. Manual runs consume additional requests; avoid repeated manual runs while debugging. The registered Free-plan documentation does not specify a 100-request daily cap.
+The scheduled fixture refreshes run at 11:13 and 23:13 UTC. Each run makes one fixtures request plus at most one finished-match-history request per eligible league competition (up to 12 in the Free-plan coverage), for a maximum of 13 requests per run / 26 per day across the two scheduled runs. History requests are spaced 6.5 seconds apart, including a delay after the fixtures request, to stay below the documented 10-requests-per-minute Free-plan limit. Manual runs consume additional requests; avoid repeated manual runs while debugging. The registered Free-plan documentation does not specify a 100-request daily cap.
 
 
 ## Current-season data source option
