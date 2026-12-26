@@ -175,16 +175,17 @@ def football_data_get(token, path, params=None):
         detail = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
 
-def football_data_league_model(home_payload, away_payload):
-    # Request HOME and AWAY tables explicitly: some API responses only return TOTAL by default.
-    def rows_from(payload):
+def football_data_league_model(payload):
+    # v4 returns multiple typed tables in one response for LEAGUE competitions.
+    # Select each type explicitly; never let HOME satisfy the AWAY lookup.
+    standings = payload.get("standings") or []
+    def rows_from(table_type):
         return next(
-            (x.get("table", []) for x in (payload.get("standings") or [])
-             if x.get("type") in {"HOME", "AWAY"}),
+            (x.get("table", []) for x in standings if x.get("type") == table_type),
             []
         )
-    home_rows = rows_from(home_payload)
-    away_rows = rows_from(away_payload)
+    home_rows = rows_from("HOME")
+    away_rows = rows_from("AWAY")
     if not home_rows or not away_rows:
         return None
     teams = {}
@@ -272,19 +273,26 @@ def main_football_data(token):
         try:
             # Official v4 docs: one standings request returns TOTAL, HOME and AWAY
             # blocks for LEAGUE competitions. standingType is not a supported filter.
+            time.sleep(6.5)
             standings_payload = football_data_get(
                 token, f"competitions/{code}/standings"
             )
             standings_requests += 1
-            model = football_data_league_model(standings_payload, standings_payload)
+            model = football_data_league_model(standings_payload)
             if model:
                 league_models[(code, season_key)] = model
             else:
-                errors.append(f"{code}: provider did not return usable HOME and AWAY tables")
+                competition_type = (standings_payload.get("competition") or {}).get("type", "unknown")
+                returned_types = ",".join(
+                    str(x.get("type", "unknown"))
+                    for x in (standings_payload.get("standings") or [])
+                ) or "none"
+                errors.append(
+                    f"{code}: no usable HOME/AWAY tables "
+                    f"(competition type={competition_type}; returned types={returned_types})"
+                )
         except Exception as exc:
             errors.append(f"{code}: {str(exc)[:180]}")
-        # One standings request per competition; remain within the 10 requests/minute free-tier limit.
-        time.sleep(6.2)
 
     modeled = qualified = 0
     for fixture in fixtures:
