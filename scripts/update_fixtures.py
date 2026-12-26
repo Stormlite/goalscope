@@ -25,7 +25,7 @@ MAX_STANDINGS_REQUESTS = 45
 API_FOOTBALL_MIN_REQUEST_INTERVAL = 6.5
 SELECTION_THRESHOLD = 80.0
 PRIOR_MATCHES = 8.0
-MODEL_VERSION = "poisson-home-away-v0.1-experimental"
+MODEL_VERSION = "poisson-home-away-v0.2-experimental"
 UPCOMING_STATUSES = {"NS", "TBD"}
 
 def api_get(api_key, endpoint, params):
