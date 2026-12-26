@@ -263,7 +263,7 @@ def main_football_data(token):
             competition_keys.append(key)
 
     league_models, errors = {}, []
-    standings_requests = 0
+    league_history_requests = 0
     for code, season_key in competition_keys:
         try:
             # The competition match subresource defaults to the current season.
@@ -273,7 +273,7 @@ def main_football_data(token):
                 token, f"competitions/{code}/matches",
                 {"status": "FINISHED", "limit": 500}
             )
-            standings_requests += 1
+            league_history_requests += 1
             model = football_data_league_model_from_matches(history_payload)
             if model:
                 league_models[(code, season_key)] = model
@@ -310,11 +310,11 @@ def main_football_data(token):
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
-        "league_match_history_requests": standings_requests,
+        "league_match_history_requests": league_history_requests,
         "league_match_history_limit": len(competition_keys),
         "fixtures": fixtures,
         "provider_errors": errors[:10],
-        "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
+        "note": "Experimental Poisson estimates from finished current-season match scores in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
     }
     HISTORY.parent.mkdir(parents=True, exist_ok=True)
     existing = set()
@@ -352,7 +352,7 @@ def main_football_data(token):
     data["history_records_added"] = len(new_records)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
-    print(f"Provider: football-data.org | Fixtures: {len(fixtures)} | Modeled: {modeled} | Qualified markets: {qualified} | Standings loaded: {len(league_models)}")
+    print(f"Provider: football-data.org | Fixtures: {len(fixtures)} | Modeled: {modeled} | Qualified markets: {qualified} | League histories loaded: {len(league_models)}")
     if errors:
         print("Provider warnings: " + " | ".join(errors[:3]))
     return 0
@@ -448,7 +448,7 @@ def main():
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
-        "league_standings_requests": len(league_models),
+        "league_league_history_requests": len(league_models),
         "league_standings_limit": MAX_STANDINGS_REQUESTS,
         "fixtures": fixtures,
         "provider_errors": errors[:10],
@@ -490,7 +490,7 @@ def main():
     data["history_records_added"] = len(new_records)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Fixtures: {len(fixtures)} | Modeled: {modeled} | Threshold-qualified markets: {qualified} | History records added: {len(new_records)} | Standings loaded: {len(league_models)}")
+    print(f"Fixtures: {len(fixtures)} | Modeled: {modeled} | Threshold-qualified markets: {qualified} | History records added: {len(new_records)} | League histories loaded: {len(league_models)}")
     if errors:
         print("Provider warnings: " + " | ".join(errors[:3]))
     return 0
