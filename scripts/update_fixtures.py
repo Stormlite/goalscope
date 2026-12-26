@@ -217,9 +217,10 @@ def main_football_data(token):
     now = datetime.now(timezone.utc)
     today = now.date()
     tomorrow = today + timedelta(days=1)
-    # One request retrieves fixtures across the competitions available to this token.
+    day_after_tomorrow = tomorrow + timedelta(days=1)
+    # football-data.org treats dateTo as EXCLUSIVE. Add one day to include tomorrow.
     matches_payload = football_data_get(token, "matches", {
-        "dateFrom": today.isoformat(), "dateTo": tomorrow.isoformat()
+        "dateFrom": today.isoformat(), "dateTo": day_after_tomorrow.isoformat()
     })
     fixtures, competition_keys = [], []
     for item in matches_payload.get("matches", []):
