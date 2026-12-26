@@ -270,23 +270,20 @@ def main_football_data(token):
     standings_requests = 0
     for code, season_key in competition_keys:
         try:
-            home_table = football_data_get(
-                token, f"competitions/{code}/standings", {"standingType": "HOME"}
+            # Official v4 docs: one standings request returns TOTAL, HOME and AWAY
+            # blocks for LEAGUE competitions. standingType is not a supported filter.
+            standings_payload = football_data_get(
+                token, f"competitions/{code}/standings"
             )
             standings_requests += 1
-            time.sleep(6.2)
-            away_table = football_data_get(
-                token, f"competitions/{code}/standings", {"standingType": "AWAY"}
-            )
-            standings_requests += 1
-            model = football_data_league_model(home_table, away_table)
+            model = football_data_league_model(standings_payload, standings_payload)
             if model:
                 league_models[(code, season_key)] = model
             else:
                 errors.append(f"{code}: provider did not return usable HOME and AWAY tables")
         except Exception as exc:
             errors.append(f"{code}: {str(exc)[:180]}")
-        # Two standings calls per competition; keep below the 10 requests/minute free-tier limit.
+        # One standings request per competition; remain within the 10 requests/minute free-tier limit.
         time.sleep(6.2)
 
     modeled = qualified = 0
@@ -318,7 +315,7 @@ def main_football_data(token):
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
         "league_standings_requests": standings_requests,
-        "league_standings_limit": len(competition_keys) * 2,
+        "league_standings_limit": len(competition_keys),
         "fixtures": fixtures,
         "provider_errors": errors[:10],
         "note": "Experimental Poisson estimates from current-season home/away tables in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
