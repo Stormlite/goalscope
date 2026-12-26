@@ -11,7 +11,7 @@ To publish, open **Settings → Pages** and select **GitHub Actions** as the bui
 
 The fixture refresh job now:
 - Fetches upcoming fixtures for today and tomorrow in UTC.
-- Requests finished current-season match history only for competitions identified by the API as LEAGUE; derives home/away goal rates directly from match scores rather than assuming the standings endpoint returns split tables.
+- Requests finished current-season match history only for competitions identified by the API as LEAGUE; derives home/away goal rates directly from the v4 full-time score fields (`homeTeam` and `awayTeam`) rather than assuming the standings endpoint returns split tables.
 - Builds a simple independent home/away Poisson estimate for Over 0.5, 1.5, 2.5, 3.5 and BTTS.
 - Requires at least six home matches for the home team and six away matches for the away team; otherwise it withholds the estimate.
 - Uses an 80% display filter, but clearly labels all outputs experimental and uncalibrated.
@@ -19,11 +19,16 @@ The fixture refresh job now:
 
 The baseline is not a validated betting system. League-table aggregates are a limited feature set and do not account for injuries, lineups, recent form, schedule congestion or market prices. No long-run hit rate is claimed. Historical evaluation and calibration are required before describing it as reliable.
 
-The scheduled fixture refreshes run at 11:13 and 23:13 UTC. Each run makes one fixtures request plus at most one finished-match-history request per eligible league competition (up to 12 in the Free-plan coverage), for a maximum of 13 requests per run / 26 per day across the two scheduled runs. History requests are spaced 6.5 seconds apart, including a delay after the fixtures request, to stay below the documented 10-requests-per-minute Free-plan limit. Manual runs consume additional requests; avoid repeated manual runs while debugging. The registered Free-plan documentation does not specify a 100-request daily cap.
+The scheduled fixture refreshes run at 11:13 and 23:13 UTC.
 
+**Provider request limits are different:**
+- **API-Football Free:** 100 requests per day and 10 requests per minute. The fallback path uses two fixture requests plus at most 45 standings requests per run (47 maximum); two scheduled runs use at most 94 requests/day. Requests are spaced by 6.5 seconds. Manual runs count toward the same daily quota, so avoid unnecessary reruns.
+- **football-data.org Free:** 10 requests per minute and coverage of 12 competitions; its published Free plan does not list a 100-request daily quota. This path uses one fixtures request plus at most one finished-match-history request per eligible league competition (up to 12), for at most 13 requests per run / 26 across the two scheduled runs. Requests are spaced by 6.5 seconds.
+
+These are upper bounds, not targets. Actual calls depend on the number of competitions in the fixture feed. Provider limits and coverage can change; see the official [API-Football pricing](https://www.api-football.com/pricing), [API-Football rate-limit guidance](https://www.api-football.com/news/post/how-ratelimit-works), and [football-data.org pricing](https://www.football-data.org/pricing) / [request-throttling policy](https://docs.football-data.org/general/v4/policies.html).
 
 ## Current-season data source option
 
-The API-Football free plan currently limits season access to 2022–2024, so its current 2026 standings requests are rejected. The refresh script now supports football-data.org as an alternate current-season source when the `FOOTBALL_DATA_API_KEY` Actions secret is configured. Its free tier covers 12 competitions, current-season fixtures/results and league tables, with delayed scores and a 10-requests-per-minute limit. The model only estimates fixtures where the provider supplies home and away tables and each side meets the minimum sample requirement. Other competitions remain unavailable on this source and are not assigned fabricated estimates.
+The API-Football free plan is limited to 100 requests/day and 10 requests/minute, and currently restricts access to some current-season data (the 2026 standings request returned a provider restriction in our test). The refresh script now supports football-data.org as an alternate current-season source when the `FOOTBALL_DATA_API_KEY` Actions secret is configured. Its free tier covers 12 competitions, current-season fixtures/results and league tables, with delayed scores and a 10-requests-per-minute limit. The model only estimates fixtures where the provider supplies home and away tables and each side meets the minimum sample requirement. Other competitions remain unavailable on this source and are not assigned fabricated estimates.
 
 To enable it, create a free token at https://www.football-data.org/client/register and save it in GitHub Actions secrets as `FOOTBALL_DATA_API_KEY`. Keep it secret; do not put it in website code. If the secret is absent, the workflow falls back to the API-Football fixture feed, but current-season model estimates will remain unavailable on the free API-Football plan.
