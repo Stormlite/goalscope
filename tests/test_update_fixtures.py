@@ -1,0 +1,81 @@
+import importlib.util
+import json
+import os
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "update_fixtures.py"
+spec = importlib.util.spec_from_file_location("uf", SCRIPT)
+uf = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(uf)
+
+
+def finished(score, home_id=1, away_id=2):
+    return {"status": "FINISHED", "score": score,
+            "homeTeam": {"id": home_id}, "awayTeam": {"id": away_id}}
+
+
+class ParserTests(unittest.TestCase):
+    def test_reads_v4_score_keys(self):
+        model = uf.football_data_league_model_from_matches(
+            {"matches": [finished({"fullTime": {"home": 3, "away": 1}})]})
+        self.assertEqual((model["home_avg"], model["away_avg"]), (3, 1))
+
+    def test_prefers_90_minute_score(self):
+        score = {"fullTime": {"home": 7, "away": 6}, "regularTime": {"home": 1, "away": 1}}
+        model = uf.football_data_league_model_from_matches({"matches": [finished(score)]})
+        self.assertEqual((model["home_avg"], model["away_avg"]), (1, 1))
+
+
+class PipelineTests(unittest.TestCase):
+    def test_writes_valid_files_and_records_once(self):
+        kickoff = (datetime.now(timezone.utc) + timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        upcoming = {"matches": [{
+            "id": 99, "status": "TIMED", "utcDate": kickoff,
+            "competition": {"code": "PL", "type": "LEAGUE", "name": "PL"},
+            "season": {"startDate": "2026-08-01"},
+            "homeTeam": {"id": 1}, "awayTeam": {"id": 2}}]}
+        history_payload = {"matches": [
+            finished({"fullTime": {"home": 2, "away": 1}}, home_id=1, away_id=10+i)
+            for i in range(6)
+        ] + [
+            finished({"fullTime": {"home": 1, "away": 2}}, home_id=20+i, away_id=2)
+            for i in range(6)
+        ]}
+        def fake_get(token, path, params=None):
+            return upcoming if path == "matches" else history_payload
+        old = os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            os.chdir(tmp)
+            try:
+                with mock.patch.object(uf, "football_data_get", fake_get), mock.patch.object(uf.time, "sleep"):
+                    uf.main_football_data("x")
+                    uf.main_football_data("x")
+                data = json.loads(uf.OUTPUT.read_text(encoding="utf-8"))
+                lines = uf.HISTORY.read_text(encoding="utf-8").splitlines()
+                for line in lines:
+                    json.loads(line)
+            finally:
+                os.chdir(old)
+        self.assertEqual(data["modeled_fixture_count"], 1)
+        self.assertEqual(len(lines), 1)
+
+    def test_corrupt_history_fails_loudly(self):
+        old = os.getcwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            os.chdir(tmp)
+            try:
+                Path("data").mkdir()
+                Path("data/prediction-history.jsonl").write_text("{bad json}\n", encoding="utf-8")
+                with mock.patch.object(uf, "football_data_get", return_value={"matches": []}), mock.patch.object(uf.time, "sleep"):
+                    with self.assertRaisesRegex(RuntimeError, "Corrupt line"):
+                        uf.main_football_data("x")
+            finally:
+                os.chdir(old)
+
+
+if __name__ == "__main__":
+    unittest.main()

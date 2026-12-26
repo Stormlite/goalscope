@@ -7,9 +7,23 @@ let selectedDay = 'today';
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
+function accraDateKey(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Accra', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return values.year + '-' + values.month + '-' + values.day;
+}
 function renderFeed() {
   if (!feed) return;
-  const rows = (predictionData.fixtures || []).filter(item => item.day === selectedDay);
+  const now = new Date();
+  const [year, month, day] = accraDateKey(now).split('-').map(Number);
+  const targetDay = new Date(Date.UTC(year, month - 1, day + (selectedDay === 'tomorrow' ? 1 : 0)))
+    .toISOString().slice(0, 10);
+  const rows = (predictionData.fixtures || []).filter(item => {
+    const kickoff = new Date(String(item.kickoff_utc).replace(' ', 'T') + 'Z');
+    return Number.isFinite(kickoff.getTime()) && kickoff > now && accraDateKey(kickoff) === targetDay;
+  });
   if (!rows.length) {
     const message = predictionData.status === 'awaiting_data_provider'
       ? 'Live fixtures are not connected yet. No predictions or fixtures are invented.'
@@ -18,16 +32,24 @@ function renderFeed() {
     return;
   }
   feed.innerHTML = rows.map(item => {
-    const markets = (item.selections || []).map(selection => {
-      const qualified = selection.qualifies === true;
-      return '<div class="selection"><span>' + escapeHtml(selection.market) +
-        (qualified ? ' <em class="qualifies">≥80% filter</em>' : '') +
-        '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong></div>';
-    }).join('');
+    const qualifyingSelections = (item.selections || []).filter(selection => selection.qualifies === true);
+    const markets = qualifyingSelections.map(selection =>
+      '<div class="selection"><span>' + escapeHtml(selection.market) +
+      ' <em class="qualifies">≥80% qualifying</em></span><strong>' +
+      Number(selection.probability).toFixed(1) + '%</strong></div>'
+    ).join('');
+    const noQualifiedMarkets = item.model_status === 'experimental_estimate' && !markets
+      ? '<p class="model-caption">No market meets the 80% publication threshold for this fixture.</p>'
+      : '';
     const estimate = item.model_status === 'experimental_estimate'
       ? '<p class="model-caption">Experimental Poisson estimate · λ ' + Number(item.home_expected_goals).toFixed(2) + ' – ' + Number(item.away_expected_goals).toFixed(2) + '</p>'
       : '<p class="model-caption">' + escapeHtml(item.model_note || 'Model estimate withheld') + '</p>';
-    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(item.kickoff_utc || 'Kickoff time pending') + ' UTC</p>' + estimate + (markets ? '<div class="selections">' + markets + '</div>' : '') + '</article>';
+    const kickoff = new Date(String(item.kickoff_utc).replace(' ', 'T') + 'Z');
+    const accraTime = Number.isFinite(kickoff.getTime())
+      ? new Intl.DateTimeFormat('en-GH', { timeZone: 'Africa/Accra', dateStyle: 'medium', timeStyle: 'short' }).format(kickoff) + ' GMT'
+      : 'Kickoff time pending';
+    const modelVersion = item.model || predictionData.model_version || 'Model version unavailable';
+    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + '</article>';
   }).join('');
 }
 document.querySelectorAll('.tab').forEach(button => {

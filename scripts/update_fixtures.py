@@ -184,10 +184,12 @@ def football_data_league_model_from_matches(payload):
     for match in payload.get("matches") or []:
         if match.get("status") != "FINISHED":
             continue
-        score = (match.get("score") or {}).get("fullTime") or {}
-        # football-data.org v4 names these keys homeTeam and awayTeam.
-        home_goals_scored = score.get("homeTeam")
-        away_goals_scored = score.get("awayTeam")
+        # v4 uses "home"/"away". Prefer the 90-minute score when extra
+        # time or penalties are present; fullTime may include extra goals.
+        score_node = match.get("score") or {}
+        score = score_node.get("regularTime") or score_node.get("fullTime") or {}
+        home_goals_scored = score.get("home")
+        away_goals_scored = score.get("away")
         home_team = match.get("homeTeam") or {}
         away_team = match.get("awayTeam") or {}
         home_id, away_id = home_team.get("id"), away_team.get("id")
@@ -221,9 +223,10 @@ def main_football_data(token):
     today = now.date()
     tomorrow = today + timedelta(days=1)
     day_after_tomorrow = tomorrow + timedelta(days=1)
-    # football-data.org treats dateTo as EXCLUSIVE. Add one day to include tomorrow.
+    third_day_after_today = today + timedelta(days=3)
+    # dateTo is exclusive: include today, tomorrow and the day after tomorrow.
     matches_payload = football_data_get(token, "matches", {
-        "dateFrom": today.isoformat(), "dateTo": day_after_tomorrow.isoformat()
+        "dateFrom": today.isoformat(), "dateTo": third_day_after_today.isoformat()
     })
     fixtures, competition_keys = [], []
     for item in matches_payload.get("matches", []):
@@ -244,7 +247,8 @@ def main_football_data(token):
         season_key = (season.get("startDate") or str(today.year))[:4]
         row = {
             "id": item.get("id"),
-            "day": "today" if kickoff.date() == today else "tomorrow",
+            "day": ("today" if kickoff.date() == today else
+                    "tomorrow" if kickoff.date() == tomorrow else "day_after_tomorrow"),
             "competition": comp.get("name") or "Competition unavailable",
             "country": (item.get("area") or {}).get("name", ""),
             "league_id": code,
@@ -326,8 +330,8 @@ def main_football_data(token):
             try:
                 record = json.loads(line)
                 existing.add((record.get("fixture_id"), record.get("model_version")))
-            except json.JSONDecodeError:
-                continue
+            except json.JSONDecodeError as exc:
+                raise RuntimeError(f"Corrupt line in {HISTORY}; repair it before appending") from exc
     new_records = []
     for fixture in fixtures:
         if fixture.get("model_status") != "experimental_estimate":
@@ -371,9 +375,14 @@ def main():
     now = datetime.now(timezone.utc)
     today = now.date()
     tomorrow = today + timedelta(days=1)
-    raw = api_get(api_key, "fixtures", {"date": today.isoformat(), "timezone": "UTC"})
-    time.sleep(API_FOOTBALL_MIN_REQUEST_INTERVAL)
-    raw += api_get(api_key, "fixtures", {"date": tomorrow.isoformat(), "timezone": "UTC"})
+    day_after_tomorrow = today + timedelta(days=2)
+    raw = []
+    for index, fixture_date in enumerate((today, tomorrow, day_after_tomorrow)):
+        if index:
+            time.sleep(API_FOOTBALL_MIN_REQUEST_INTERVAL)
+        raw.extend(api_get(api_key, "fixtures", {
+            "date": fixture_date.isoformat(), "timezone": "UTC"
+        }))
     fixtures = []
     league_keys = []
     for item in raw:
@@ -391,7 +400,8 @@ def main():
         home, away = teams.get("home") or {}, teams.get("away") or {}
         row = {
             "id": fixture.get("id"),
-            "day": "today" if kickoff.date() == today else "tomorrow",
+            "day": ("today" if kickoff.date() == today else
+                    "tomorrow" if kickoff.date() == tomorrow else "day_after_tomorrow"),
             "competition": league.get("name") or "Competition unavailable",
             "country": league.get("country") or "",
             "league_id": league.get("id"),
@@ -466,8 +476,8 @@ def main():
             try:
                 record = json.loads(line)
                 existing.add((record.get("fixture_id"), record.get("model_version")))
-            except json.JSONDecodeError:
-                continue
+            except json.JSONDecodeError as exc:
+                raise RuntimeError(f"Corrupt line in {HISTORY}; repair it before appending") from exc
     new_records = []
     for fixture in fixtures:
         if fixture.get("model_status") != "experimental_estimate":
