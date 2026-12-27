@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-26T23:35:21+00:00",
+  "generated_at": "2026-12-27T02:36:20+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
   "model_version": "poisson-home-away-v0.2-experimental-football-data",
   "selection_threshold_percent": 80.0,
-  "fixture_count": 7,
-  "modeled_fixture_count": 7,
-  "qualified_market_count": 10,
-  "league_match_history_requests": 2,
-  "league_match_history_limit": 2,
+  "fixture_count": 24,
+  "modeled_fixture_count": 13,
+  "qualified_market_count": 17,
+  "league_match_history_requests": 3,
+  "league_match_history_limit": 3,
   "fixtures": [
     {
       "id": 560706,
-      "day": "tomorrow",
+      "day": "today",
       "competition": "Premier League",
       "country": "England",
       "home_team": "Coventry City FC",
@@ -60,7 +60,7 @@
     },
     {
       "id": 567395,
-      "day": "tomorrow",
+      "day": "today",
       "competition": "Primeira Liga",
       "country": "Portugal",
       "home_team": "CD Santa Clara",
@@ -107,7 +107,7 @@
     },
     {
       "id": 560703,
-      "day": "tomorrow",
+      "day": "today",
       "competition": "Premier League",
       "country": "England",
       "home_team": "Manchester United FC",
@@ -154,7 +154,7 @@
     },
     {
       "id": 560704,
-      "day": "tomorrow",
+      "day": "today",
       "competition": "Premier League",
       "country": "England",
       "home_team": "Crystal Palace FC",
@@ -201,7 +201,7 @@
     },
     {
       "id": 567399,
-      "day": "day_after_tomorrow",
+      "day": "tomorrow",
       "competition": "Primeira Liga",
       "country": "Portugal",
       "home_team": "CS Marítimo",
@@ -248,7 +248,7 @@
     },
     {
       "id": 567398,
-      "day": "day_after_tomorrow",
+      "day": "tomorrow",
       "competition": "Primeira Liga",
       "country": "Portugal",
       "home_team": "Gil Vicente FC",
@@ -295,7 +295,7 @@
     },
     {
       "id": 567394,
-      "day": "day_after_tomorrow",
+      "day": "tomorrow",
       "competition": "Primeira Liga",
       "country": "Portugal",
       "home_team": "FC Porto",
@@ -339,9 +339,434 @@
         "home_home_matches": 7,
         "away_away_matches": 7
       }
+    },
+    {
+      "id": 562044,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Wrexham AFC",
+      "away_team": "Blackburn Rovers FC",
+      "kickoff_utc": "2026-12-29 18:00:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 567393,
+      "day": "day_after_tomorrow",
+      "competition": "Primeira Liga",
+      "country": "Portugal",
+      "home_team": "Casa Pia AC",
+      "away_team": "FC Famalicão",
+      "kickoff_utc": "2026-12-29 18:45:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.9,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 79.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 57.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 34.7,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 53.1,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 0.95,
+      "away_expected_goals": 2.03,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 8
+      }
+    },
+    {
+      "id": 560719,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Tottenham Hotspur FC",
+      "away_team": "Brighton & Hove Albion FC",
+      "kickoff_utc": "2026-12-29 19:30:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 90.5,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 68.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 41.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 21.2,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 47.8,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.11,
+      "away_expected_goals": 1.25,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 9,
+        "away_away_matches": 9
+      }
+    },
+    {
+      "id": 560716,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Hull City AFC",
+      "away_team": "Leeds United FC",
+      "kickoff_utc": "2026-12-29 19:30:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 87.4,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 61.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 34.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 15.6,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 39.6,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.27,
+      "away_expected_goals": 0.8,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 9,
+        "away_away_matches": 9
+      }
+    },
+    {
+      "id": 562039,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Swansea City AFC",
+      "away_team": "Queens Park Rangers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562037,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "West Bromwich Albion FC",
+      "away_team": "Preston North End FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562047,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Bristol City FC",
+      "away_team": "Stoke City FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562043,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Burnley FC",
+      "away_team": "Lincoln City FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562048,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Millwall FC",
+      "away_team": "Portsmouth FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 85.7,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 57.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 30.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 13.3,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 38.4,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.05,
+      "away_expected_goals": 0.89,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 6,
+        "away_away_matches": 6
+      }
+    },
+    {
+      "id": 562040,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Watford FC",
+      "away_team": "Wolverhampton Wanderers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562046,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Middlesbrough FC",
+      "away_team": "Bolton Wanderers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562042,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Norwich City FC",
+      "away_team": "Charlton Athletic FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562038,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Derby County FC",
+      "away_team": "Sheffield United FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562045,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Birmingham City FC",
+      "away_team": "Cardiff City FC",
+      "kickoff_utc": "2026-12-29 20:00:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 562041,
+      "day": "day_after_tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Southampton FC",
+      "away_team": "West Ham United FC",
+      "kickoff_utc": "2026-12-29 20:15:00",
+      "status": "SCHEDULED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "Insufficient home/away sample (minimum 6 each)"
+    },
+    {
+      "id": 560720,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Everton FC",
+      "away_team": "Manchester City FC",
+      "kickoff_utc": "2026-12-29 20:15:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.4,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 78.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 55.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 32.7,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 57.9,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.32,
+      "away_expected_goals": 1.56,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 8,
+        "away_away_matches": 8
+      }
+    },
+    {
+      "id": 567397,
+      "day": "day_after_tomorrow",
+      "competition": "Primeira Liga",
+      "country": "Portugal",
+      "home_team": "Sport Lisboa e Benfica",
+      "away_team": "Sporting Clube de Portugal",
+      "kickoff_utc": "2026-12-29 20:45:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.1,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 80.5,
+          "qualifies": true
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 58.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 35.8,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 60.8,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.2-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.54,
+      "away_expected_goals": 1.49,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 7
+      }
     }
   ],
   "provider_errors": [],
   "note": "Experimental Poisson estimates from finished current-season match scores in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
-  "history_records_added": 7
+  "history_records_added": 6
 }
