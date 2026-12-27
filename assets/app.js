@@ -82,3 +82,13 @@ fetch('./data/predictions.json', { cache: 'no-store' })
     if (pipelineStatus) pipelineStatus.textContent = 'Live data feed unavailable';
     if (feed) feed.innerHTML = '<div class="empty-state">The fixture data file could not be loaded. Please check again later.</div>';
   });
+
+
+// Enable the installable iPhone home-screen experience.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.warn('GoalScope offline support could not be enabled:', error);
+    });
+  });
+}

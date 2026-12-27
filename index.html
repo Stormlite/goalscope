@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GoalScope">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <meta name="theme-color" content="#101827">
   <meta name="description" content="GoalScope — transparent football match analysis and prediction tracking.">
   <title>GoalScope | Football Insights</title>
@@ -20,6 +25,7 @@
       <p class="intro">A transparent football insights platform. Explore fixtures, market probabilities and measured model performance — without pretending predictions are certainties.</p>
       <div class="hero-meta" id="pipeline-status"><span class="status-dot"></span> Checking live data pipeline…</div>
     </section>
+    <section class="install-panel" aria-label="Install GoalScope"><div><p class="eyebrow">YOUR HOME SCREEN</p><h2>Take GoalScope with you.</h2><p>On your iPhone, open this page in Safari, tap the Share button, then choose <strong>Add to Home Screen</strong>.</p></div><span class="install-mark">G</span></section>
     <section class="section" id="today">
       <div class="section-heading"><div><p class="eyebrow">MATCH CENTRE</p><h2>Fixture outlook</h2></div><div class="tabs" role="tablist"><button class="tab active" data-day="today">Today</button><button class="tab" data-day="tomorrow">Tomorrow</button></div></div>
       <div class="feed-meta" id="feed-meta">Checking published data…</div><div id="fixture-feed" class="fixture-feed" aria-live="polite"><div class="empty-state">Loading verified predictions…</div></div>
