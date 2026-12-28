@@ -1,4 +1,4 @@
-const CACHE_NAME = 'goalscope-shell-v4';
+const CACHE_NAME = 'goalscope-shell-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/styles.css', './assets/app.js', './assets/icon-180.png'];
 
 self.addEventListener('install', event => {
