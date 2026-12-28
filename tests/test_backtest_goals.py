@@ -33,5 +33,5 @@ class WalkForwardTests(unittest.TestCase):
         # All qualifying and non-qualifying scored predictions are computed from prior rows.
         self.assertGreater(out["poisson-home-away-v0.3-recency-backtest"]["evaluated_fixtures"],0)
 
-if __mcp__name__ == "__main__":
+if __name__ == "__main__":
     unittest.main()
