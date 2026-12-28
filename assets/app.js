@@ -53,7 +53,11 @@ function renderFeed() {
       ? '<p class="model-caption">First half (experimental): ' + half.map(s =>
           escapeHtml(s.market.replace('1H ', '')) + ' ' + Number(s.probability).toFixed(1) + '%').join(' · ') + '</p>'
       : '';
-    const modelVersion = item.model || predictionData.model_version || 'Model version unavailable';
+    const modelLabels = {
+      'poisson-scoreline-v0.4.1-recency-experimental': 'Poisson scoreline v0.4.1 · recency-weighted (experimental)',
+      'poisson-firsthalf-v0.1-experimental': 'First-half model v0.1 · experimental'
+    };
+    const modelVersion = modelLabels[item.model] || item.model || modelLabels[predictionData.model_version] || predictionData.model_version || 'Model version unavailable';
     const fullTimeSelections = item.selections || [];
     const firstHalfSelections = item.first_half?.selections || [];
     const marketGroup = (heading, selections) => selections.length
@@ -99,8 +103,9 @@ function renderFeed() {
 }
 document.querySelectorAll('.tab').forEach(button => {
   button.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(tab => { tab.classList.remove('active'); tab.setAttribute('aria-selected', 'false'); });
     button.classList.add('active');
+    button.setAttribute('aria-selected', 'true');
     selectedDay = button.dataset.day;
     renderFeed();
   });
