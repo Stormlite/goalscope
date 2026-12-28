@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T02:05:39+00:00",
+  "updated_at": "2026-12-28T02:06:21+00:00",
   "retention_days": 14,
   "fixtures": {
     "560706": {
@@ -8,19 +8,9 @@
       "home_team": "Coventry City FC",
       "away_team": "Chelsea FC",
       "competition": "Premier League",
-      "updated_at": "2026-12-28T02:05:39+00:00",
-      "settlement_status": "settled",
-      "home_goals": 1,
-      "away_goals": 3,
-      "outcomes": {
-        "Over 0.5 goals": true,
-        "Over 1.5 goals": true,
-        "Over 2.5 goals": true,
-        "Over 3.5 goals": true,
-        "Both teams to score": true
-      },
-      "settled_at": "2026-12-28T02:05:39+00:00",
-      "correction_count": 0
+      "updated_at": "2026-12-28T02:06:21+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
     },
     "567395": {
       "fixture_id": 567395,
@@ -28,19 +18,9 @@
       "home_team": "CD Santa Clara",
       "away_team": "CF Estrela da Amadora",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T02:05:39+00:00",
-      "settlement_status": "settled",
-      "home_goals": 4,
-      "away_goals": 0,
-      "outcomes": {
-        "Over 0.5 goals": true,
-        "Over 1.5 goals": true,
-        "Over 2.5 goals": true,
-        "Over 3.5 goals": true,
-        "Both teams to score": false
-      },
-      "settled_at": "2026-12-28T02:05:39+00:00",
-      "correction_count": 0
+      "updated_at": "2026-12-28T02:06:21+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
     },
     "560703": {
       "fixture_id": 560703,
@@ -48,19 +28,9 @@
       "home_team": "Manchester United FC",
       "away_team": "Nottingham Forest FC",
       "competition": "Premier League",
-      "updated_at": "2026-12-28T02:05:39+00:00",
-      "settlement_status": "settled",
-      "home_goals": 2,
-      "away_goals": 0,
-      "outcomes": {
-        "Over 0.5 goals": true,
-        "Over 1.5 goals": true,
-        "Over 2.5 goals": false,
-        "Over 3.5 goals": false,
-        "Both teams to score": false
-      },
-      "settled_at": "2026-12-28T02:05:39+00:00",
-      "correction_count": 0
+      "updated_at": "2026-12-28T02:06:21+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
     },
     "560704": {
       "fixture_id": 560704,
@@ -68,19 +38,9 @@
       "home_team": "Crystal Palace FC",
       "away_team": "Arsenal FC",
       "competition": "Premier League",
-      "updated_at": "2026-12-28T02:05:39+00:00",
-      "settlement_status": "settled",
-      "home_goals": 1,
-      "away_goals": 1,
-      "outcomes": {
-        "Over 0.5 goals": true,
-        "Over 1.5 goals": true,
-        "Over 2.5 goals": false,
-        "Over 3.5 goals": false,
-        "Both teams to score": true
-      },
-      "settled_at": "2026-12-28T02:05:39+00:00",
-      "correction_count": 0
+      "updated_at": "2026-12-28T02:06:21+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
     },
     "567399": {
       "fixture_id": 567399,
@@ -88,7 +48,7 @@
       "home_team": "CS Marítimo",
       "away_team": "Sporting Clube de Braga",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T02:05:39+00:00",
+      "updated_at": "2026-12-28T02:06:21+00:00",
       "settlement_status": "pending",
       "reason": "Awaiting final result"
     },
@@ -98,7 +58,7 @@
       "home_team": "Gil Vicente FC",
       "away_team": "FC Arouca",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T02:05:39+00:00",
+      "updated_at": "2026-12-28T02:06:21+00:00",
       "settlement_status": "pending",
       "reason": "Awaiting final result"
     },
@@ -108,7 +68,7 @@
       "home_team": "FC Porto",
       "away_team": "CD Nacional",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T02:05:39+00:00",
+      "updated_at": "2026-12-28T02:06:21+00:00",
       "settlement_status": "pending",
       "reason": "Awaiting final result"
     }
