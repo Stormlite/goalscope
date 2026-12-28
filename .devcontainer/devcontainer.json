@@ -1,12 +1,5 @@
 {
+  "name": "GoalScope Codespace",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
   "features": {}
-}
-
-{
-  "name": "Goalscope Codespace",
-  "features": {
-    "ghcr.io/devcontainers/features/sshd:1": {},
-    "ghcr.io/tailscale/codespace/tailscale": {}
-  }
 }
