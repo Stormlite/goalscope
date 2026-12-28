@@ -290,6 +290,7 @@ def main_football_data(token):
             competition_keys.append(key)
 
     league_models, errors = {}, []
+    backtest_competitions = []
     league_history_requests = 0
     for code, season_key in competition_keys:
         try:
@@ -298,9 +299,14 @@ def main_football_data(token):
             time.sleep(6.5)
             history_payload = football_data_get(
                 token, f"competitions/{code}/matches",
-                {"status": "FINISHED"}
+                {}
             )
             league_history_requests += 1
+            backtest_competitions.append({
+                "code": code, "season": season_key,
+                "name": next((f["competition"] for f in fixtures if f.get("league_id") == code), code),
+                "matches": history_payload.get("matches", []),
+            })
             model = football_data_league_model_from_matches(history_payload)
             if model:
                 league_models[(code, season_key)] = model
@@ -325,6 +331,20 @@ def main_football_data(token):
     for fixture in fixtures:
         for key in ("league_id", "season", "home_id", "away_id"):
             fixture.pop(key, None)
+
+    # Same-season chronological walk-forward comparison uses the already
+    # fetched competition payloads, so it adds no provider requests.
+    try:
+        from backtest_goals import build_backtest
+        backtest = build_backtest(backtest_competitions)
+        backtest_path = Path("data/backtest.json")
+        backtest_path.parent.mkdir(parents=True, exist_ok=True)
+        backtest_path.write_text(json.dumps(backtest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        print("Walk-forward backtest competitions:", len(backtest_competitions))
+        for version, result in backtest["versions"].items():
+            print(version, "evaluated:", result["evaluated_fixtures"], "withheld:", result["withheld_fixtures"])
+    except Exception as exc:
+        errors.append(f"Walk-forward backtest: {str(exc)[:180]}")
 
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
     data = {
