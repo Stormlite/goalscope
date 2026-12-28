@@ -165,7 +165,10 @@ async function loadBacktest() {
           ' · Brier ' + fmtMetric(stats.all_predictions.brier_score) +
           ' · Log loss ' + fmtMetric(stats.all_predictions.log_loss) +
           ' · Accuracy ' + fmtMetric(stats.all_predictions.accuracy_percent, '%') +
-          '</span><small>80%+ picks: n=' + stats.qualifying_picks.sample_size +
+          '</span>' + (stats.baseline ? '<small>Baseline Brier ' + fmtMetric(stats.baseline.brier_score) +
+          ' · Log loss ' + fmtMetric(stats.baseline.log_loss) + ' · ' +
+          (stats.all_predictions.brier_score < stats.baseline.brier_score ? 'Model Brier is lower' : 'Model does not beat baseline') +
+          '</small>' : '') + '<small>80%+ picks: n=' + stats.qualifying_picks.sample_size +
           ' · accuracy ' + fmtMetric(stats.qualifying_picks.accuracy_percent, '%') +
           '</small></div>').join('') + '</article>').join('') +
       '<p class="analytics-footnote">' + (data.limitations || []).map(escapeHtml).join(' ') + '</p>';
