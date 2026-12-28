@@ -15,7 +15,7 @@ class HistoryBuildTests(unittest.TestCase):
             "fixture_id": 10, "kickoff_utc": "2026-12-27 15:00:00",
             "home_team": "A", "away_team": "B", "model_version": "v1",
             "selections": [
-                {"market": "Over 1.5 goals", "probability": 82, "qualifies": True},
+                {"market": "Over 1.5 goals", "probability": 82, "baseline_probability": 64, "qualifies": True},
                 {"market": "Both teams to score", "probability": 61, "qualifies": False},
             ],
         }]
@@ -86,9 +86,26 @@ class HistoryBuildTests(unittest.TestCase):
         rows = bh.build_evaluation_rows(records, settlements)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["predicted_probability"], 0.82)
+        self.assertEqual(rows[0]["baseline_probability"], 0.64)
         self.assertIs(rows[0]["actual_outcome"], True)
         self.assertEqual(rows[0]["selection_rule"], "p80-lift5-v1")
         self.assertEqual(rows[0]["feature_snapshot"]["schema_version"], "goalscope-features-v1")
+
+    def test_missing_or_invalid_baseline_is_recorded_as_unavailable(self):
+        records = [{
+            "fixture_id": 22, "model_version": "v1",
+            "selections": [
+                {"market": "Over 1.5 goals", "probability": 82, "qualifies": True},
+                {"market": "BTTS", "probability": 60, "baseline_probability": 140, "qualifies": False},
+            ],
+        }]
+        settlements = {"fixtures": {"22": {
+            "settlement_status": "settled",
+            "outcomes": {"Over 1.5 goals": True, "BTTS": False},
+        }}}
+        rows = bh.build_evaluation_rows(records, settlements)
+        self.assertIsNone(rows[0]["baseline_probability"])
+        self.assertIsNone(rows[1]["baseline_probability"])
 
 
 if __name__ == "__main__":
