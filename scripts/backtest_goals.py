@@ -72,7 +72,7 @@ def evaluate_competition(code, season, matches):
             continue
         finished.append((kickoff, match, home_id, away_id))
     finished.sort(key=lambda item: item[0])
-    output = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0}
+    output = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0, "_rows": {}}
               for version in VERSIONS}
     for kickoff, target, home_id, away_id in finished:
         # Strictly earlier than kickoff: the target match cannot enter its own training sample.
@@ -100,6 +100,13 @@ def evaluate_competition(code, season, matches):
                 if selection["qualifies"]:
                     item["qualifying"].append(row)
     for version, result in output.items():
+        result["_rows"] = {
+            market: {
+                group: [(row["p"], row["y"]) for row in block[group]]
+                for group in ("all", "qualifying")
+            }
+            for market, block in result["markets"].items()
+        }
         result["markets"] = {
             market: {
                 "all_predictions": metric([(x["p"],x["y"]) for x in block["all"]]),
@@ -110,48 +117,36 @@ def evaluate_competition(code, season, matches):
     return output
 
 def build_backtest(competitions, generated_at=None):
-    aggregate = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0}
+    aggregate = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0, "_rows": {}}
                  for version in VERSIONS}
     comp_results = []
     for comp in competitions:
         code, season = comp.get("code"), comp.get("season")
         result = evaluate_competition(code, season, comp.get("matches") or [])
+        # Do not expose raw row arrays in the public per-competition report.
+        public_result = {
+            version: {key: value for key, value in values.items() if key != "_rows"}
+            for version, values in result.items()
+        }
         comp_results.append({"competition": comp.get("name") or code, "code": code,
-                             "season": season, "result": result})
+                             "season": season, "result": public_result})
         for version, values in result.items():
             dest = aggregate[version]
             dest["evaluated_fixtures"] += values["evaluated_fixtures"]
             dest["withheld_fixtures"] += values["withheld_fixtures"]
-            for market, stats in values["markets"].items():
-                target = dest["markets"].setdefault(market, {"all": [], "qualifying": []})
-                # Metrics are already aggregated, so preserve sufficient statistics by
-                # retaining per-match rows in internal evaluation instead in future versions.
-                # For this first report, combine counts and score totals from competition metrics.
-                for group in ("all_predictions", "qualifying_picks"):
-                    current = target.setdefault(group, {"sample_size": 0, "correct": 0,
-                                                         "brier_sum": 0.0, "log_loss_sum": 0.0})
-                    m = stats[group]
-                    n = m["sample_size"]
-                    if not n:
-                        continue
-                    current["sample_size"] += n
-                    current["correct"] += round(m["accuracy_percent"] * n / 100)
-                    current["brier_sum"] += m["brier_score"] * n
-                    current["log_loss_sum"] += m["log_loss"] * n
+            for market, groups in values["_rows"].items():
+                target = dest["_rows"].setdefault(market, {"all": [], "qualifying": []})
+                target["all"].extend(groups["all"])
+                target["qualifying"].extend(groups["qualifying"])
     for version, values in aggregate.items():
-        rebuilt = {}
-        for market, stats in values["markets"].items():
-            rebuilt[market] = {}
-            for group in ("all_predictions", "qualifying_picks"):
-                raw = stats[group]
-                n = raw["sample_size"]
-                rebuilt[market][group] = {
-                    "sample_size": n,
-                    "accuracy_percent": round(raw["correct"] / n * 100, 2) if n else None,
-                    "brier_score": round(raw["brier_sum"] / n, 5) if n else None,
-                    "log_loss": round(raw["log_loss_sum"] / n, 5) if n else None,
-                }
-        values["markets"] = rebuilt
+        values["markets"] = {
+            market: {
+                "all_predictions": metric(groups["all"]),
+                "qualifying_picks": metric(groups["qualifying"]),
+            }
+            for market, groups in sorted(values["_rows"].items())
+        }
+        del values["_rows"]
     return {
         "generated_at": generated_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": "Chronological walk-forward; each fixture is predicted only from finished matches with kickoff strictly earlier than its own. 90-minute outcomes only.",
