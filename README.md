@@ -64,3 +64,14 @@ The workflow commits all changed files under `data/`, including settlements and 
 Every successful fixture refresh also builds `data/backtest.json` from the same free-tier competition match-history responses; this adds no extra provider requests. For each completed fixture, both the equal-weight v0.2 baseline and 90-day recency-weighted v0.3 model are reconstructed using only timestamped, finished results strictly before that fixture's kickoff. Matches without a reliable kickoff timestamp are excluded from training. Both versions are evaluated on the same available fixture sample.
 
 The report includes sample sizes, accuracy, Brier score, log loss and separate 80%+ pick metrics for Over 0.5/1.5/2.5/3.5 and BTTS. It is a retrospective current-season test over only the competitions available through the configured free provider; it is not global coverage, not a fully independent season holdout, and not proof of future performance. Fixtures with fewer than six prior home/away split matches are withheld. The model remains experimental until it has broader historical validation and substantially larger samples. Do not select a model based on small differences in this initial report.
+
+
+## Reconciliation reliability and model baseline
+
+Result reconciliation now checks all past-due unsettled predictions, rather than dropping them after the 14-day postponed-fixture retention period. Recent settled and void results are rechecked for three days to detect provider corrections. Historical date queries are split into end-exclusive windows no longer than ten days; missing or rescheduled fixtures receive a limited, rotating number of ID lookups per run, with API calls paced to respect the free provider's request rate.
+
+A reconciliation failure no longer blocks publication of a successfully refreshed fixture feed. The workflow records a visible warning in `data/predictions.json`; settlement and analytics may remain stale until reconciliation succeeds. The warning is cleared by the next clean fixture refresh.
+
+The chronological backtest now compares each model estimate against a Laplace-smoothed league market-frequency baseline calculated strictly from earlier matches and scored on the same fixtures. Lower Brier and log-loss values are better. The baseline is a diagnostic comparator, not a deployable prediction model, and small samples remain inconclusive. Over 0.5 estimates remain archived and evaluated but are not designated as qualifying picks, because that market's near-universal threshold pass does not provide a useful selection filter.
+
+The service worker now requests the network first for pages and assets, then updates the offline cache. It registers cache writes within the fetch event lifetime and falls back to cached content only when the network is unavailable. A Node test covers update delivery and offline fallback.
