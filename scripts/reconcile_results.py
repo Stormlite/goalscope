@@ -63,11 +63,17 @@ def request_json(token, path):
     req=urllib.request.Request("https://api.football-data.org/v4/"+path,
         headers={"X-Auth-Token":token,"Accept":"application/json"})
     try:
-        with urllib.request.urlopen(req,timeout=35) as response:
-            return json.loads(response.read().decode("utf-8"))
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req,timeout=35) as response:
+                    return json.loads(response.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code < 500 or attempt == 2:
+                    raise
+                time.sleep(10*(attempt+1))
     except urllib.error.HTTPError as exc:
-        detail=exc.read().decode("utf-8",errors="replace")[:400]
-        raise RuntimeError(f"football-data.org reconciliation HTTP {exc.code}: {detail}") from exc
+        # Do not expose provider response bodies in workflow logs.
+        raise RuntimeError(f"RESULT_RECONCILIATION_HTTP_{exc.code}") from exc
 
 def fetch_results(token, records, settlements, today):
     due=records_to_check(records,settlements,today)
@@ -90,7 +96,7 @@ def fetch_results(token, records, settlements, today):
             elif isinstance(result,dict) and isinstance(result.get("match"),dict):
                 matches.append(result["match"])
         except RuntimeError as exc:
-            print(f"Warning: fixture {fixture_id}: {exc}")
+            print(f"Warning: {exc} fixture_id={fixture_id}")
     return matches
 
 def score_90(match):
