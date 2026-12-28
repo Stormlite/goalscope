@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:06:21+00:00",
+  "generated_at": "2026-12-28T02:07:11+00:00",
   "method": "Chronological walk-forward; each fixture is predicted only from finished matches with kickoff strictly earlier than its own. 90-minute outcomes only.",
   "provider": "football-data.org",
   "coverage": "Only competitions and current-season match history returned by the configured free-tier provider; not global coverage.",
@@ -10,7 +10,7 @@
           "all_predictions": {
             "sample_size": 201,
             "accuracy_percent": 54.73,
-            "brier_score": 0.25294,
+            "brier_score": 0.25293,
             "log_loss": 0.7
           },
           "qualifying_picks": {
@@ -44,7 +44,7 @@
           "qualifying_picks": {
             "sample_size": 67,
             "accuracy_percent": 88.06,
-            "brier_score": 0.10854,
+            "brier_score": 0.10853,
             "log_loss": 0.38026
           }
         },
@@ -128,8 +128,8 @@
           "all_predictions": {
             "sample_size": 201,
             "accuracy_percent": 55.22,
-            "brier_score": 0.25105,
-            "log_loss": 0.69599
+            "brier_score": 0.25104,
+            "log_loss": 0.696
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -142,7 +142,7 @@
           "all_predictions": {
             "sample_size": 201,
             "accuracy_percent": 68.16,
-            "brier_score": 0.21429,
+            "brier_score": 0.21428,
             "log_loss": 0.61873
           },
           "qualifying_picks": {
