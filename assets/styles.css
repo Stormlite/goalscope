@@ -86,3 +86,47 @@ button,input,select{font:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* GoalScope focused dashboard views */
+.app-view[hidden],[data-view][hidden],.dashboard-only[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(13,22,36,.94);border-bottom:1px solid rgba(125,154,185,.14)}
+.primary-nav{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.primary-nav::-webkit-scrollbar{display:none}
+.primary-nav a{white-space:nowrap;padding:10px 13px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;transition:background .18s,color .18s}
+.primary-nav a:hover{color:var(--text);background:#1a2b40}
+.primary-nav a.active{color:var(--green);background:#183629}
+.dashboard-view{padding-top:34px}
+.dashboard-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding:26px 28px;border:1px solid #263d56;border-radius:18px;background:linear-gradient(125deg,#172b42,#122034 68%,#16312d)}
+.dashboard-welcome h2{max-width:620px;margin:8px 0;font-size:clamp(24px,3vw,34px);line-height:1.18}
+.dashboard-welcome p:not(.eyebrow){max-width:560px;color:var(--muted);line-height:1.55;margin-bottom:0}
+.dashboard-primary-link{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;padding:12px 16px;border-radius:10px;background:#28674f;color:#eafff4;font-size:13px;font-weight:700;text-decoration:none}
+.dashboard-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.dashboard-tile{position:relative;display:flex;flex-direction:column;gap:10px;min-height:160px;padding:18px;border:1px solid #263b54;border-radius:14px;background:#142238;color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+.dashboard-tile:hover{transform:translateY(-2px);border-color:#4b806d;background:#192b41}
+.tile-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#203b4a;color:var(--green);font-size:19px}
+.dashboard-tile strong{font-size:15px}
+.dashboard-tile small{max-width:190px;color:var(--muted);font-size:11px;line-height:1.5}
+.tile-arrow{position:absolute;right:17px;top:20px;color:var(--green)}
+.dashboard-status{margin-top:16px;padding:13px 15px;border:1px solid #263b54;border-radius:11px;background:#111e30;color:var(--muted);font-size:12px}
+.section-description{max-width:700px;color:var(--muted);font-size:13px;line-height:1.6}
+.market-filter-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 1px 12px;margin:8px 0}
+.market-filter-tabs::-webkit-scrollbar{display:none}
+.market-filter{flex:0 0 auto;min-height:40px;padding:9px 14px;border:1px solid #2b405a;border-radius:999px;background:#15243a;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
+.market-filter:hover{border-color:#547a70;color:var(--text)}
+.market-filter.active{border-color:#397d61;background:#18382d;color:#9ce8bf}
+.market-roadmap-note{margin-top:20px;padding:14px 16px;border:1px solid #293d55;border-radius:10px;background:#111e30;color:var(--muted);font-size:12px;line-height:1.55}
+.market-roadmap-note strong{color:var(--text)}
+.history-feed{display:flex;flex-direction:column;gap:12px}
+.load-more-history{align-self:center;min-height:44px;margin:12px 0 4px;padding:10px 18px;border:1px solid #365b50;border-radius:10px;background:#183629;color:#a8edc5;font-weight:700;font-size:12px;cursor:pointer}
+.load-more-history:hover{background:#214a39}
+@media(max-width:900px){.dashboard-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .topbar{position:sticky;top:0;align-items:center;flex-direction:column;gap:8px;padding:9px 14px}
+ .primary-nav{width:100%;justify-content:flex-start;gap:4px}
+ .primary-nav a{padding:9px 11px;font-size:12px}
+ .dashboard-welcome{align-items:flex-start;flex-direction:column;padding:20px}
+ .dashboard-primary-link{width:100%;justify-content:space-between}
+ .dashboard-tiles{gap:10px}
+ .dashboard-tile{min-height:145px;padding:14px}
+}
+@media(max-width:420px){.dashboard-tiles{grid-template-columns:1fr 1fr}.dashboard-tile{min-height:150px}}
