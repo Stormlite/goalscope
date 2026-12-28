@@ -56,6 +56,11 @@ def build_evaluation_rows(records, settlements):
                 "feature_snapshot": record.get("feature_snapshot"),
                 "market": market,
                 "predicted_probability": round(probability / 100, 6),
+                "baseline_probability": (
+                    round(float(selection["baseline_probability"]) / 100, 6)
+                    if isinstance(selection.get("baseline_probability"), (int, float))
+                    and 0 <= float(selection["baseline_probability"]) <= 100 else None
+                ),
                 "actual_outcome": bool(outcomes[market]),
                 "qualifies": bool(selection.get("qualifies")),
                 "settled_at": settlement.get("settled_at"),
