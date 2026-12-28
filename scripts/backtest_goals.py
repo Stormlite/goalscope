@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Chronological walk-forward evaluation for GoalScope's experimental goals models."""
+import json
+import math
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import update_fixtures as uf
+
+OUTPUT = Path("data/backtest.json")
+VERSIONS = {
+    "poisson-home-away-v0.2-equal-weight-backtest": 0.0,
+    "poisson-home-away-v0.3-recency-backtest": uf.RECENCY_HALF_LIFE_DAYS,
+}
+
+def parse_date(value):
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+def market_outcomes(home, away):
+    total = home + away
+    return {
+        "Over 0.5 goals": total > 0,
+        "Over 1.5 goals": total > 1,
+        "Over 2.5 goals": total > 2,
+        "Over 3.5 goals": total > 3,
+        "Both teams to score": home > 0 and away > 0,
+    }
+
+def score_90(match):
+    score = match.get("score") or {}
+    node = score.get("regularTime") or score.get("fullTime") or {}
+    h, a = node.get("home"), node.get("away")
+    if not isinstance(h, int) or not isinstance(a, int) or h < 0 or a < 0:
+        return None
+    return h, a
+
+def metric(rows):
+    n = len(rows)
+    if not n:
+        return {"sample_size": 0, "accuracy_percent": None, "brier_score": None, "log_loss": None}
+    hits = sum(1 for p, y in rows if (p >= 0.5) == y)
+    brier = sum((p-y)**2 for p, y in rows) / n
+    eps = 1e-15
+    logloss = -sum(y*math.log(max(eps,min(1-eps,p))) + (1-y)*math.log(max(eps,min(1-eps,1-p))) for p,y in rows) / n
+    return {"sample_size": n, "accuracy_percent": round(hits/n*100,2),
+            "brier_score": round(brier,5), "log_loss": round(logloss,5)}
+
+def evaluate_competition(code, season, matches):
+    finished = []
+    for match in matches:
+        if match.get("status") != "FINISHED" or score_90(match) is None:
+            continue
+        kickoff = parse_date(match.get("utcDate"))
+        home_id = (match.get("homeTeam") or {}).get("id")
+        away_id = (match.get("awayTeam") or {}).get("id")
+        if kickoff is None or home_id is None or away_id is None:
+            continue
+        finished.append((kickoff, match, home_id, away_id))
+    finished.sort(key=lambda item: item[0])
+    output = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0}
+              for version in VERSIONS}
+    for kickoff, target, home_id, away_id in finished:
+        # Strictly earlier than kickoff: the target match cannot enter its own training sample.
+        cutoff = kickoff - timedelta(microseconds=1)
+        for version, half_life in VERSIONS.items():
+            model = uf.football_data_league_model_from_matches(
+                {"matches": matches}, as_of=cutoff, half_life_days=half_life
+            )
+            fixture = {"league_id": code, "season": season,
+                       "home_id": home_id, "away_id": away_id}
+            estimate, _reason = uf.estimate_fixture(fixture, {(code, season): model} if model else {})
+            if not estimate:
+                output[version]["withheld_fixtures"] += 1
+                continue
+            output[version]["evaluated_fixtures"] += 1
+            goals = score_90(target)
+            actual = market_outcomes(*goals)
+            block = output[version]["markets"]
+            for selection in estimate["selections"]:
+                name = selection["market"]
+                item = block.setdefault(name, {"all": [], "qualifying": []})
+                row = {"p": selection["probability"] / 100.0, "y": actual[name]}
+                item["all"].append(row)
+                if selection["qualifies"]:
+                    item["qualifying"].append(row)
+    for version, result in output.items():
+        result["markets"] = {
+            market: {
+                "all_predictions": metric([(x["p"],x["y"]) for x in block["all"]]),
+                "qualifying_picks": metric([(x["p"],x["y"]) for x in block["qualifying"]]),
+            }
+            for market, block in sorted(result["markets"].items())
+        }
+    return output
+
+def build_backtest(competitions, generated_at=None):
+    aggregate = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0}
+                 for version in VERSIONS}
+    comp_results = []
+    for comp in competitions:
+        code, season = comp.get("code"), comp.get("season")
+        result = evaluate_competition(code, season, comp.get("matches") or [])
+        comp_results.append({"competition": comp.get("name") or code, "code": code,
+                             "season": season, "result": result})
+        for version, values in result.items():
+            dest = aggregate[version]
+            dest["evaluated_fixtures"] += values["evaluated_fixtures"]
+            dest["withheld_fixtures"] += values["withheld_fixtures"]
+            for market, stats in values["markets"].items():
+                target = dest["markets"].setdefault(market, {"all": [], "qualifying": []})
+                # Metrics are already aggregated, so preserve sufficient statistics by
+                # retaining per-match rows in internal evaluation instead in future versions.
+                # For this first report, combine counts and score totals from competition metrics.
+                for group in ("all_predictions", "qualifying_picks"):
+                    current = target.setdefault(group, {"sample_size": 0, "correct": 0,
+                                                         "brier_sum": 0.0, "log_loss_sum": 0.0})
+                    m = stats[group]
+                    n = m["sample_size"]
+                    if not n:
+                        continue
+                    current["sample_size"] += n
+                    current["correct"] += round(m["accuracy_percent"] * n / 100)
+                    current["brier_sum"] += m["brier_score"] * n
+                    current["log_loss_sum"] += m["log_loss"] * n
+    for version, values in aggregate.items():
+        rebuilt = {}
+        for market, stats in values["markets"].items():
+            rebuilt[market] = {}
+            for group in ("all_predictions", "qualifying_picks"):
+                raw = stats[group]
+                n = raw["sample_size"]
+                rebuilt[market][group] = {
+                    "sample_size": n,
+                    "accuracy_percent": round(raw["correct"] / n * 100, 2) if n else None,
+                    "brier_score": round(raw["brier_sum"] / n, 5) if n else None,
+                    "log_loss": round(raw["log_loss_sum"] / n, 5) if n else None,
+                }
+        values["markets"] = rebuilt
+    return {
+        "generated_at": generated_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "method": "Chronological walk-forward; each fixture is predicted only from finished matches with kickoff strictly earlier than its own. 90-minute outcomes only.",
+        "provider": "football-data.org",
+        "coverage": "Only competitions and current-season match history returned by the configured free-tier provider; not global coverage.",
+        "versions": aggregate,
+        "competitions": comp_results,
+        "limitations": [
+            "This is a retrospective same-season walk-forward evaluation, not a guarantee of future performance.",
+            "No lineups, injuries, suspensions, odds, schedule congestion or opponent-strength features are included.",
+            "Historical coverage and competition availability are limited by the free data provider.",
+            "Model versions are compared on the same available fixture sample; insufficient pre-match samples are withheld.",
+            "A small sample cannot establish predictive skill; report sample sizes and uncertainty."
+        ]
+    }
+
+def main():
+    source = Path("data/backtest-input.json")
+    if not source.exists():
+        print("Missing data/backtest-input.json; no backtest inputs were produced.")
+        return 2
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    result = build_backtest(payload.get("competitions") or [])
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("Backtest competitions:", len(result["competitions"]))
+    for version, block in result["versions"].items():
+        print(version, "evaluated:", block["evaluated_fixtures"], "withheld:", block["withheld_fixtures"])
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
