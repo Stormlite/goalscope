@@ -25,7 +25,7 @@ MAX_STANDINGS_REQUESTS = 45
 API_FOOTBALL_MIN_REQUEST_INTERVAL = 6.5
 SELECTION_THRESHOLD = 80.0
 PRIOR_MATCHES = 8.0
-MODEL_VERSION = "poisson-scoreline-v0.4-recency-experimental"
+MODEL_VERSION = "poisson-scoreline-v0.4.1-recency-experimental"
 RECENCY_HALF_LIFE_DAYS = 90.0
 UPCOMING_STATUSES = {"NS", "TBD"}
 
