@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-28T22:10:46+00:00",
+  "generated_at": "2026-12-28T23:09:41+00:00",
   "window_days": 7,
   "window_start_utc": "2026-12-22",
   "window_end_utc": "2026-12-28",
   "record_count": 23,
   "archive_record_count": 137,
-  "settled_count": 6,
-  "pending_count": 1,
+  "settled_count": 7,
+  "pending_count": 0,
   "void_count": 0,
   "records": [
     {
@@ -21,40 +21,40 @@
       "home_expected_goals": 1.97,
       "away_expected_goals": 0.88,
       "feature_snapshot": null,
-      "settlement_status": "pending",
-      "settlement_reason": "Awaiting final result",
-      "home_goals": null,
-      "away_goals": null,
+      "settlement_status": "settled",
+      "settlement_reason": null,
+      "home_goals": 3,
+      "away_goals": 1,
       "selections": [
         {
           "market": "Over 0.5 goals",
           "probability": 94.2,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Over 1.5 goals",
           "probability": 77.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Over 2.5 goals",
           "probability": 54.2,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Over 3.5 goals",
           "probability": 31.9,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Both teams to score",
           "probability": 50.4,
           "qualifies": false,
-          "result": null
+          "result": "won"
         }
       ]
     },
@@ -70,40 +70,40 @@
       "home_expected_goals": 1.76,
       "away_expected_goals": 1.08,
       "feature_snapshot": null,
-      "settlement_status": "pending",
-      "settlement_reason": "Awaiting final result",
-      "home_goals": null,
-      "away_goals": null,
+      "settlement_status": "settled",
+      "settlement_reason": null,
+      "home_goals": 3,
+      "away_goals": 1,
       "selections": [
         {
           "market": "Over 0.5 goals",
           "probability": 94.2,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Over 1.5 goals",
           "probability": 77.6,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Over 2.5 goals",
           "probability": 54.0,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Over 3.5 goals",
           "probability": 31.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Both teams to score",
           "probability": 54.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         }
       ]
     },
@@ -119,202 +119,202 @@
       "home_expected_goals": 1.76,
       "away_expected_goals": 1.08,
       "feature_snapshot": null,
-      "settlement_status": "pending",
-      "settlement_reason": "Awaiting final result",
-      "home_goals": null,
-      "away_goals": null,
+      "settlement_status": "settled",
+      "settlement_reason": null,
+      "home_goals": 3,
+      "away_goals": 1,
       "selections": [
         {
           "market": "Home win",
           "probability": 53.2,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Draw",
           "probability": 23.5,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Away win",
           "probability": 23.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home or draw",
           "probability": 76.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Draw or away",
           "probability": 46.8,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home or away",
           "probability": 76.5,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Both teams to score",
           "probability": 54.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Both teams not to score",
           "probability": 45.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Under 0.5 goals",
           "probability": 5.8,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 0.5 goals",
           "probability": 94.2,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 0.5 goals",
           "probability": 17.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home over 0.5 goals",
           "probability": 82.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away under 0.5 goals",
           "probability": 33.9,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Away over 0.5 goals",
           "probability": 66.1,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Under 1.5 goals",
           "probability": 22.4,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 1.5 goals",
           "probability": 77.6,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 1.5 goals",
           "probability": 47.6,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home over 1.5 goals",
           "probability": 52.4,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away under 1.5 goals",
           "probability": 70.5,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away over 1.5 goals",
           "probability": 29.5,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Under 2.5 goals",
           "probability": 46.0,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 2.5 goals",
           "probability": 54.0,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 2.5 goals",
           "probability": 74.2,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home over 2.5 goals",
           "probability": 25.8,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away under 2.5 goals",
           "probability": 90.4,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away over 2.5 goals",
           "probability": 9.6,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Under 3.5 goals",
           "probability": 68.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 3.5 goals",
           "probability": 31.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 3.5 goals",
           "probability": 89.8,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home over 3.5 goals",
           "probability": 10.2,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Away under 3.5 goals",
           "probability": 97.6,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away over 3.5 goals",
           "probability": 2.4,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         }
       ]
     },
@@ -330,202 +330,202 @@
       "home_expected_goals": 1.76,
       "away_expected_goals": 1.08,
       "feature_snapshot": null,
-      "settlement_status": "pending",
-      "settlement_reason": "Awaiting final result",
-      "home_goals": null,
-      "away_goals": null,
+      "settlement_status": "settled",
+      "settlement_reason": null,
+      "home_goals": 3,
+      "away_goals": 1,
       "selections": [
         {
           "market": "Home win",
           "probability": 53.2,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Draw",
           "probability": 23.5,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Away win",
           "probability": 23.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home or draw",
           "probability": 76.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Draw or away",
           "probability": 46.8,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home or away",
           "probability": 76.5,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Both teams to score",
           "probability": 54.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Both teams not to score",
           "probability": 45.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Under 0.5 goals",
           "probability": 5.8,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 0.5 goals",
           "probability": 94.2,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 0.5 goals",
           "probability": 17.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home over 0.5 goals",
           "probability": 82.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away under 0.5 goals",
           "probability": 33.9,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Away over 0.5 goals",
           "probability": 66.1,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Under 1.5 goals",
           "probability": 22.4,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 1.5 goals",
           "probability": 77.6,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 1.5 goals",
           "probability": 47.6,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home over 1.5 goals",
           "probability": 52.4,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away under 1.5 goals",
           "probability": 70.5,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away over 1.5 goals",
           "probability": 29.5,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Under 2.5 goals",
           "probability": 46.0,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 2.5 goals",
           "probability": 54.0,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 2.5 goals",
           "probability": 74.2,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Home over 2.5 goals",
           "probability": 25.8,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away under 2.5 goals",
           "probability": 90.4,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away over 2.5 goals",
           "probability": 9.6,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Under 3.5 goals",
           "probability": 68.3,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Over 3.5 goals",
           "probability": 31.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home under 3.5 goals",
           "probability": 89.8,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Home over 3.5 goals",
           "probability": 10.2,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "Away under 3.5 goals",
           "probability": 97.6,
           "qualifies": true,
-          "result": null
+          "result": "won"
         },
         {
           "market": "Away over 3.5 goals",
           "probability": 2.4,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         }
       ]
     },
@@ -541,40 +541,40 @@
       "home_expected_goals": 0.7,
       "away_expected_goals": 0.56,
       "feature_snapshot": null,
-      "settlement_status": "pending",
-      "settlement_reason": "Awaiting final result",
-      "home_goals": null,
-      "away_goals": null,
+      "settlement_status": "settled",
+      "settlement_reason": null,
+      "home_goals": 3,
+      "away_goals": 1,
       "selections": [
         {
           "market": "1H Over 0.5 goals",
           "probability": 71.7,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "1H Over 1.5 goals",
           "probability": 36.0,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "1H Home win",
           "probability": 34.1,
           "qualifies": false,
-          "result": null
+          "result": "won"
         },
         {
           "market": "1H Draw",
           "probability": 40.6,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         },
         {
           "market": "1H Away win",
           "probability": 25.4,
           "qualifies": false,
-          "result": null
+          "result": "lost"
         }
       ]
     },
