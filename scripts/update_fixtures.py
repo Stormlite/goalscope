@@ -134,14 +134,16 @@ def estimate_fixture(fixture, league_models):
     away = model["teams"].get(away_id)
     if not home or not away:
         return None, "Team missing from league standings"
-    if min(home["home_played"], away["away_played"]) < MIN_SPLIT_MATCHES:
+    home_played = home.get("home_played", 0)
+    away_played = away.get("away_played", 0)
+    if min(home_played, away_played) < MIN_SPLIT_MATCHES:
         return None, f"Insufficient home/away sample (minimum {MIN_SPLIT_MATCHES} each)"
     h_avg, a_avg = model["home_avg"], model["away_avg"]
     if h_avg <= 0 or a_avg <= 0:
         return None, "Invalid league scoring baseline"
     # Recency-weighted rates use effective sample size for prior shrinkage.
-    home_weight = home.get("home_weight", home["home_played"])
-    away_weight = away.get("away_weight", away["away_played"])
+    home_weight = home.get("home_weight", home_played)
+    away_weight = away.get("away_weight", away_played)
     home_attack = shrink(home["home_for_weighted"] / home_weight, home_weight, h_avg)
     away_defence = shrink(away["away_against_weighted"] / away_weight, away_weight, h_avg)
     away_attack = shrink(away["away_for_weighted"] / away_weight, away_weight, a_avg)
@@ -161,8 +163,8 @@ def estimate_fixture(fixture, league_models):
         "selections": selections,
         "threshold": SELECTION_THRESHOLD,
         "sample": {
-            "home_home_matches": int(home["home_played"]),
-            "away_away_matches": int(away["away_played"]),
+            "home_home_matches": int(home_played),
+            "away_away_matches": int(away_played),
             "home_effective_matches": round(home_weight, 2),
             "away_effective_matches": round(away_weight, 2),
             "recency_half_life_days": RECENCY_HALF_LIFE_DAYS,
