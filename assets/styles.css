@@ -315,3 +315,22 @@ button,input,select{font:inherit}
 .match-centre-evidence .research-model-grid{padding:12px}
 @media(max-width:760px){.match-centre-market-groups{grid-template-columns:1fr}}
 @media(max-width:420px){.match-centre-overview{padding:11px}.match-centre-overview-head h3{font-size:16px}.match-centre-xg{padding:10px;gap:6px}.match-centre-xg>div strong{font-size:23px}.match-centre-market-table{padding:0 7px 7px}.match-centre-market-head,.match-centre-market-row{grid-template-columns:minmax(0,1.4fr) 48px 43px 38px;gap:3px}.match-centre-market-row{font-size:9px}.match-centre-pick{grid-template-columns:60px minmax(0,1fr) auto}.match-centre-pick strong{font-size:11px}}
+
+
+/* Research Centre mobile-first navigation and progressive disclosure */
+.research-baseline-disclosure{margin:18px 0 20px;border:1px solid #2b4058;border-radius:12px;background:#101d30;overflow:hidden}
+.research-baseline-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+.research-baseline-disclosure>summary::-webkit-details-marker{display:none}
+.research-baseline-disclosure>summary>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.research-baseline-disclosure>summary small{color:#83dcb0;font-size:9px;font-weight:700;letter-spacing:.1em}
+.research-baseline-disclosure>summary strong{font-size:13px}
+.research-baseline-disclosure>summary em{color:var(--muted);font-size:10px;font-style:normal}
+.research-baseline-disclosure>summary>b{color:var(--muted);font-size:10px;white-space:nowrap}
+.research-baseline-disclosure[open]>summary{border-bottom:1px solid #293e57;background:#17283d}
+.research-baseline-content{padding:0 13px 13px}
+.research-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.55fr);gap:8px;align-items:center;margin:18px 0 12px}
+.research-controls[hidden]{display:none}
+.research-controls input,.research-controls select{box-sizing:border-box;width:100%;min-height:42px;padding:10px 12px;border:1px solid #344a63;border-radius:9px;background:#101d30;color:var(--text);font:inherit;font-size:12px}
+.research-result-count{grid-column:1/-1;color:var(--muted);font-size:10px}
+.research-fixture-accordion[hidden]{display:none}
+@media(max-width:520px){.research-controls{grid-template-columns:1fr 1fr;gap:7px;margin:14px 0 10px}.research-controls input,.research-controls select{min-height:44px;font-size:11px;padding:9px}.research-result-count{padding-left:2px}.research-baseline-content{padding:0 8px 9px}.research-baseline-disclosure>summary{padding:12px}.research-fixture-details>summary{padding:12px}.research-fixture-kickoff{font-size:10px}.research-fixture-expanded{padding:8px}.match-centre-market-head,.match-centre-market-row{grid-template-columns:minmax(0,1.35fr) 46px 42px 36px;gap:3px}.match-centre-market-head{font-size:7px}.match-centre-market-row{padding:9px 0}}

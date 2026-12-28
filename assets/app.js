@@ -245,7 +245,7 @@ async function loadBaselineReadiness() {
     });
     const archivedFixtures = fixtureRows.size;
     const metric = (label, value) => '<div><span>' + label + '</span><strong>' + value + '</strong></div>';
-    host.innerHTML = '<div class="research-baseline-heading"><div><p class="eyebrow">BASELINE EVIDENCE PIPELINE</p><h3>Readiness and coverage</h3></div>' +
+    host.innerHTML = '<details class="research-baseline-disclosure"><summary><span><small>RESEARCH STATUS</small><strong>Baseline evidence pipeline</strong><em>Coverage, archive and cohort lifecycle</em></span><b>View details ＋</b></summary><div class="research-baseline-content"><div class="research-baseline-heading"><div><p class="eyebrow">BASELINE EVIDENCE PIPELINE</p><h3>Readiness and coverage</h3></div>' +
       '<span>' + (feedSelections.length ? Math.round(feedBaseline / feedSelections.length * 100) : 0) + '% current-feed coverage</span></div>' +
       '<div class="research-baseline-grid">' +
       metric('Current feed · baseline captured', feedBaseline + ' / ' + feedSelections.length) +
@@ -266,6 +266,7 @@ async function loadBaselineReadiness() {
       (archived.size === 0
         ? '<p class="research-baseline-note">The current feed can contain baseline probabilities before they enter the permanent archive. No archived baseline cohort has been captured yet. New fixture/model records will enter this cohort once first recorded; existing archive rows are intentionally not rewritten.</p>'
         : '<p class="research-baseline-note">Archived baseline estimates are immutable. Fixture lifecycle counts are unique fixtures; market-row counts above may include several correlated markets per fixture. ' + waiting + ' market rows are awaiting results, ' + voided + ' are void, ' + review + ' need review, and ' + settledUnmatched + ' settled rows lack a matched comparison. Only ' + evaluated.size + ' matched settled market rows are ready for baseline comparison.</p>');
+    host.innerHTML += '</div></details>';
   } catch (error) {
     host.innerHTML = '<div class="notice">Baseline evidence status is temporarily unavailable. The underlying prediction and settlement archives have not been changed.</div>';
   }
@@ -633,6 +634,8 @@ function renderResearchCentre() {
     ' full-time · ' + missingHalf + ' first-half. Coverage is calculated from the current upcoming feed, not the permanent archive.</p>';
   loadBaselineReadiness();
   const rows = modeled;
+  const controls = document.getElementById('research-controls');
+  if (controls) controls.hidden = !rows.length;
   if (!rows.length) {
     host.innerHTML = '<div class="notice">No modelled fixtures are available in the current feed.</div>';
     return;
@@ -753,4 +756,31 @@ function renderResearchCentre() {
       '<div class="research-model-grid">' + panel('Full-time goals model', fullSnapshot) +
       panel('First-half goals model', halfSnapshot) + '</div></details></div></details></article>';
   }).join('');
+  const search = document.getElementById('research-search');
+  const pickFilter = document.getElementById('research-pick-filter');
+  const count = document.getElementById('research-result-count');
+  const filterResearchFixtures = () => {
+    const query = String(search?.value || '').trim().toLocaleLowerCase();
+    const pickMode = pickFilter?.value || 'all';
+    const cards = [...host.querySelectorAll('.research-fixture-accordion')];
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesText = !query || card.textContent.toLocaleLowerCase().includes(query);
+      const hasPick = !card.querySelector('.research-no-picks');
+      const matchesPick = pickMode === 'all' || (pickMode === 'qualified' ? hasPick : !hasPick);
+      const show = matchesText && matchesPick;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (count) count.textContent = visible + ' of ' + cards.length + ' fixtures';
+  };
+  if (search && !search.dataset.bound) {
+    search.addEventListener('input', filterResearchFixtures);
+    search.dataset.bound = 'true';
+  }
+  if (pickFilter && !pickFilter.dataset.bound) {
+    pickFilter.addEventListener('change', filterResearchFixtures);
+    pickFilter.dataset.bound = 'true';
+  }
+  filterResearchFixtures();
 }
