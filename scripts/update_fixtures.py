@@ -208,9 +208,26 @@ def estimate_fixture(fixture, league_models):
         {"market": name, "probability": round(prob, 1), "qualifies": is_pick(name, prob, model.get("base_rates", {}))}
         for name, prob in markets.items()
     ]
+    feature_snapshot = {
+        "schema_version": "goalscope-features-v1", "feature_family": "full_time_goals",
+        "provider": model.get("provider", "API-Football standings"), "as_of_utc": model.get("as_of_utc"),
+        "league_baseline": {"home_goals_per_match": round(h_avg, 6), "away_goals_per_match": round(a_avg, 6)},
+        "home_team": {"home_matches": int(home_played), "effective_matches": round(home_weight, 6),
+            "weighted_goals_for_per_match": round(home["home_for_weighted"] / home_weight, 6),
+            "weighted_goals_against_per_match": round(home["home_against_weighted"] / home_weight, 6),
+            "shrunk_attack_rate": round(home_attack, 6), "shrunk_defence_rate": round(home_defence, 6)},
+        "away_team": {"away_matches": int(away_played), "effective_matches": round(away_weight, 6),
+            "weighted_goals_for_per_match": round(away["away_for_weighted"] / away_weight, 6),
+            "weighted_goals_against_per_match": round(away["away_against_weighted"] / away_weight, 6),
+            "shrunk_attack_rate": round(away_attack, 6), "shrunk_defence_rate": round(away_defence, 6)},
+        "shrinkage_prior_matches": PRIOR_MATCHES, "recency_half_life_days": RECENCY_HALF_LIFE_DAYS,
+        "expected_goals": {"home": round(home_lambda, 6), "away": round(away_lambda, 6)},
+        "league_market_rates": {name: round(rate, 6) for name, rate in model.get("base_rates", {}).items()},
+    }
     return {
         "model": MODEL_VERSION,
         "experimental": True,
+        "feature_snapshot": feature_snapshot,
         "home_expected_goals": round(home_lambda, 2),
         "away_expected_goals": round(away_lambda, 2),
         "selections": selections,
@@ -257,8 +274,26 @@ def estimate_first_half(fixture, half_models):
         "1H Away win": sum(p for h, a, p in cells if h < a),
     }
     rates = model.get("base_rates", {})
+    feature_snapshot = {
+        "schema_version": "goalscope-features-v1", "feature_family": "first_half_goals",
+        "provider": model.get("provider", "football-data.org match history"), "as_of_utc": model.get("as_of_utc"),
+        "league_baseline": {"home_goals_per_match": round(h_avg, 6), "away_goals_per_match": round(a_avg, 6)},
+        "home_team": {"home_matches": int(home.get("home_played", 0)), "effective_matches": round(hw, 6),
+            "weighted_goals_for_per_match": round(home["home_for_weighted"] / hw, 6),
+            "weighted_goals_against_per_match": round(home["home_against_weighted"] / hw, 6),
+            "shrunk_attack_rate": round(home_attack, 6), "shrunk_defence_rate": round(home_defence, 6)},
+        "away_team": {"away_matches": int(away.get("away_played", 0)), "effective_matches": round(aw, 6),
+            "weighted_goals_for_per_match": round(away["away_for_weighted"] / aw, 6),
+            "weighted_goals_against_per_match": round(away["away_against_weighted"] / aw, 6),
+            "shrunk_attack_rate": round(away_attack, 6), "shrunk_defence_rate": round(away_defence, 6)},
+        "shrinkage_prior_matches": FIRST_HALF_PRIOR_MATCHES,
+        "recency_half_life_days": model.get("recency_half_life_days"),
+        "expected_goals": {"home": round(home_lambda, 6), "away": round(away_lambda, 6)},
+        "league_market_rates": {name: round(rate, 6) for name, rate in rates.items()},
+    }
     return {
         "model": FIRST_HALF_VERSION,
+        "feature_snapshot": feature_snapshot,
         "home_expected_goals": round(home_lambda, 2),
         "away_expected_goals": round(away_lambda, 2),
         "selections": [{"market": name, "probability": round(p * 100, 1),
@@ -337,6 +372,8 @@ def football_data_league_model_from_matches(payload, as_of=None, half_life_days=
         "away_avg": away_goals / away_weight_total,
         "recency_half_life_days": half_life_days,
         "base_rates": base_rates(scores, first_half_outcomes if period == "half" else market_outcomes),
+        "provider": "football-data.org",
+        "as_of_utc": as_of.astimezone(timezone.utc).isoformat(timespec="seconds"),
     }
 
 def main_football_data(token):
@@ -506,6 +543,7 @@ def main_football_data(token):
                 "experimental": True,
                 "home_expected_goals": estimate.get("home_expected_goals"),
                 "away_expected_goals": estimate.get("away_expected_goals"),
+                "feature_snapshot": {**estimate.get("feature_snapshot", {}), "captured_at_utc": generated},
                 "selections": estimate.get("selections", []),
             })
     if new_records:
@@ -654,6 +692,7 @@ def main():
             "experimental": True,
             "home_expected_goals": fixture.get("home_expected_goals"),
             "away_expected_goals": fixture.get("away_expected_goals"),
+            "feature_snapshot": {**fixture.get("feature_snapshot", {}), "captured_at_utc": data["generated_at"]},
             "selections": fixture.get("selections", []),
         })
     if new_records:
