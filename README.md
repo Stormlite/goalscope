@@ -50,3 +50,10 @@ To enable it, create a free token at https://www.football-data.org/client/regist
 The refresh workflow runs `scripts/reconcile_results.py` after publishing the latest fixture feed. It matches immutable archived predictions to football-data.org fixture IDs, settles only `FINISHED` fixtures using `score.regularTime` when available or `score.fullTime` otherwise, voids `CANCELLED`, keeps `POSTPONED` / `SUSPENDED` pending for up to 14 days, and flags `AWARDED` or invalid scores for manual review. Settlements are stored separately in `data/prediction-settlements.json`; original probability records are never rewritten. If a provider later corrects a finished score, the settlement is updated and the correction is counted.
 
 `data/analytics.json` reports accuracy, Brier score, log loss and probability calibration bands for all archived estimates, plus separate performance for selections that qualified at 80% or above. Results are separated by model version and market. ROI is intentionally omitted until odds are captured before kickoff. These metrics are descriptive and require substantial samples before drawing conclusions.
+
+
+## Prediction history
+
+The refresh workflow builds `data/history.json` from the immutable JSONL prediction archive and separate settlement records. The History section on the website supports searching by team/competition/model, filtering by settlement status and market, and distinguishes won, lost, pending, void and manual-review states. All archived probabilities are retained in the history view, including estimates below the publication threshold; only qualifying selections are marked as 80%+ picks. Different model versions are displayed separately.
+
+The workflow commits all changed files under `data/`, including settlements and analytics even when the fixture feed itself has not changed. This prevents result-only updates from being left unpublished.
