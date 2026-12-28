@@ -71,7 +71,7 @@ class HistoryBuildTests(unittest.TestCase):
             "home_expected_goals": 1.2, "away_expected_goals": 0.8,
             "feature_snapshot": {"schema_version": "goalscope-features-v1", "feature_family": "full_time_goals"},
             "selections": [
-                {"market": "Over 1.5 goals", "probability": 82, "qualifies": True},
+                {"market": "Over 1.5 goals", "probability": 82, "baseline_probability": 64, "qualifies": True},
                 {"market": "BTTS", "probability": 61, "qualifies": False},
             ],
         }, {
