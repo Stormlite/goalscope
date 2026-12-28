@@ -11,6 +11,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import update_fixtures as uf
+import reconcile_results as rr
 
 
 def server_error():
@@ -23,6 +24,20 @@ class ProviderFaultTests(unittest.TestCase):
         with mock.patch.object(uf.urllib.request, "urlopen", side_effect=responses), \
                 mock.patch.object(uf.time, "sleep"):
             self.assertEqual(uf.football_data_get("t", "matches"), {"ok": 1})
+
+    def test_result_reconciliation_retries_server_errors(self):
+        responses = [server_error(), io.BytesIO(b'{"ok": 1}') ]
+        with mock.patch.object(rr.urllib.request, "urlopen", side_effect=responses), \
+                mock.patch.object(rr.time, "sleep"):
+            self.assertEqual(rr.request_json("t", "matches"), {"ok": 1})
+
+    def test_result_reconciliation_does_not_retry_client_errors_or_expose_body(self):
+        error = urllib.error.HTTPError("u", 400, "bad request", {}, io.BytesIO(b"private provider detail"))
+        with mock.patch.object(rr.urllib.request, "urlopen", side_effect=error) as mocked, \
+                mock.patch.object(rr.time, "sleep"):
+            with self.assertRaisesRegex(RuntimeError, "RESULT_RECONCILIATION_HTTP_400"):
+                rr.request_json("t", "matches")
+        self.assertEqual(mocked.call_count, 1)
 
     def test_failed_league_keeps_the_previous_backtest(self):
         kickoff = (datetime.now(timezone.utc) + timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
