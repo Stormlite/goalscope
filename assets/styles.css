@@ -224,3 +224,35 @@ button,input,select{font:inherit}
 .research-cohort-stage-grid span{color:var(--muted);font-size:10px;line-height:1.4}
 .research-cohort-stage-grid strong{font-size:15px;font-variant-numeric:tabular-nums}
 @media(max-width:650px){.research-cohort-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Compact expandable research fixture cards */
+.research-fixture-accordion{padding:0;overflow:hidden}
+.research-fixture-details>summary{display:block;padding:15px;cursor:pointer;list-style:none}
+.research-fixture-details>summary::-webkit-details-marker{display:none}
+.research-fixture-summary-top,.research-fixture-summary-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.research-fixture-summary-top .fixture-league{margin:0}
+.research-fixture-kickoff,.research-fixture-summary-bottom{color:var(--muted);font-size:11px}
+.research-matchup{display:grid;grid-template-columns:38px minmax(0,1fr) auto minmax(0,1fr) 38px;align-items:center;gap:9px;margin:17px 0}
+.research-matchup>strong{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.research-matchup>strong:nth-of-type(2){text-align:right}
+.research-vs{color:var(--muted);font-size:11px;font-weight:600}
+.research-team-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #36516a;border-radius:50%;background:#0e1a2a;overflow:hidden}
+.research-team-mark img{width:100%;height:100%;object-fit:contain;padding:4px}
+.research-team-initials{color:#a8edc5;font-size:12px;font-weight:800;letter-spacing:.03em}
+.research-fixture-summary-bottom{flex-wrap:wrap;line-height:1.5}
+.research-fixture-summary-bottom strong{color:var(--text);font-variant-numeric:tabular-nums}
+.research-expand-hint{display:block;margin-top:12px;color:#83dcb0;font-size:11px;font-weight:650}
+.research-fixture-details>summary:after{content:"＋";float:right;margin-top:-17px;color:#83dcb0;font-size:17px}
+.research-fixture-details[open]>summary{border-bottom:1px solid #293e57;background:#17283d}
+.research-fixture-details[open]>summary:after{content:"−"}
+.research-fixture-expanded{padding:13px}
+.research-fixture-details:focus-within{outline:2px solid #4a806b;outline-offset:2px}
+@media(max-width:420px){
+ .research-fixture-details>summary{padding:12px}
+ .research-matchup{grid-template-columns:32px minmax(0,1fr) auto minmax(0,1fr) 32px;gap:6px;margin:14px 0}
+ .research-team-mark{width:32px;height:32px}
+ .research-matchup>strong{font-size:12px}
+ .research-fixture-summary-top{align-items:flex-start;flex-direction:column}
+ .research-fixture-expanded{padding:9px}
+}
