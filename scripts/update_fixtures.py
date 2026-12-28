@@ -309,8 +309,14 @@ def football_data_get(token, path, params=None):
         url, headers={"X-Auth-Token": token, "Accept": "application/json"}
     )
     try:
-        with urllib.request.urlopen(request, timeout=35) as response:
-            return json.loads(response.read().decode("utf-8"))
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(request, timeout=35) as response:
+                    return json.loads(response.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code < 500 or attempt == 2:
+                    raise
+                time.sleep(10 * (attempt + 1))  # temporary provider fault
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
@@ -432,6 +438,7 @@ def main_football_data(token):
     league_models, errors = {}, []
     half_models = {}
     backtest_competitions = []
+    failed_histories = 0
     league_history_requests = 0
     for code, season_key in competition_keys:
         try:
@@ -457,6 +464,7 @@ def main_football_data(token):
             else:
                 errors.append(f"{code}: no usable finished match scores in current-season history")
         except Exception as exc:
+            failed_histories += 1
             errors.append(f"{code}: {str(exc)[:180]}")
 
     modeled = qualified = 0
@@ -484,17 +492,20 @@ def main_football_data(token):
 
     # Same-season chronological walk-forward comparison uses the already
     # fetched competition payloads, so it adds no provider requests.
-    try:
-        from backtest_goals import build_backtest
-        backtest = build_backtest(backtest_competitions)
-        backtest_path = Path("data/backtest.json")
-        backtest_path.parent.mkdir(parents=True, exist_ok=True)
-        backtest_path.write_text(json.dumps(backtest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print("Walk-forward backtest competitions:", len(backtest_competitions))
-        for version, result in backtest["versions"].items():
-            print(version, "evaluated:", result["evaluated_fixtures"], "withheld:", result["withheld_fixtures"])
-    except Exception as exc:
-        errors.append(f"Walk-forward backtest: {str(exc)[:180]}")
+    backtest_path = Path("data/backtest.json")
+    if failed_histories and backtest_path.exists():
+        errors.append("Backtest kept from the last complete run: a league history request failed")
+    else:
+        try:
+            from backtest_goals import build_backtest
+            backtest = build_backtest(backtest_competitions)
+            backtest_path.parent.mkdir(parents=True, exist_ok=True)
+            backtest_path.write_text(json.dumps(backtest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print("Walk-forward backtest competitions:", len(backtest_competitions))
+            for version, result in backtest["versions"].items():
+                print(version, "evaluated:", result["evaluated_fixtures"], "withheld:", result["withheld_fixtures"])
+        except Exception as exc:
+            errors.append(f"Walk-forward backtest: {str(exc)[:180]}")
 
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
     data = {

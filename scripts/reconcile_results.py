@@ -168,6 +168,9 @@ def reconcile(records,matches,previous=None,now=None):
                 entry.update({"settlement_status":"pending","reason":"Fixture postponed or suspended"})
         else:
             entry.update({"settlement_status":"pending","reason":"Awaiting final result"})
+        # A stale provider response must not undo a result already settled.
+        if old.get("settlement_status")=="settled" and entry["settlement_status"] in {"pending","pending_review"}:
+            continue
         updated[fid]=entry
     return updated
 
