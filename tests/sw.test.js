@@ -45,9 +45,9 @@ function harness(fetchImpl) {
     });
     assert.equal(waitUntilCalled, true, 'cache update must be registered synchronously');
     const response = await responsePromise;
-    const body = await response.text();
+    const result = response.type === 'error' ? { type: 'error' } : { type: response.type, body: await response.text() };
     await Promise.all(waits);
-    return body;
+    return result;
   };
 }
 
@@ -58,15 +58,14 @@ test('network version replaces cached asset and cached version works offline', a
     if (!online) throw new Error('offline');
     return new Response(version);
   });
-  assert.equal(await get(), 'v1');
+  assert.deepEqual(await get(), { type: 'default', body: 'v1' });
   version = 'v2';
-  assert.equal(await get(), 'v2');
+  assert.deepEqual(await get(), { type: 'default', body: 'v2' });
   online = false;
-  assert.equal(await get(), 'v2');
+  assert.deepEqual(await get(), { type: 'default', body: 'v2' });
 });
 
 test('failed network request without cache returns a network error response', async () => {
   const get = harness(async () => { throw new Error('offline'); });
-  const body = await get();
-  assert.equal(body, '');
+  assert.deepEqual(await get(), { type: 'error' });
 });
