@@ -69,6 +69,7 @@ class HistoryBuildTests(unittest.TestCase):
             "competition": "League", "home_team": "A", "away_team": "B",
             "model_version": "v1", "selection_rule": "p80-lift5-v1",
             "home_expected_goals": 1.2, "away_expected_goals": 0.8,
+            "feature_snapshot": {"schema_version": "goalscope-features-v1", "feature_family": "full_time_goals"},
             "selections": [
                 {"market": "Over 1.5 goals", "probability": 82, "qualifies": True},
                 {"market": "BTTS", "probability": 61, "qualifies": False},
@@ -87,6 +88,7 @@ class HistoryBuildTests(unittest.TestCase):
         self.assertEqual(rows[0]["predicted_probability"], 0.82)
         self.assertIs(rows[0]["actual_outcome"], True)
         self.assertEqual(rows[0]["selection_rule"], "p80-lift5-v1")
+        self.assertEqual(rows[0]["feature_snapshot"]["schema_version"], "goalscope-features-v1")
 
 
 if __name__ == "__main__":
