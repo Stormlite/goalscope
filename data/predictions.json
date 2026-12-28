@@ -1,13 +1,14 @@
 {
-  "generated_at": "2026-12-28T03:05:34+00:00",
+  "generated_at": "2026-12-28T05:15:45+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
   "model_version": "poisson-scoreline-v0.4.1-recency-experimental-football-data",
   "selection_threshold_percent": 80.0,
+  "selection_rule": "p80-lift5-v1",
   "fixture_count": 28,
   "modeled_fixture_count": 28,
-  "qualified_market_count": 105,
+  "qualified_market_count": 28,
   "league_match_history_requests": 3,
   "league_match_history_limit": 3,
   "fixtures": [
@@ -93,12 +94,12 @@
         },
         {
           "market": "Under 1.5 goals",
-          "probability": 25.6,
+          "probability": 25.5,
           "qualifies": false
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 74.4,
+          "probability": 74.5,
           "qualifies": false
         },
         {
@@ -144,7 +145,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 81.5,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -164,7 +165,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 96.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -174,7 +175,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 93.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -194,6 +195,38 @@
         "home_effective_matches": 4.0,
         "away_effective_matches": 4.67,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.5,
+        "away_expected_goals": 0.56,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 65.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 28.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 25.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 45.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 29.4,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -319,7 +352,7 @@
         {
           "market": "Home under 2.5 goals",
           "probability": 87.3,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
@@ -329,7 +362,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 87.6,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -349,7 +382,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 96.3,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -379,6 +412,38 @@
         "home_effective_matches": 4.56,
         "away_effective_matches": 4.61,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.53,
+        "away_expected_goals": 0.44,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 62.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 25.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 29.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 47.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 23.3,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -534,7 +599,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 89.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -564,6 +629,38 @@
         "home_effective_matches": 3.94,
         "away_effective_matches": 4.02,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.7,
+        "away_expected_goals": 0.56,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.7,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 36.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 34.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 25.4,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -699,7 +796,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 90.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -719,7 +816,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 88.5,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -729,7 +826,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 97.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -749,6 +846,38 @@
         "home_effective_matches": 6.73,
         "away_effective_matches": 6.73,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.82,
+        "away_expected_goals": 0.5,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 73.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 38.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 40.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 38.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 21.0,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -904,7 +1033,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 96.9,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -914,7 +1043,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 90.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -934,191 +1063,38 @@
         "home_effective_matches": 4.09,
         "away_effective_matches": 4.56,
         "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 560719,
-      "day": "tomorrow",
-      "competition": "Premier League",
-      "country": "England",
-      "home_team": "Tottenham Hotspur FC",
-      "away_team": "Brighton & Hove Albion FC",
-      "kickoff_utc": "2026-12-29 19:30:00",
-      "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 35.7,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 28.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 35.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 64.4,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 64.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 71.3,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 45.8,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 54.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 10.5,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 89.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 32.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 67.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 32.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 67.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 34.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 65.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 68.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 31.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 68.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 31.1,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 60.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 39.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 89.5,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 10.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 89.5,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 10.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 80.8,
-          "qualifies": true
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 19.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 97.2,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 2.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 97.2,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 2.8,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.13,
-      "away_expected_goals": 1.13,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 9,
-        "home_effective_matches": 5.95,
-        "away_effective_matches": 6.06,
-        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.52,
+        "away_expected_goals": 0.66,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 69.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 33.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 24.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 33.3,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -1244,7 +1220,7 @@
         {
           "market": "Home under 2.5 goals",
           "probability": 84.4,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
@@ -1274,7 +1250,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 95.1,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -1284,7 +1260,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 98.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -1302,713 +1278,190 @@
         "home_home_matches": 9,
         "away_away_matches": 9,
         "home_effective_matches": 6.07,
-        "away_effective_matches": 6.05,
+        "away_effective_matches": 6.04,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.73,
+        "away_expected_goals": 0.4,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 67.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 31.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 39.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 18.0,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
-      "id": 562046,
+      "id": 560719,
       "day": "tomorrow",
-      "competition": "Championship",
+      "competition": "Premier League",
       "country": "England",
-      "home_team": "Middlesbrough FC",
-      "away_team": "Bolton Wanderers FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
+      "home_team": "Tottenham Hotspur FC",
+      "away_team": "Brighton & Hove Albion FC",
+      "kickoff_utc": "2026-12-29 19:30:00",
+      "status": "TIMED",
       "selections": [
         {
           "market": "Home win",
-          "probability": 50.4,
+          "probability": 35.7,
           "qualifies": false
         },
         {
           "market": "Draw",
-          "probability": 22.7,
+          "probability": 28.7,
           "qualifies": false
         },
         {
           "market": "Away win",
-          "probability": 27.0,
+          "probability": 35.6,
           "qualifies": false
         },
         {
           "market": "Home or draw",
-          "probability": 73.0,
+          "probability": 64.4,
           "qualifies": false
         },
         {
           "market": "Draw or away",
-          "probability": 49.6,
+          "probability": 64.3,
           "qualifies": false
         },
         {
           "market": "Home or away",
-          "probability": 77.3,
+          "probability": 71.3,
           "qualifies": false
         },
         {
           "market": "Both teams to score",
-          "probability": 61.5,
+          "probability": 45.8,
           "qualifies": false
         },
         {
           "market": "Both teams not to score",
-          "probability": 38.5,
+          "probability": 54.2,
           "qualifies": false
         },
         {
           "market": "Under 0.5 goals",
-          "probability": 4.2,
+          "probability": 10.5,
           "qualifies": false
         },
         {
           "market": "Over 0.5 goals",
-          "probability": 95.8,
+          "probability": 89.5,
           "qualifies": false
         },
         {
           "market": "Home under 0.5 goals",
-          "probability": 15.6,
+          "probability": 32.3,
           "qualifies": false
         },
         {
           "market": "Home over 0.5 goals",
-          "probability": 84.4,
+          "probability": 67.7,
           "qualifies": false
         },
         {
           "market": "Away under 0.5 goals",
-          "probability": 27.1,
+          "probability": 32.4,
           "qualifies": false
         },
         {
           "market": "Away over 0.5 goals",
-          "probability": 72.9,
+          "probability": 67.6,
           "qualifies": false
         },
         {
           "market": "Under 1.5 goals",
-          "probability": 17.6,
+          "probability": 34.1,
           "qualifies": false
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 82.4,
-          "qualifies": true
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 44.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 55.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 62.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 37.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 38.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 61.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 71.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 28.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 85.6,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 14.4,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 61.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 38.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 88.2,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 11.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 95.6,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 4.4,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.86,
-      "away_expected_goals": 1.31,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.71,
-        "away_effective_matches": 6.73,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 562042,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "Norwich City FC",
-      "away_team": "Charlton Athletic FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 56.8,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 22.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 20.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 79.5,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 43.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 77.3,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 53.5,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 46.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 5.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 94.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 15.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 84.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 36.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 63.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 22.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 77.7,
+          "probability": 65.9,
           "qualifies": false
         },
         {
           "market": "Home under 1.5 goals",
-          "probability": 45.1,
+          "probability": 68.8,
           "qualifies": false
         },
         {
           "market": "Home over 1.5 goals",
-          "probability": 54.9,
+          "probability": 31.2,
           "qualifies": false
         },
         {
           "market": "Away under 1.5 goals",
-          "probability": 73.2,
+          "probability": 68.9,
           "qualifies": false
         },
         {
           "market": "Away over 1.5 goals",
-          "probability": 26.8,
+          "probability": 31.1,
           "qualifies": false
         },
         {
           "market": "Under 2.5 goals",
-          "probability": 45.7,
+          "probability": 60.7,
           "qualifies": false
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 54.3,
+          "probability": 39.3,
           "qualifies": false
         },
         {
           "market": "Home under 2.5 goals",
-          "probability": 72.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 28.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 91.8,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 8.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 68.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 31.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 88.5,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 11.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 98.0,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 2.0,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.84,
-      "away_expected_goals": 1.01,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.74,
-        "away_effective_matches": 6.79,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 562038,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "Derby County FC",
-      "away_team": "Sheffield United FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 38.5,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 25.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 35.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 64.5,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 61.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 74.1,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 54.4,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 45.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 6.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 93.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 25.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 74.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 27.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 72.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 25.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 74.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 60.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 39.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 62.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 37.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 50.0,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 50.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 84.1,
+          "probability": 89.5,
           "qualifies": true
         },
         {
           "market": "Home over 2.5 goals",
-          "probability": 15.9,
+          "probability": 10.5,
           "qualifies": false
         },
         {
           "market": "Away under 2.5 goals",
-          "probability": 85.6,
-          "qualifies": true
+          "probability": 89.5,
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
-          "probability": 14.4,
+          "probability": 10.5,
           "qualifies": false
         },
         {
           "market": "Under 3.5 goals",
-          "probability": 71.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 28.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 95.0,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 5.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 95.6,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 4.4,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.37,
-      "away_expected_goals": 1.31,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.7,
-        "away_effective_matches": 6.73,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 562048,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "Millwall FC",
-      "away_team": "Portsmouth FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 39.4,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 29.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 30.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 69.2,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 60.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 70.2,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 42.1,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 57.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 12.2,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 87.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 32.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 67.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 38.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 62.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 37.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 62.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 68.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 31.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 74.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 25.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 64.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 35.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 89.3,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 10.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 92.5,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 7.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 83.8,
+          "probability": 80.8,
           "qualifies": true
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 16.2,
+          "probability": 19.2,
           "qualifies": false
         },
         {
@@ -2023,12 +1476,12 @@
         },
         {
           "market": "Away under 3.5 goals",
-          "probability": 98.3,
-          "qualifies": true
+          "probability": 97.2,
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
-          "probability": 1.7,
+          "probability": 2.8,
           "qualifies": false
         }
       ],
@@ -2036,199 +1489,46 @@
       "model": "poisson-scoreline-v0.4.1-recency-experimental",
       "experimental": true,
       "home_expected_goals": 1.13,
-      "away_expected_goals": 0.97,
+      "away_expected_goals": 1.13,
       "threshold": 80.0,
       "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.79,
-        "away_effective_matches": 6.93,
+        "home_home_matches": 9,
+        "away_away_matches": 9,
+        "home_effective_matches": 5.95,
+        "away_effective_matches": 6.05,
         "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 562040,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "Watford FC",
-      "away_team": "Wolverhampton Wanderers FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 36.4,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 27.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 36.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 63.4,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 63.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 73.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 51.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 49.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 8.2,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 91.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 28.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 71.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 28.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 71.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 28.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 71.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 64.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 35.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 64.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 35.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 54.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 45.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 86.8,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 13.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 86.8,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 13.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 75.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 24.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 96.2,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 3.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 96.1,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 3.9,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.25,
-      "away_expected_goals": 1.25,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.63,
-        "away_effective_matches": 6.7,
-        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.59,
+        "away_expected_goals": 0.41,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 62.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 26.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 32.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 46.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 20.7,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -2384,7 +1684,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 92.0,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -2394,7 +1694,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 98.4,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -2411,9 +1711,41 @@
       "sample": {
         "home_home_matches": 11,
         "away_away_matches": 11,
-        "home_effective_matches": 6.69,
+        "home_effective_matches": 6.68,
         "away_effective_matches": 6.73,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.75,
+        "away_expected_goals": 0.51,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 35.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 37.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 22.3,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -2504,7 +1836,7 @@
         {
           "market": "Over 1.5 goals",
           "probability": 80.6,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home under 1.5 goals",
@@ -2579,7 +1911,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 89.1,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -2596,9 +1928,41 @@
       "sample": {
         "home_home_matches": 11,
         "away_away_matches": 11,
-        "home_effective_matches": 6.69,
-        "away_effective_matches": 6.7,
+        "home_effective_matches": 6.68,
+        "away_effective_matches": 6.69,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.58,
+        "away_expected_goals": 0.71,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 72.7,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 37.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 26.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 34.1,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -2734,7 +2098,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 86.3,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -2754,7 +2118,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 92.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -2764,7 +2128,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 95.9,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -2781,9 +2145,41 @@
       "sample": {
         "home_home_matches": 11,
         "away_away_matches": 11,
-        "home_effective_matches": 6.75,
+        "home_effective_matches": 6.74,
         "away_effective_matches": 6.65,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.66,
+        "away_expected_goals": 0.51,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 69.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 32.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 33.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 24.2,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -2939,7 +2335,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 92.6,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -2949,7 +2345,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 98.5,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -2966,9 +2362,1126 @@
       "sample": {
         "home_home_matches": 11,
         "away_away_matches": 11,
-        "home_effective_matches": 6.76,
+        "home_effective_matches": 6.75,
+        "away_effective_matches": 6.68,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.71,
+        "away_expected_goals": 0.53,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 35.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 35.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 23.9,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562042,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Norwich City FC",
+      "away_team": "Charlton Athletic FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 56.8,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 22.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 20.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 79.5,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 43.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 77.3,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 53.5,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 46.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 5.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 15.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 84.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 36.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 63.6,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 22.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 77.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 45.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 54.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 73.2,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 26.8,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 45.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 54.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 72.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 28.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 91.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 8.2,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 68.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 31.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 88.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 11.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 98.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 2.0,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.84,
+      "away_expected_goals": 1.01,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.73,
+        "away_effective_matches": 6.79,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.7,
+        "away_expected_goals": 0.47,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 68.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 32.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 36.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 21.6,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562038,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Derby County FC",
+      "away_team": "Sheffield United FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 38.6,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 25.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 35.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 64.5,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 61.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 74.1,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 54.4,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 45.6,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 6.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 93.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 25.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 74.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 27.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 72.9,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 25.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 74.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 60.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 39.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 62.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 37.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 50.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 50.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 84.1,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 15.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 85.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 14.4,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 71.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 28.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 95.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 5.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 95.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 4.4,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.37,
+      "away_expected_goals": 1.31,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.69,
+        "away_effective_matches": 6.72,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.59,
+        "away_expected_goals": 0.74,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 73.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 38.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 25.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 39.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 35.0,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562048,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Millwall FC",
+      "away_team": "Portsmouth FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 39.4,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 29.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 30.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 69.2,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 60.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 70.2,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 42.1,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 57.9,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 12.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 87.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 32.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 67.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 38.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 62.0,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 37.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 62.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 68.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 31.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 74.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 25.3,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 64.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 35.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 89.3,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 10.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 92.5,
+          "qualifies": true
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 7.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 83.8,
+          "qualifies": true
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 16.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 97.2,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 2.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 98.3,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 1.7,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.13,
+      "away_expected_goals": 0.97,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.79,
+        "away_effective_matches": 6.92,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.64,
+        "away_expected_goals": 0.4,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 64.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 27.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 35.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 45.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 19.8,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562040,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Watford FC",
+      "away_team": "Wolverhampton Wanderers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 36.4,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 27.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 36.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 63.4,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 63.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 73.0,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 51.0,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 49.0,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 8.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 91.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 28.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 71.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 28.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 71.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 28.6,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 71.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 64.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 35.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 64.3,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 35.7,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 54.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 45.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 86.8,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 13.2,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 86.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 13.2,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 75.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 24.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 96.2,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 3.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 96.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 3.9,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.25,
+      "away_expected_goals": 1.25,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.63,
         "away_effective_matches": 6.69,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.7,
+        "away_expected_goals": 0.56,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 36.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 34.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 25.4,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562046,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Middlesbrough FC",
+      "away_team": "Bolton Wanderers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 50.4,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 22.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 27.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 73.0,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 49.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 77.3,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 61.5,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 38.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 4.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 15.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 84.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 27.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 72.9,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 17.6,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 82.4,
+          "qualifies": true
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 44.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 55.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 62.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 37.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 38.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 61.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 71.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 28.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 85.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 14.4,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 61.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 38.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 88.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 11.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 95.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 4.4,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.86,
+      "away_expected_goals": 1.31,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.71,
+        "away_effective_matches": 6.72,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.71,
+        "away_expected_goals": 0.71,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 75.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 41.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 31.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 37.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 31.0,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -3053,12 +3566,12 @@
         },
         {
           "market": "Under 1.5 goals",
-          "probability": 14.4,
+          "probability": 14.5,
           "qualifies": false
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 85.6,
+          "probability": 85.5,
           "qualifies": true
         },
         {
@@ -3093,18 +3606,18 @@
         },
         {
           "market": "Home under 2.5 goals",
-          "probability": 67.7,
+          "probability": 67.8,
           "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
-          "probability": 32.3,
+          "probability": 32.2,
           "qualifies": false
         },
         {
           "market": "Away under 2.5 goals",
           "probability": 82.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -3124,7 +3637,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 85.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -3134,7 +3647,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 94.4,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -3152,193 +3665,40 @@
         "home_home_matches": 11,
         "away_away_matches": 11,
         "home_effective_matches": 6.73,
-        "away_effective_matches": 6.76,
+        "away_effective_matches": 6.75,
         "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 562041,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "Southampton FC",
-      "away_team": "West Ham United FC",
-      "kickoff_utc": "2026-12-29 20:15:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 48.2,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 23.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 28.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 72.0,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 51.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 76.3,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 58.7,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 41.3,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 5.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 94.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 18.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 82.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 28.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 71.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 20.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 79.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 48.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 51.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 64.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 35.8,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 42.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 57.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 75.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 24.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 86.7,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 13.3,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 65.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 34.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 90.4,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 9.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 96.1,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 3.9,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.72,
-      "away_expected_goals": 1.26,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.76,
-        "away_effective_matches": 6.67,
-        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 1.01,
+        "away_expected_goals": 0.5,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 78.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 44.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 47.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 34.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 18.1,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -3464,7 +3824,7 @@
         {
           "market": "Home under 2.5 goals",
           "probability": 84.3,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
@@ -3474,7 +3834,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 80.4,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -3494,7 +3854,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 95.1,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -3504,7 +3864,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 93.2,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -3521,9 +3881,258 @@
       "sample": {
         "home_home_matches": 8,
         "away_away_matches": 8,
-        "home_effective_matches": 5.15,
+        "home_effective_matches": 5.14,
         "away_effective_matches": 5.31,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.64,
+        "away_expected_goals": 0.6,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 35.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 30.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 41.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 28.3,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562041,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Southampton FC",
+      "away_team": "West Ham United FC",
+      "kickoff_utc": "2026-12-29 20:15:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 48.2,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 23.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 28.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 71.9,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 51.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 76.3,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 58.7,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 41.3,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 5.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 18.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 82.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 28.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 71.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 20.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 79.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 48.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 51.2,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 64.2,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 35.8,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 42.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 57.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 75.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 24.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 86.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 13.3,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 65.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 34.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 90.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 9.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 96.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 3.9,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.72,
+      "away_expected_goals": 1.26,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.75,
+        "away_effective_matches": 6.67,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.76,
+        "away_expected_goals": 0.44,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 69.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 33.7,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 39.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 41.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 19.4,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -3659,7 +4268,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 81.9,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -3679,7 +4288,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 92.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -3689,7 +4298,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 93.9,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -3709,376 +4318,255 @@
         "home_effective_matches": 4.1,
         "away_effective_matches": 4.05,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.63,
+        "away_expected_goals": 0.46,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 66.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 29.7,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 33.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 44.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 22.6,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
-      "id": 560717,
+      "id": 560712,
       "day": "day_after_tomorrow",
       "competition": "Premier League",
       "country": "England",
-      "home_team": "Manchester United FC",
-      "away_team": "Sunderland AFC",
+      "home_team": "Fulham FC",
+      "away_team": "Arsenal FC",
       "kickoff_utc": "2026-12-30 19:30:00",
       "status": "TIMED",
       "selections": [
         {
           "market": "Home win",
-          "probability": 38.1,
+          "probability": 26.1,
           "qualifies": false
         },
         {
           "market": "Draw",
-          "probability": 23.7,
+          "probability": 25.6,
           "qualifies": false
         },
         {
           "market": "Away win",
-          "probability": 38.2,
+          "probability": 48.4,
           "qualifies": false
         },
         {
           "market": "Home or draw",
-          "probability": 61.8,
+          "probability": 51.6,
           "qualifies": false
         },
         {
           "market": "Draw or away",
-          "probability": 61.9,
+          "probability": 73.9,
           "qualifies": false
         },
         {
           "market": "Home or away",
-          "probability": 76.3,
+          "probability": 74.4,
           "qualifies": false
         },
         {
           "market": "Both teams to score",
-          "probability": 62.7,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 37.3,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 4.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 95.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 20.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 79.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 20.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 79.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 17.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 82.1,
-          "qualifies": true
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 53.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 46.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 53.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 46.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 39.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 60.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 79.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 20.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 79.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 20.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 61.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 38.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 92.6,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 7.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 92.5,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 7.5,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.57,
-      "away_expected_goals": 1.57,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 7,
-        "away_away_matches": 9,
-        "home_effective_matches": 4.32,
-        "away_effective_matches": 5.9,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 560713,
-      "day": "day_after_tomorrow",
-      "competition": "Premier League",
-      "country": "England",
-      "home_team": "Coventry City FC",
-      "away_team": "Brentford FC",
-      "kickoff_utc": "2026-12-30 19:30:00",
-      "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 27.6,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 23.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 48.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
           "probability": 51.1,
           "qualifies": false
         },
         {
-          "market": "Draw or away",
-          "probability": 72.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 76.5,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 59.1,
-          "qualifies": false
-        },
-        {
           "market": "Both teams not to score",
-          "probability": 40.9,
+          "probability": 48.9,
           "qualifies": false
         },
         {
           "market": "Under 0.5 goals",
-          "probability": 5.0,
+          "probability": 7.5,
           "qualifies": false
         },
         {
           "market": "Over 0.5 goals",
-          "probability": 95.0,
+          "probability": 92.5,
           "qualifies": false
         },
         {
           "market": "Home under 0.5 goals",
-          "probability": 28.4,
+          "probability": 34.9,
           "qualifies": false
         },
         {
           "market": "Home over 0.5 goals",
-          "probability": 71.6,
+          "probability": 65.1,
           "qualifies": false
         },
         {
           "market": "Away under 0.5 goals",
-          "probability": 17.4,
+          "probability": 21.6,
           "qualifies": false
         },
         {
           "market": "Away over 0.5 goals",
-          "probability": 82.6,
+          "probability": 78.4,
           "qualifies": false
         },
         {
           "market": "Under 1.5 goals",
-          "probability": 19.8,
+          "probability": 27.0,
           "qualifies": false
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 80.2,
-          "qualifies": true
+          "probability": 73.0,
+          "qualifies": false
         },
         {
           "market": "Home under 1.5 goals",
-          "probability": 64.2,
+          "probability": 71.6,
           "qualifies": false
         },
         {
           "market": "Home over 1.5 goals",
-          "probability": 35.8,
+          "probability": 28.4,
           "qualifies": false
         },
         {
           "market": "Away under 1.5 goals",
-          "probability": 47.9,
+          "probability": 54.7,
           "qualifies": false
         },
         {
           "market": "Away over 1.5 goals",
-          "probability": 52.1,
+          "probability": 45.3,
           "qualifies": false
         },
         {
           "market": "Under 2.5 goals",
-          "probability": 42.2,
+          "probability": 52.2,
           "qualifies": false
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 57.8,
+          "probability": 47.8,
           "qualifies": false
         },
         {
           "market": "Home under 2.5 goals",
-          "probability": 86.7,
+          "probability": 91.0,
           "qualifies": true
         },
         {
           "market": "Home over 2.5 goals",
-          "probability": 13.3,
+          "probability": 9.0,
           "qualifies": false
         },
         {
           "market": "Away under 2.5 goals",
-          "probability": 74.5,
+          "probability": 80.0,
           "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
-          "probability": 25.5,
+          "probability": 20.0,
           "qualifies": false
         },
         {
           "market": "Under 3.5 goals",
-          "probability": 64.6,
+          "probability": 73.9,
           "qualifies": false
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 35.4,
+          "probability": 26.1,
           "qualifies": false
         },
         {
           "market": "Home under 3.5 goals",
-          "probability": 96.1,
+          "probability": 97.8,
           "qualifies": true
         },
         {
           "market": "Home over 3.5 goals",
-          "probability": 3.9,
+          "probability": 2.2,
           "qualifies": false
         },
         {
           "market": "Away under 3.5 goals",
-          "probability": 90.0,
-          "qualifies": true
+          "probability": 93.0,
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
-          "probability": 10.0,
+          "probability": 7.0,
           "qualifies": false
         }
       ],
       "model_status": "experimental_estimate",
       "model": "poisson-scoreline-v0.4.1-recency-experimental",
       "experimental": true,
-      "home_expected_goals": 1.26,
-      "away_expected_goals": 1.75,
+      "home_expected_goals": 1.05,
+      "away_expected_goals": 1.53,
       "threshold": 80.0,
       "sample": {
         "home_home_matches": 8,
         "away_away_matches": 8,
-        "home_effective_matches": 5.11,
-        "away_effective_matches": 5.35,
+        "home_effective_matches": 5.2,
+        "away_effective_matches": 4.96,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.55,
+        "away_expected_goals": 0.63,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 69.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 33.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 26.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 31.2,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -4204,7 +4692,7 @@
         {
           "market": "Home under 2.5 goals",
           "probability": 82.5,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
@@ -4214,7 +4702,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 86.8,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -4234,7 +4722,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 94.2,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -4244,7 +4732,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 96.2,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -4264,6 +4752,38 @@
         "home_effective_matches": 5.9,
         "away_effective_matches": 5.1,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.78,
+        "away_expected_goals": 0.68,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 76.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 43.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 34.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 37.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 28.5,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -4419,7 +4939,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 90.3,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -4429,7 +4949,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 90.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -4446,194 +4966,475 @@
       "sample": {
         "home_home_matches": 7,
         "away_away_matches": 8,
-        "home_effective_matches": 4.38,
+        "home_effective_matches": 4.37,
         "away_effective_matches": 5.32,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.69,
+        "away_expected_goals": 0.73,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 75.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 41.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 29.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 38.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 32.1,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
-      "id": 560712,
+      "id": 560717,
       "day": "day_after_tomorrow",
       "competition": "Premier League",
       "country": "England",
-      "home_team": "Fulham FC",
-      "away_team": "Arsenal FC",
+      "home_team": "Manchester United FC",
+      "away_team": "Sunderland AFC",
       "kickoff_utc": "2026-12-30 19:30:00",
       "status": "TIMED",
       "selections": [
         {
           "market": "Home win",
-          "probability": 26.1,
+          "probability": 38.1,
           "qualifies": false
         },
         {
           "market": "Draw",
-          "probability": 25.6,
+          "probability": 23.7,
           "qualifies": false
         },
         {
           "market": "Away win",
-          "probability": 48.4,
+          "probability": 38.2,
           "qualifies": false
         },
         {
           "market": "Home or draw",
-          "probability": 51.6,
+          "probability": 61.8,
           "qualifies": false
         },
         {
           "market": "Draw or away",
-          "probability": 73.9,
+          "probability": 61.9,
           "qualifies": false
         },
         {
           "market": "Home or away",
-          "probability": 74.4,
+          "probability": 76.3,
           "qualifies": false
         },
         {
           "market": "Both teams to score",
-          "probability": 51.1,
+          "probability": 62.7,
           "qualifies": false
         },
         {
           "market": "Both teams not to score",
-          "probability": 48.9,
+          "probability": 37.3,
           "qualifies": false
         },
         {
           "market": "Under 0.5 goals",
-          "probability": 7.5,
+          "probability": 4.3,
           "qualifies": false
         },
         {
           "market": "Over 0.5 goals",
-          "probability": 92.5,
+          "probability": 95.7,
           "qualifies": false
         },
         {
           "market": "Home under 0.5 goals",
-          "probability": 34.9,
+          "probability": 20.8,
           "qualifies": false
         },
         {
           "market": "Home over 0.5 goals",
-          "probability": 65.1,
+          "probability": 79.2,
           "qualifies": false
         },
         {
           "market": "Away under 0.5 goals",
-          "probability": 21.6,
+          "probability": 20.8,
           "qualifies": false
         },
         {
           "market": "Away over 0.5 goals",
-          "probability": 78.4,
+          "probability": 79.2,
           "qualifies": false
         },
         {
           "market": "Under 1.5 goals",
-          "probability": 27.0,
+          "probability": 17.9,
           "qualifies": false
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 73.0,
+          "probability": 82.1,
           "qualifies": false
         },
         {
           "market": "Home under 1.5 goals",
-          "probability": 71.6,
+          "probability": 53.5,
           "qualifies": false
         },
         {
           "market": "Home over 1.5 goals",
-          "probability": 28.4,
+          "probability": 46.5,
           "qualifies": false
         },
         {
           "market": "Away under 1.5 goals",
-          "probability": 54.7,
+          "probability": 53.4,
           "qualifies": false
         },
         {
           "market": "Away over 1.5 goals",
-          "probability": 45.3,
+          "probability": 46.6,
           "qualifies": false
         },
         {
           "market": "Under 2.5 goals",
-          "probability": 52.2,
+          "probability": 39.3,
           "qualifies": false
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 47.8,
+          "probability": 60.7,
           "qualifies": false
         },
         {
           "market": "Home under 2.5 goals",
-          "probability": 91.0,
-          "qualifies": true
+          "probability": 79.2,
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
-          "probability": 9.0,
+          "probability": 20.8,
           "qualifies": false
         },
         {
           "market": "Away under 2.5 goals",
-          "probability": 80.0,
-          "qualifies": true
+          "probability": 79.1,
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
-          "probability": 20.0,
+          "probability": 20.9,
           "qualifies": false
         },
         {
           "market": "Under 3.5 goals",
-          "probability": 73.9,
+          "probability": 61.6,
           "qualifies": false
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 26.1,
+          "probability": 38.4,
           "qualifies": false
         },
         {
           "market": "Home under 3.5 goals",
-          "probability": 97.8,
-          "qualifies": true
+          "probability": 92.6,
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
-          "probability": 2.2,
+          "probability": 7.4,
           "qualifies": false
         },
         {
           "market": "Away under 3.5 goals",
-          "probability": 93.0,
-          "qualifies": true
+          "probability": 92.5,
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
-          "probability": 7.0,
+          "probability": 7.5,
           "qualifies": false
         }
       ],
       "model_status": "experimental_estimate",
       "model": "poisson-scoreline-v0.4.1-recency-experimental",
       "experimental": true,
-      "home_expected_goals": 1.05,
-      "away_expected_goals": 1.53,
+      "home_expected_goals": 1.57,
+      "away_expected_goals": 1.57,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 7,
+        "away_away_matches": 9,
+        "home_effective_matches": 4.32,
+        "away_effective_matches": 5.89,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.8,
+        "away_expected_goals": 0.74,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 78.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 45.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 33.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 36.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 30.1,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 560713,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Coventry City FC",
+      "away_team": "Brentford FC",
+      "kickoff_utc": "2026-12-30 19:30:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 27.6,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 23.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 48.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 51.1,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 72.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 76.5,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 59.1,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 40.9,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 5.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 28.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 71.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 17.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 82.6,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 19.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 80.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 64.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 35.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 47.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 52.1,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 42.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 57.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 86.6,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 13.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 74.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 25.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 64.6,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 35.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 96.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 3.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 90.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 10.0,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.26,
+      "away_expected_goals": 1.75,
       "threshold": 80.0,
       "sample": {
         "home_home_matches": 8,
         "away_away_matches": 8,
-        "home_effective_matches": 5.2,
-        "away_effective_matches": 4.96,
+        "home_effective_matches": 5.11,
+        "away_effective_matches": 5.35,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.69,
+        "away_expected_goals": 0.72,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 75.7,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 41.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 30.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 38.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 31.9,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -4759,7 +5560,7 @@
         {
           "market": "Home under 2.5 goals",
           "probability": 82.6,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
@@ -4769,7 +5570,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 86.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -4789,7 +5590,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 94.3,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -4799,7 +5600,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 96.1,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -4816,9 +5617,41 @@
       "sample": {
         "home_home_matches": 9,
         "away_away_matches": 8,
-        "home_effective_matches": 6.05,
+        "home_effective_matches": 6.04,
         "away_effective_matches": 5.15,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.62,
+        "away_expected_goals": 0.61,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 70.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 35.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 29.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 41.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 29.1,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
@@ -4944,7 +5777,7 @@
         {
           "market": "Home under 2.5 goals",
           "probability": 82.5,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
@@ -4954,7 +5787,7 @@
         {
           "market": "Away under 2.5 goals",
           "probability": 80.7,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
@@ -4974,7 +5807,7 @@
         {
           "market": "Home under 3.5 goals",
           "probability": 94.2,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
@@ -4984,7 +5817,7 @@
         {
           "market": "Away under 3.5 goals",
           "probability": 93.4,
-          "qualifies": true
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
@@ -5001,194 +5834,258 @@
       "sample": {
         "home_home_matches": 8,
         "away_away_matches": 7,
-        "home_effective_matches": 5.3,
+        "home_effective_matches": 5.29,
         "away_effective_matches": 4.2,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.56,
+        "away_expected_goals": 0.75,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 73.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 37.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 24.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 39.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 36.3,
+            "qualifies": false
+          }
+        ]
       }
     },
     {
-      "id": 560714,
+      "id": 567400,
       "day": "day_after_tomorrow",
-      "competition": "Premier League",
-      "country": "England",
-      "home_team": "Aston Villa FC",
-      "away_team": "Liverpool FC",
+      "competition": "Primeira Liga",
+      "country": "Portugal",
+      "home_team": "GD Estoril Praia",
+      "away_team": "FC Alverca",
       "kickoff_utc": "2026-12-30 20:15:00",
       "status": "TIMED",
       "selections": [
         {
           "market": "Home win",
-          "probability": 41.2,
+          "probability": 34.6,
           "qualifies": false
         },
         {
           "market": "Draw",
-          "probability": 25.8,
+          "probability": 26.6,
           "qualifies": false
         },
         {
           "market": "Away win",
-          "probability": 33.0,
+          "probability": 38.8,
           "qualifies": false
         },
         {
           "market": "Home or draw",
-          "probability": 67.0,
+          "probability": 61.2,
           "qualifies": false
         },
         {
           "market": "Draw or away",
-          "probability": 58.8,
+          "probability": 65.4,
           "qualifies": false
         },
         {
           "market": "Home or away",
-          "probability": 74.2,
+          "probability": 73.4,
           "qualifies": false
         },
         {
           "market": "Both teams to score",
-          "probability": 54.4,
+          "probability": 52.2,
           "qualifies": false
         },
         {
           "market": "Both teams not to score",
-          "probability": 45.6,
+          "probability": 47.8,
           "qualifies": false
         },
         {
           "market": "Under 0.5 goals",
-          "probability": 6.8,
+          "probability": 7.7,
           "qualifies": false
         },
         {
           "market": "Over 0.5 goals",
-          "probability": 93.2,
+          "probability": 92.3,
           "qualifies": false
         },
         {
           "market": "Home under 0.5 goals",
-          "probability": 23.9,
+          "probability": 28.9,
           "qualifies": false
         },
         {
           "market": "Home over 0.5 goals",
-          "probability": 76.1,
+          "probability": 71.1,
           "qualifies": false
         },
         {
           "market": "Away under 0.5 goals",
-          "probability": 28.5,
+          "probability": 26.5,
           "qualifies": false
         },
         {
           "market": "Away over 0.5 goals",
-          "probability": 71.5,
+          "probability": 73.5,
           "qualifies": false
         },
         {
           "market": "Under 1.5 goals",
-          "probability": 25.1,
+          "probability": 27.4,
           "qualifies": false
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 74.9,
+          "probability": 72.6,
           "qualifies": false
         },
         {
           "market": "Home under 1.5 goals",
-          "probability": 58.1,
+          "probability": 64.8,
           "qualifies": false
         },
         {
           "market": "Home over 1.5 goals",
-          "probability": 41.9,
+          "probability": 35.2,
           "qualifies": false
         },
         {
           "market": "Away under 1.5 goals",
-          "probability": 64.3,
+          "probability": 61.7,
           "qualifies": false
         },
         {
           "market": "Away over 1.5 goals",
-          "probability": 35.7,
+          "probability": 38.3,
           "qualifies": false
         },
         {
           "market": "Under 2.5 goals",
-          "probability": 49.7,
+          "probability": 52.6,
           "qualifies": false
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 50.3,
+          "probability": 47.4,
           "qualifies": false
         },
         {
           "market": "Home under 2.5 goals",
-          "probability": 82.6,
-          "qualifies": true
+          "probability": 87.1,
+          "qualifies": false
         },
         {
           "market": "Home over 2.5 goals",
-          "probability": 17.4,
+          "probability": 12.9,
           "qualifies": false
         },
         {
           "market": "Away under 2.5 goals",
-          "probability": 86.7,
-          "qualifies": true
+          "probability": 85.1,
+          "qualifies": false
         },
         {
           "market": "Away over 2.5 goals",
-          "probability": 13.3,
+          "probability": 14.9,
           "qualifies": false
         },
         {
           "market": "Under 3.5 goals",
-          "probability": 71.7,
+          "probability": 74.3,
           "qualifies": false
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 28.3,
+          "probability": 25.7,
           "qualifies": false
         },
         {
           "market": "Home under 3.5 goals",
-          "probability": 94.3,
-          "qualifies": true
+          "probability": 96.3,
+          "qualifies": false
         },
         {
           "market": "Home over 3.5 goals",
-          "probability": 5.7,
+          "probability": 3.7,
           "qualifies": false
         },
         {
           "market": "Away under 3.5 goals",
-          "probability": 96.1,
-          "qualifies": true
+          "probability": 95.4,
+          "qualifies": false
         },
         {
           "market": "Away over 3.5 goals",
-          "probability": 3.9,
+          "probability": 4.6,
           "qualifies": false
         }
       ],
       "model_status": "experimental_estimate",
       "model": "poisson-scoreline-v0.4.1-recency-experimental",
       "experimental": true,
-      "home_expected_goals": 1.43,
-      "away_expected_goals": 1.26,
+      "home_expected_goals": 1.24,
+      "away_expected_goals": 1.33,
       "threshold": 80.0,
       "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 8,
-        "home_effective_matches": 6.05,
-        "away_effective_matches": 5.15,
+        "home_home_matches": 7,
+        "away_away_matches": 7,
+        "home_effective_matches": 3.95,
+        "away_effective_matches": 4.05,
         "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "home_expected_goals": 0.54,
+        "away_expected_goals": 0.63,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 68.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 32.5,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 25.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 31.5,
+            "qualifies": false
+          }
+        ]
       }
     }
   ],
