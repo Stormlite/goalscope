@@ -42,6 +42,9 @@ class SettlementTests(unittest.TestCase):
         out=rr.reconcile([record()],[match("FINISHED",{"fullTime":{"home":2,"away":1}})],old,now)["1"]
         self.assertEqual(out["correction_count"],1)
         self.assertEqual(out["settled_at"],"yesterday")
+    def test_unmatched_predictions_are_counted_as_pending(self):
+        data=rr.build_analytics([record(1),record(2)],{})
+        self.assertEqual(data["pending_fixtures"],2)
     def test_metrics_all_and_qualifying_separate(self):
         rows=[record(selections=[{"market":"Over 1.5 goals","probability":80,"qualifies":True}])]
         settlement={"1":{"settlement_status":"settled","outcomes":{"Over 1.5 goals":True}}}

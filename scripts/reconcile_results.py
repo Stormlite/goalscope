@@ -135,13 +135,15 @@ def build_analytics(records, settlements, generated_at=None):
             "calibration_bands":bins
         }
     total_records=len(records)
+    fixture_ids={str(r["fixture_id"]) for r in records}
     settled_ids={k for k,v in settlements.items() if v.get("settlement_status")=="settled"}
+    void_ids={k for k,v in settlements.items() if v.get("settlement_status")=="void"}
     return {
         "generated_at":generated_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method":"90-minute outcomes; Brier/log loss use probabilities from 0 to 1; all archived estimates included in calibration.",
         "history_records":total_records,
         "settled_fixtures":len(settled_ids),
-        "pending_fixtures":sum(1 for v in settlements.values() if v.get("settlement_status") in {"pending","pending_review","manual_review"}),
+        "pending_fixtures":len(fixture_ids-settled_ids-void_ids),
         "void_fixtures":sum(1 for v in settlements.values() if v.get("settlement_status")=="void"),
         "models":models,
         "limitations":["No ROI is calculated because pre-match odds were not archived.","Small samples are descriptive, not proof of predictive skill.","Model versions are kept separate."]
