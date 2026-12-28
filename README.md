@@ -107,6 +107,10 @@ Important distinction: GitHub Pages is static hosting. The browser downloads pub
 The compact evaluation dataset is suitable for ongoing statistical evaluation and calibration. It is not, by itself, a complete feature-training dataset: richer training requires preserving the pre-match input features available at prediction time (for example, team form, effective sample sizes, league rates and rest days) alongside the prediction. No historical feature should be reconstructed using information that became available after kickoff.
 
 
+## Baseline evidence readiness
+
+The Model Research Centre reports current-feed baseline coverage separately from permanently archived baseline predictions. It counts unique archived fixture/model/market estimates, matched settled comparisons, rows awaiting settlement, void or review rows, and settled rows not yet represented in the comparison archive. Current-feed estimates are not counted as historical evidence until their first immutable archive record is created. The counters do not infer missing historical baselines or treat multiple markets from one fixture as independent fixtures.
+
 ## Same-fixture live baseline evaluation
 
 For new predictions built from the football-data.org finished-match history, each full-time and first-half market selection stores the pre-match league outcome rate as `baseline_probability`. The permanent settled-market evaluation archive carries that probability alongside the model estimate and result. The Performance scoreboard compares model and league baseline Brier score, log loss and accuracy only on the exact same settled fixture-market rows where both probabilities were recorded. Historical rows without a captured baseline, and provider paths that do not expose match-level historical outcomes, are excluded rather than backfilled. Baseline rates are captured at prediction time and never reconstructed from later results. These comparisons remain descriptive and are not evidence of a profitable betting edge by themselves.
