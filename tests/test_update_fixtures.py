@@ -22,6 +22,12 @@ def finished(score, home_id=1, away_id=2, utc_date=None):
 
 
 class ParserTests(unittest.TestCase):
+    def test_crest_urls_must_use_https(self):
+        self.assertEqual(uf.safe_crest_url("https://crests.example/team.png"), "https://crests.example/team.png")
+        self.assertIsNone(uf.safe_crest_url("http://crests.example/team.png"))
+        self.assertIsNone(uf.safe_crest_url("javascript:alert(1)"))
+        self.assertIsNone(uf.safe_crest_url(None))
+
     def test_reads_v4_score_keys(self):
         model = uf.football_data_league_model_from_matches(
             {"matches": [finished({"fullTime": {"home": 3, "away": 1}}, utc_date="2026-12-27T12:00:00Z")]})
@@ -82,7 +88,7 @@ class PipelineTests(unittest.TestCase):
             "id": 99, "status": "TIMED", "utcDate": kickoff,
             "competition": {"code": "PL", "type": "LEAGUE", "name": "PL"},
             "season": {"startDate": "2026-08-01"},
-            "homeTeam": {"id": 1}, "awayTeam": {"id": 2}}]}
+            "homeTeam": {"id": 1, "name": "Home FC", "crest": "https://crests.example/home.png"}, "awayTeam": {"id": 2, "name": "Away FC", "crest": "https://crests.example/away.png"}}]}
         history_payload = {"matches": [
             finished({"fullTime": {"home": 2, "away": 1}}, home_id=1, away_id=10+i, utc_date=recent)
             for i in range(6)
@@ -106,6 +112,8 @@ class PipelineTests(unittest.TestCase):
             finally:
                 os.chdir(old)
         self.assertEqual(data["modeled_fixture_count"], 1)
+        self.assertEqual(data["fixtures"][0]["home_team_logo"], "https://crests.example/home.png")
+        self.assertEqual(data["fixtures"][0]["away_team_logo"], "https://crests.example/away.png")
         self.assertEqual(len(lines), 1)
 
     def test_over_05_is_not_marked_as_a_qualifying_pick(self):
