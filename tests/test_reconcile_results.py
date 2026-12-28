@@ -100,4 +100,15 @@ class FirstHalfAndRuleTests(unittest.TestCase):
         self.assertEqual(block["all_predictions"]["sample_size"],1)
         self.assertEqual(block["qualifying_picks"]["sample_size"],0)
 
+class NoDowngradeTests(unittest.TestCase):
+    def test_settled_result_survives_a_stale_response(self):
+        done=rr.reconcile([record()],[match("FINISHED",{"fullTime":{"home":2,"away":0}})])
+        again=rr.reconcile([record()],[match("TIMED")],done)
+        self.assertEqual(again["1"],done["1"])
+
+    def test_cancellation_still_overrides(self):
+        done=rr.reconcile([record()],[match("FINISHED",{"fullTime":{"home":2,"away":0}})])
+        again=rr.reconcile([record()],[match("CANCELLED")],done)
+        self.assertEqual(again["1"]["settlement_status"],"void")
+
 if __name__=="__main__": unittest.main()
