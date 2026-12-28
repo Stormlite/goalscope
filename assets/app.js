@@ -213,20 +213,36 @@ async function loadBaselineReadiness() {
     });
     const evaluated = new Set();
     evaluation.forEach(row => {
-      if (!validProbability(row.baseline_probability)) return;
+      if (!validProbability(row.baseline_probability) || !validProbability(row.predicted_probability) ||
+          typeof row.actual_outcome !== 'boolean') return;
       evaluated.add(key(row.fixture_id, row.model_version, row.market));
     });
     let waiting = 0, voided = 0, settledUnmatched = 0, review = 0;
+    const fixtureStages = {
+      awaiting: new Set(), compared: new Set(), voided: new Set(),
+      review: new Set(), unmatched: new Set()
+    };
+    const fixtureRows = new Map();
     archived.forEach((row, rowKey) => {
-      if (evaluated.has(rowKey)) return;
-      const settlement = settlementFixtures[String(row.fixture_id)] || {};
+      const fixtureId = String(row.fixture_id);
+      const settlement = settlementFixtures[fixtureId] || {};
       const status = settlement.settlement_status || 'pending';
+      if (!fixtureRows.has(fixtureId)) fixtureRows.set(fixtureId, { status, compared: false });
+      if (evaluated.has(rowKey)) fixtureRows.get(fixtureId).compared = true;
+      if (evaluated.has(rowKey)) return;
       if (status === 'settled') settledUnmatched++;
       else if (status === 'void') voided++;
-      else if (status === 'manual_review') review++;
+      else if (status === 'manual_review' || status === 'pending_review') review++;
       else waiting++;
     });
-    const archivedFixtures = new Set([...archived.values()].map(row => String(row.fixture_id))).size;
+    fixtureRows.forEach((row, fixtureId) => {
+      if (row.status === 'void') fixtureStages.voided.add(fixtureId);
+      else if (row.status === 'manual_review' || row.status === 'pending_review') fixtureStages.review.add(fixtureId);
+      else if (row.status === 'settled' && row.compared) fixtureStages.compared.add(fixtureId);
+      else if (row.status === 'settled') fixtureStages.unmatched.add(fixtureId);
+      else fixtureStages.awaiting.add(fixtureId);
+    });
+    const archivedFixtures = fixtureRows.size;
     const metric = (label, value) => '<div><span>' + label + '</span><strong>' + value + '</strong></div>';
     host.innerHTML = '<div class="research-baseline-heading"><div><p class="eyebrow">BASELINE EVIDENCE PIPELINE</p><h3>Readiness and coverage</h3></div>' +
       '<span>' + (feedSelections.length ? Math.round(feedBaseline / feedSelections.length * 100) : 0) + '% current-feed coverage</span></div>' +
@@ -234,13 +250,21 @@ async function loadBaselineReadiness() {
       metric('Current feed · baseline captured', feedBaseline + ' / ' + feedSelections.length) +
       metric('Archived baseline fixtures', archivedFixtures) +
       metric('Archived market estimates', archived.size) +
-      metric('Settled comparisons ready', evaluated.size) +
-      metric('Awaiting settlement', waiting) +
-      metric('Voided / review / unmatched', (voided + review + settledUnmatched)) +
+      metric('Compared market estimates', evaluated.size) +
+      metric('Awaiting results · market rows', waiting) +
+      metric('Voided / review / unmatched · market rows', (voided + review + settledUnmatched)) +
+      '</div>' +
+      '<h4 class="research-cohort-stage-title">Fixture cohort lifecycle</h4>' +
+      '<div class="research-cohort-stage-grid">' +
+      metric('Awaiting results', fixtureStages.awaiting.size) +
+      metric('Settled · comparison ready', fixtureStages.compared.size) +
+      metric('Voided', fixtureStages.voided.size) +
+      metric('Needs review', fixtureStages.review.size) +
+      metric('Settled · unmatched', fixtureStages.unmatched.size) +
       '</div>' +
       (archived.size === 0
         ? '<p class="research-baseline-note">The current feed can contain baseline probabilities before they enter the permanent archive. No archived baseline cohort has been captured yet. New fixture/model records will enter this cohort once first recorded; existing archive rows are intentionally not rewritten.</p>'
-        : '<p class="research-baseline-note">Archived baseline estimates are immutable. ' + waiting + ' market rows are awaiting settlement, ' + voided + ' are void, ' + review + ' need review, and ' + settledUnmatched + ' settled rows are not yet present in the comparison archive. Only ' + evaluated.size + ' matched settled market rows can currently be compared. A fixture may contribute several correlated markets.</p>');
+        : '<p class="research-baseline-note">Archived baseline estimates are immutable. Fixture lifecycle counts are unique fixtures; market-row counts above may include several correlated markets per fixture. ' + waiting + ' market rows are awaiting results, ' + voided + ' are void, ' + review + ' need review, and ' + settledUnmatched + ' settled rows lack a matched comparison. Only ' + evaluated.size + ' matched settled market rows are ready for baseline comparison.</p>');
   } catch (error) {
     host.innerHTML = '<div class="notice">Baseline evidence status is temporarily unavailable. The underlying prediction and settlement archives have not been changed.</div>';
   }
@@ -295,7 +319,7 @@ async function loadAnalytics() {
     summary.innerHTML = '<div class="metric-grid">' +
       metricCard('Archived predictions', data.history_records) +
       metricCard('Settled fixtures', data.settled_fixtures) +
-      metricCard('Pending review', data.pending_fixtures) +
+      metricCard('Awaiting results', data.pending_fixtures) +
       metricCard('Voided fixtures', data.void_fixtures) + '</div>';
     const versions = Object.entries(data.models || {});
     if (!versions.length) {
