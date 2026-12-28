@@ -22,6 +22,15 @@ def parse_date(value):
     except (TypeError, ValueError):
         return None
 
+def matches_before(matches, cutoff):
+    """Return only timestamped, completed results strictly before a target kickoff."""
+    eligible = []
+    for match in matches:
+        kickoff = parse_date(match.get("utcDate"))
+        if match.get("status") == "FINISHED" and kickoff is not None and kickoff < cutoff:
+            eligible.append(match)
+    return eligible
+
 def market_outcomes(home, away):
     total = home + away
     return {
@@ -69,8 +78,9 @@ def evaluate_competition(code, season, matches):
         # Strictly earlier than kickoff: the target match cannot enter its own training sample.
         cutoff = kickoff - timedelta(microseconds=1)
         for version, half_life in VERSIONS.items():
+            prior_matches = matches_before(matches, cutoff)
             model = uf.football_data_league_model_from_matches(
-                {"matches": matches}, as_of=cutoff, half_life_days=half_life
+                {"matches": prior_matches}, as_of=cutoff, half_life_days=half_life
             )
             fixture = {"league_id": code, "season": season,
                        "home_id": home_id, "away_id": away_id}
