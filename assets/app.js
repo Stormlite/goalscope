@@ -681,6 +681,15 @@ function renderResearchCentre() {
     const homeXg = fullSnapshot?.expected_goals?.home ?? item.home_expected_goals;
     const awayXg = fullSnapshot?.expected_goals?.away ?? item.away_expected_goals;
     const coverage = (fullSnapshot ? 'Full-time ready' : 'Full-time missing') + ' · ' + (halfSnapshot ? '1H ready' : '1H missing');
+    const qualifying = [
+      ...(Array.isArray(item.selections) ? item.selections.filter(selection => selection.qualifies) : []),
+      ...(Array.isArray(item.first_half?.selections) ? item.first_half.selections.filter(selection => selection.qualifies) : [])
+    ].sort((a, b) => Number(b.probability || 0) - Number(a.probability || 0));
+    const pickSummary = qualifying.length
+      ? qualifying.slice(0, 2).map(selection =>
+          '<span class="research-pick-chip">' + escapeHtml(selection.market) + ' <strong>' +
+          fmt(selection.probability) + '%</strong></span>').join('')
+      : '<span class="research-no-picks">No qualifying picks · requires 80% probability + 5pp lift</span>';
     const homeLogo = item.home_team_logo || item.home_crest || item.home_team_crest;
     const awayLogo = item.away_team_logo || item.away_crest || item.away_team_crest;
     return '<article class="research-fixture-card research-fixture-accordion"><details class="research-fixture-details">' +
@@ -692,6 +701,7 @@ function renderResearchCentre() {
       '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, awayLogo, 'A') + '</div>' +
       '<div class="research-fixture-summary-bottom"><span>Expected goals <strong>' + fmt(homeXg) + ' – ' + fmt(awayXg) +
       '</strong></span><span>' + escapeHtml(coverage) + '</span></div>' +
+      '<div class="research-fixture-pick-summary"><span class="research-pick-summary-label">Model picks</span>' + pickSummary + '</div>' +
       '<span class="research-expand-hint">Tap to view model details</span></summary>' +
       '<div class="research-fixture-expanded"><div class="research-model-grid">' +
       panel('Full-time goals model', fullSnapshot) +
