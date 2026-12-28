@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:04:45+00:00",
+  "generated_at": "2026-12-28T03:05:34+00:00",
   "method": "Chronological walk-forward; each fixture is predicted only from finished matches with kickoff strictly earlier than its own. 90-minute outcomes only.",
   "provider": "football-data.org",
   "coverage": "Only competitions and current-season match history returned by the configured free-tier provider; not global coverage.",
@@ -650,7 +650,7 @@
       "evaluated_fixtures": 201,
       "withheld_fixtures": 376
     },
-    "poisson-scoreline-v0.4-recency-backtest": {
+    "poisson-scoreline-v0.4.1-recency-backtest": {
       "markets": {
         "Away over 0.5 goals": {
           "all_predictions": {
@@ -1949,7 +1949,7 @@
           "evaluated_fixtures": 22,
           "withheld_fixtures": 112
         },
-        "poisson-scoreline-v0.4-recency-backtest": {
+        "poisson-scoreline-v0.4.1-recency-backtest": {
           "markets": {
             "Away over 0.5 goals": {
               "all_predictions": {
@@ -3248,7 +3248,7 @@
           "evaluated_fixtures": 132,
           "withheld_fixtures": 144
         },
-        "poisson-scoreline-v0.4-recency-backtest": {
+        "poisson-scoreline-v0.4.1-recency-backtest": {
           "markets": {
             "Away over 0.5 goals": {
               "all_predictions": {
@@ -4547,7 +4547,7 @@
           "evaluated_fixtures": 47,
           "withheld_fixtures": 120
         },
-        "poisson-scoreline-v0.4-recency-backtest": {
+        "poisson-scoreline-v0.4.1-recency-backtest": {
           "markets": {
             "Away over 0.5 goals": {
               "all_predictions": {
