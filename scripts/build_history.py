@@ -44,12 +44,21 @@ def build_history(records, settlements, generated_at=None):
             "selections": selections,
         })
     rows.sort(key=lambda row: (row.get("kickoff_utc") or "", str(row.get("fixture_id"))), reverse=True)
+    by_fixture = {}
+    for row in rows:
+        state = row["settlement_status"]
+        current = by_fixture.get(str(row.get("fixture_id")))
+        # A fixture may have multiple model versions. Its fixture-level status
+        # is settled/void if any matching record has that terminal state.
+        if current is None or state in {"settled", "void"}:
+            by_fixture[str(row.get("fixture_id"))] = state
+    fixture_states = list(by_fixture.values())
     return {
         "generated_at": generated_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "record_count": len(rows),
-        "settled_count": sum(1 for row in rows if row["settlement_status"] == "settled"),
-        "pending_count": sum(1 for row in rows if row["settlement_status"] in {"pending", "pending_review"}),
-        "void_count": sum(1 for row in rows if row["settlement_status"] == "void"),
+        "settled_count": sum(1 for state in fixture_states if state == "settled"),
+        "pending_count": sum(1 for state in fixture_states if state in {"pending", "pending_review", "manual_review", "unknown"}),
+        "void_count": sum(1 for state in fixture_states if state == "void"),
         "records": rows,
     }
 
