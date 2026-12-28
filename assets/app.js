@@ -172,6 +172,81 @@ fetch('./data/predictions.json', { cache: 'no-store' })
   });
 
 
+async function loadBaselineReadiness() {
+  const host = document.getElementById('baseline-readiness');
+  if (!host) return;
+  const validPercent = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+  const validProbability = value => value !== null && value !== undefined && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 1;
+  const parseJsonl = raw => raw.split(/\\r?\\n/).filter(line => line.trim()).map(line => JSON.parse(line));
+  const key = (fixtureId, version, market) => JSON.stringify([String(fixtureId), String(version), String(market)]);
+  try {
+    const [historyResponse, evaluationResponse, settlementResponse] = await Promise.all([
+      fetch('./data/prediction-history.jsonl', { cache: 'no-store' }),
+      fetch('./data/model-evaluation.jsonl', { cache: 'no-store' }),
+      fetch('./data/prediction-settlements.json', { cache: 'no-store' })
+    ]);
+    if (!historyResponse.ok || !evaluationResponse.ok || !settlementResponse.ok) {
+      throw new Error('One or more evidence files are unavailable');
+    }
+    const [historyRaw, evaluationRaw, settlements] = await Promise.all([
+      historyResponse.text(), evaluationResponse.text(), settlementResponse.json()
+    ]);
+    const history = parseJsonl(historyRaw);
+    const evaluation = parseJsonl(evaluationRaw);
+    const settlementFixtures = settlements.fixtures || settlements;
+    const feedSelections = (predictionData.fixtures || []).flatMap(fixture => [
+      ...(fixture.selections || []),
+      ...(fixture.first_half?.selections || [])
+    ]);
+    const feedBaseline = feedSelections.filter(selection => validPercent(selection.baseline_probability)).length;
+    const archived = new Map();
+    history.forEach(record => {
+      (record.selections || []).forEach(selection => {
+        if (!validPercent(selection.baseline_probability)) return;
+        const rowKey = key(record.fixture_id, record.model_version, selection.market);
+        if (!archived.has(rowKey)) archived.set(rowKey, {
+          fixture_id: record.fixture_id,
+          model_version: record.model_version,
+          market: selection.market
+        });
+      });
+    });
+    const evaluated = new Set();
+    evaluation.forEach(row => {
+      if (!validProbability(row.baseline_probability)) return;
+      evaluated.add(key(row.fixture_id, row.model_version, row.market));
+    });
+    let waiting = 0, voided = 0, settledUnmatched = 0, review = 0;
+    archived.forEach((row, rowKey) => {
+      if (evaluated.has(rowKey)) return;
+      const settlement = settlementFixtures[String(row.fixture_id)] || {};
+      const status = settlement.settlement_status || 'pending';
+      if (status === 'settled') settledUnmatched++;
+      else if (status === 'void') voided++;
+      else if (status === 'manual_review') review++;
+      else waiting++;
+    });
+    const archivedFixtures = new Set([...archived.values()].map(row => String(row.fixture_id))).size;
+    const metric = (label, value) => '<div><span>' + label + '</span><strong>' + value + '</strong></div>';
+    host.innerHTML = '<div class="research-baseline-heading"><div><p class="eyebrow">BASELINE EVIDENCE PIPELINE</p><h3>Readiness and coverage</h3></div>' +
+      '<span>' + (feedSelections.length ? Math.round(feedBaseline / feedSelections.length * 100) : 0) + '% current-feed coverage</span></div>' +
+      '<div class="research-baseline-grid">' +
+      metric('Current feed · baseline captured', feedBaseline + ' / ' + feedSelections.length) +
+      metric('Archived baseline fixtures', archivedFixtures) +
+      metric('Archived market estimates', archived.size) +
+      metric('Settled comparisons ready', evaluated.size) +
+      metric('Awaiting settlement', waiting) +
+      metric('Voided / review / unmatched', (voided + review + settledUnmatched)) +
+      '</div>' +
+      (archived.size === 0
+        ? '<p class="research-baseline-note">The current feed can contain baseline probabilities before they enter the permanent archive. No archived baseline cohort has been captured yet. New fixture/model records will enter this cohort once first recorded; existing archive rows are intentionally not rewritten.</p>'
+        : '<p class="research-baseline-note">Archived baseline estimates are immutable. ' + waiting + ' market rows are awaiting settlement, ' + voided + ' are void, ' + review + ' need review, and ' + settledUnmatched + ' settled rows are not yet present in the comparison archive. Only ' + evaluated.size + ' matched settled market rows can currently be compared. A fixture may contribute several correlated markets.</p>');
+  } catch (error) {
+    host.innerHTML = '<div class="notice">Baseline evidence status is temporarily unavailable. The underlying prediction and settlement archives have not been changed.</div>';
+  }
+}
+
+
 // Focused app views: navigation behaves like separate pages while remaining GitHub Pages-friendly.
 const validViews = ['dashboard', 'predictions', 'markets', 'history', 'performance', 'research'];
 function showView(view, updateHash = true) {
@@ -531,6 +606,7 @@ function renderResearchCentre() {
     researchMetric('First-half snapshots', firstHalf.length + ' / ' + modeled.length) +
     '</div><p class="research-coverage-note">Missing snapshots: ' + missingFull +
     ' full-time · ' + missingHalf + ' first-half. Coverage is calculated from the current upcoming feed, not the permanent archive.</p>';
+  loadBaselineReadiness();
   const rows = modeled.filter(item => item.feature_snapshot || item.first_half?.feature_snapshot);
   if (!rows.length) {
     host.innerHTML = '<div class="notice">No feature snapshots are available in the current feed.</div>';
