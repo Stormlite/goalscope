@@ -17,7 +17,13 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./"><img class="brand-mark" src="./assets/icon-180.png" alt="" width="36" height="36"><span>Goal<span class="accent">Scope</span></span></a>
-    <nav><a href="#today">Today</a><a href="#tomorrow">Tomorrow</a><a href="#history">History</a><a href="#markets">Markets</a><a href="#performance">Performance</a></nav>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#dashboard" data-view-link="dashboard" class="active" aria-current="page">Overview</a>
+      <a href="#predictions" data-view-link="predictions">Predictions</a>
+      <a href="#markets" data-view-link="markets">Markets</a>
+      <a href="#history" data-view-link="history">History</a>
+      <a href="#performance" data-view-link="performance">Performance</a>
+    </nav>
   </header>
   <main>
     <section class="hero">
@@ -26,12 +32,22 @@
       <p class="intro">A transparent football insights platform. Explore fixtures, market probabilities and measured model performance — without pretending predictions are certainties.</p>
       <div class="hero-meta" id="pipeline-status"><span class="status-dot"></span> Checking live data pipeline…</div>
     </section>
+    <section class="dashboard-view section" id="dashboard" data-view="dashboard">
+      <div class="dashboard-welcome"><div><p class="eyebrow">YOUR FOOTBALL WORKSPACE</p><h2>Good evening. Here's your GoalScope overview.</h2><p>Quick access to upcoming fixtures, market research and tracked model performance.</p></div><a class="dashboard-primary-link" href="#predictions" data-view-link="predictions">Explore predictions <span aria-hidden="true">→</span></a></div>
+      <div class="dashboard-tiles">
+        <a class="dashboard-tile" href="#predictions" data-view-link="predictions"><span class="tile-icon">⚽</span><strong>Predictions</strong><small>Upcoming fixtures and qualifying picks</small><span class="tile-arrow">→</span></a>
+        <a class="dashboard-tile" href="#markets" data-view-link="markets"><span class="tile-icon">▥</span><strong>Market explorer</strong><small>Browse probabilities by market family</small><span class="tile-arrow">→</span></a>
+        <a class="dashboard-tile" href="#history" data-view-link="history"><span class="tile-icon">◷</span><strong>Prediction history</strong><small>Search archived and settled predictions</small><span class="tile-arrow">→</span></a>
+        <a class="dashboard-tile" href="#performance" data-view-link="performance"><span class="tile-icon">↗</span><strong>Model performance</strong><small>Calibration, backtests and baselines</small><span class="tile-arrow">→</span></a>
+      </div>
+      <div class="dashboard-status" id="dashboard-status"><span class="status-dot"></span> Loading today's summary…</div>
+    </section>
     <section class="install-panel" aria-label="Install GoalScope"><div><p class="eyebrow">YOUR HOME SCREEN</p><h2>Take GoalScope with you.</h2><p>On your iPhone, open this page in Safari, tap the Share button, then choose <strong>Add to Home Screen</strong>.</p></div><img class="install-mark" src="./assets/icon-180.png" alt="GoalScope football icon" width="112" height="112"></section>
-    <section class="section" id="today">
+    <section class="section app-view" id="predictions" data-view="predictions">
       <div class="section-heading"><div><p class="eyebrow">MATCH CENTRE</p><h2>Fixture outlook</h2></div><div class="tabs" role="tablist" aria-label="Fixture date"><button class="tab active" type="button" role="tab" aria-selected="true" data-day="today">Today</button><button class="tab" type="button" role="tab" aria-selected="false" data-day="tomorrow">Tomorrow</button></div></div>
       <div class="feed-meta" id="feed-meta">Checking published data…</div><div id="fixture-feed" class="fixture-feed" aria-live="polite"><div class="empty-state">Loading verified predictions…</div></div>
     </section>
-    <section class="section" id="history">
+    <section class="section app-view" id="history" data-view="history">
       <div class="section-heading"><div><p class="eyebrow">PREDICTION ARCHIVE</p><h2>Prediction history</h2></div><div class="history-count" id="history-count">Loading archived predictions…</div></div>
       <div class="history-controls">
         <label class="history-search"><span class="sr-only">Search matches</span><input id="history-search" type="search" placeholder="Search team or competition"></label>
@@ -41,18 +57,22 @@
       <div id="history-feed" class="history-feed" aria-live="polite"><div class="empty-state">Loading immutable prediction records…</div></div>
       <p class="analytics-footnote">History shows every archived model estimate, including those below the 80% publication threshold. Unsettled predictions are not counted as wins or losses. Different model versions remain separate.</p>
     </section>
-    <section class="section" id="markets">
-      <p class="eyebrow">MARKET EXPLORER</p><h2>Market roadmap</h2>
-      <div class="market-grid">
-        <article class="market-card"><span>01</span><h3>Match outcomes</h3><p>1X2 and double chance, estimated from the joint scoreline distribution.</p></article>
-        <article class="market-card"><span>02</span><h3>Goals</h3><p>Over/under totals, BTTS yes/no and home/away team totals.</p></article>
-        <article class="market-card"><span>03</span><h3>First-half goals</h3><p>Experimental: over 0.5, over 1.5 and half-time result, from half-time scores only.</p></article>
-        <article class="market-card"><span>04</span><h3>Corners and cards</h3><p>Pending a free source with reliable match-level event statistics.</p></article>
+    <section class="section app-view" id="markets" data-view="markets">
+      <div class="section-heading"><div><p class="eyebrow">MARKET EXPLORER</p><h2>Explore by market</h2><p class="section-description">Choose a market family to narrow the upcoming fixture list. Open a match to inspect its full probability breakdown.</p></div></div>
+      <div class="market-filter-tabs" role="group" aria-label="Filter upcoming fixtures by market">
+        <button class="market-filter active" type="button" data-market-filter="all" aria-pressed="true">All markets</button>
+        <button class="market-filter" type="button" data-market-filter="goals" aria-pressed="false">Goals & team totals</button>
+        <button class="market-filter" type="button" data-market-filter="btts" aria-pressed="false">BTTS</button>
+        <button class="market-filter" type="button" data-market-filter="outcomes" aria-pressed="false">1X2 & double chance</button>
+        <button class="market-filter" type="button" data-market-filter="firsthalf" aria-pressed="false">First half</button>
       </div>
+      <div class="feed-meta" id="market-feed-meta">Loading upcoming market data…</div>
+      <div id="market-feed" class="fixture-feed" aria-live="polite"><div class="empty-state">Loading market probabilities…</div></div>
+      <div class="market-roadmap-note"><strong>Not yet available:</strong> Cards and corners remain off the prediction feed until a reliable, permitted free data source is established.</div>
     </section>
-    <section class="section" id="performance"><p class="eyebrow">ACCOUNTABILITY</p><h2>Performance, not promises</h2><div id="analytics-summary" class="analytics-summary"><div class="notice">Loading settled results and model metrics…</div></div><div id="analytics-models" class="analytics-models"></div><div id="backtest-panel" class="backtest-panel"><div class="notice">Loading chronological backtest…</div></div><p class="analytics-footnote">Calibration includes all archived probabilities, not just picks above 80%. Published-pick performance is reported separately. Brier score and log loss use 0–1 probabilities. No ROI is shown until pre-match odds are captured. Small samples are descriptive, not proof of predictive skill.</p></section>
+    <section class="section app-view" id="performance" data-view="performance"><p class="eyebrow">ACCOUNTABILITY</p><h2>Performance, not promises</h2><div id="analytics-summary" class="analytics-summary"><div class="notice">Loading settled results and model metrics…</div></div><div id="analytics-models" class="analytics-models"></div><div id="backtest-panel" class="backtest-panel"><div class="notice">Loading chronological backtest…</div></div><p class="analytics-footnote">Calibration includes all archived probabilities, not just picks above 80%. Published-pick performance is reported separately. Brier score and log loss use 0–1 probabilities. No ROI is shown until pre-match odds are captured. Small samples are descriptive, not proof of predictive skill.</p></section>
   </main>
   <footer><span>GoalScope</span><span>Evidence first. Transparency always.</span></footer>
-  <script src="assets/app.js?v=20261228-ui-polish"></script>
+  <script src="assets/app.js?v=20261228-multipage"></script>
 </body>
 </html>
