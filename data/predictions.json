@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:14:53+00:00",
+  "generated_at": "2026-12-28T02:15:42+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
@@ -1308,6 +1308,56 @@
         "away_away_matches": 7,
         "home_effective_matches": 3.95,
         "away_effective_matches": 4.06,
+        "recency_half_life_days": 90.0
+      }
+    },
+    {
+      "id": 560718,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Ipswich Town FC",
+      "away_team": "Chelsea FC",
+      "kickoff_utc": "2026-12-30 20:15:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 79.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 56.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 33.9,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 59.3,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.3-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.43,
+      "away_expected_goals": 1.51,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 8,
+        "away_away_matches": 7,
+        "home_effective_matches": 5.3,
+        "away_effective_matches": 4.2,
         "recency_half_life_days": 90.0
       }
     },
