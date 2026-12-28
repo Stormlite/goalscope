@@ -215,7 +215,8 @@ async function loadBaselineReadiness() {
     evaluation.forEach(row => {
       if (!validProbability(row.baseline_probability) || !validProbability(row.predicted_probability) ||
           typeof row.actual_outcome !== 'boolean') return;
-      evaluated.add(key(row.fixture_id, row.model_version, row.market));
+      const rowKey = key(row.fixture_id, row.model_version, row.market);
+      if (archived.has(rowKey)) evaluated.add(rowKey);
     });
     let waiting = 0, voided = 0, settledUnmatched = 0, review = 0;
     const fixtureStages = {
