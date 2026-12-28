@@ -1,6 +1,10 @@
 const feed = document.getElementById('fixture-feed');
 const meta = document.getElementById('feed-meta');
 const pipelineStatus = document.getElementById('pipeline-status');
+const marketFeed = document.getElementById('market-feed');
+const marketFeedMeta = document.getElementById('market-feed-meta');
+let activeView = location.hash.replace('#', '') || 'dashboard';
+let marketFilter = 'all';
 let predictionData = { status: 'awaiting_data_provider', fixtures: [] };
 let selectedDay = 'today';
 
@@ -15,23 +19,35 @@ function accraDateKey(date) {
   return values.year + '-' + values.month + '-' + values.day;
 }
 function renderFeed() {
-  if (!feed) return;
+  const host = activeView === 'markets' ? marketFeed : feed;
+  if (!host) return;
   const now = new Date();
   const [year, month, day] = accraDateKey(now).split('-').map(Number);
   const targetDay = new Date(Date.UTC(year, month - 1, day + (selectedDay === 'tomorrow' ? 1 : 0)))
     .toISOString().slice(0, 10);
   const rows = (predictionData.fixtures || []).filter(item => {
     const kickoff = new Date(String(item.kickoff_utc).replace(' ', 'T') + 'Z');
-    return Number.isFinite(kickoff.getTime()) && kickoff > now && accraDateKey(kickoff) === targetDay;
+    if (!Number.isFinite(kickoff.getTime()) || kickoff <= now) return false;
+    if (activeView !== 'markets' && accraDateKey(kickoff) !== targetDay) return false;
+    if (activeView === 'markets' && marketFilter !== 'all') {
+      const markets = [...(item.selections || []).map(s => s.market), ...(item.first_half?.selections || []).map(s => s.market)];
+      if (marketFilter === 'goals' && !markets.some(m => /^(Over|Under) |^(Home|Away) (under|over) /.test(m))) return false;
+      if (marketFilter === 'btts' && !markets.some(m => /Both teams/.test(m))) return false;
+      if (marketFilter === 'outcomes' && !markets.some(m => ['Home win','Draw','Away win','Home or draw','Draw or away','Home or away'].includes(m))) return false;
+      if (marketFilter === 'firsthalf' && !(item.first_half?.selections || []).length) return false;
+    }
+    return true;
   });
   if (!rows.length) {
     const message = predictionData.status === 'awaiting_data_provider'
       ? 'Live fixtures are not connected yet. No predictions or fixtures are invented.'
       : 'No upcoming fixtures were returned for this date.';
-    feed.innerHTML = '<div class="empty-state">' + message + '</div>';
+    host.innerHTML = '<div class="empty-state">' + (activeView === 'markets' ? 'No upcoming fixtures currently have data for this market filter.' : message) + '</div>';
+    if (activeView === 'markets' && marketFeedMeta) marketFeedMeta.textContent = '0 matching fixtures';
     return;
   }
-  feed.innerHTML = rows.map(item => {
+  if (activeView === 'markets' && marketFeedMeta) marketFeedMeta.textContent = rows.length + ' upcoming fixtures · ' + (marketFilter === 'all' ? 'all available markets' : marketFilter + ' markets');
+  host.innerHTML = rows.map(item => {
     const qualifyingSelections = [...(item.selections || []), ...(item.first_half?.selections || [])].filter(selection => selection.qualifies === true);
     const markets = qualifyingSelections.map(selection =>
       '<div class="selection"><span>' + escapeHtml(selection.market) +
@@ -92,11 +108,11 @@ function renderFeed() {
       ? marketGroup('First-half probabilities · experimental', firstHalfSelections) + firstHalfExpectedGoals
       : '<section class="detail-market-group"><h5>First-half probabilities</h5><p class="detail-note">' + escapeHtml(item.first_half_note || 'No usable half-time score history; estimates withheld.') + '</p></section>';
     const detailPanel = '<details class="fixture-details"><summary><span>View all predictions and match statistics</span><span class="detail-summary-hint">' + fullTimeSelections.length + ' full-time · ' + firstHalfSelections.length + ' first-half</span></summary><div class="fixture-detail-content">' +
-      sampleDetails + marketGroup('Full-time result & double chance', outcomes) +
-      marketGroup('Both teams to score', bttsMarkets) +
-      marketGroup('Full-time total goals', goalMarkets) +
-      marketGroup('Home and away team totals', teamTotals) +
-      firstHalfPanel + '<p class="detail-note">Probabilities are estimates, not guarantees. Markets are related and their probabilities should not be treated as independent.</p>' +
+      sampleDetails +
+      (activeView !== 'markets' || marketFilter === 'all' || marketFilter === 'outcomes' ? marketGroup('Full-time result & double chance', outcomes) : '') +
+      (activeView !== 'markets' || marketFilter === 'all' || marketFilter === 'btts' ? marketGroup('Both teams to score', bttsMarkets) : '') +
+      (activeView !== 'markets' || marketFilter === 'all' || marketFilter === 'goals' ? marketGroup('Full-time total goals', goalMarkets) + marketGroup('Home and away team totals', teamTotals) : '') +
+      (activeView !== 'markets' || marketFilter === 'all' || marketFilter === 'firsthalf' ? firstHalfPanel : '') + '<p class="detail-note">Probabilities are estimates, not guarantees. Markets are related and their probabilities should not be treated as independent.</p>' +
       '</div></details>';
     return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + firstHalf + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + detailPanel + '</article>';
   }).join('');
@@ -107,6 +123,13 @@ document.querySelectorAll('.tab').forEach(button => {
     button.classList.add('active');
     button.setAttribute('aria-selected', 'true');
     selectedDay = button.dataset.day;
+    renderFeed();
+  });
+});
+document.querySelectorAll('.market-filter').forEach(button => {
+  button.addEventListener('click', () => {
+    marketFilter = button.dataset.marketFilter;
+    document.querySelectorAll('.market-filter').forEach(tab => { tab.classList.toggle('active', tab === button); tab.setAttribute('aria-pressed', String(tab === button)); });
     renderFeed();
   });
 });
@@ -129,13 +152,41 @@ fetch('./data/predictions.json', { cache: 'no-store' })
         (data.model_version ? ' · ' + escapeHtml(data.model_version) : '');
     }
     renderFeed();
+    const dashboardStatus = document.getElementById('dashboard-status');
+    if (dashboardStatus) dashboardStatus.innerHTML = '<span class="status-dot"></span> ' + (data.fixture_count ?? (data.fixtures || []).length) + ' fixtures in the current feed · ' + (data.modeled_fixture_count ?? 0) + ' modelled · ' + (data.qualified_market_count ?? 0) + ' qualifying markets';
   })
   .catch(() => {
     if (meta) meta.textContent = 'Data feed unavailable';
     if (pipelineStatus) pipelineStatus.textContent = 'Live data feed unavailable';
     if (feed) feed.innerHTML = '<div class="empty-state">The fixture data file could not be loaded. Please check again later.</div>';
+    if (marketFeed) marketFeed.innerHTML = '<div class="empty-state">Market data is unavailable.</div>';
   });
 
+
+// Focused app views: navigation behaves like separate pages while remaining GitHub Pages-friendly.
+const validViews = ['dashboard', 'predictions', 'markets', 'history', 'performance'];
+function showView(view, updateHash = true) {
+  activeView = validViews.includes(view) ? view : 'dashboard';
+  document.querySelectorAll('[data-view]').forEach(section => {
+    section.hidden = section.dataset.view !== activeView;
+  });
+  document.querySelectorAll('[data-view-link]').forEach(link => {
+    const selected = link.dataset.viewLink === activeView;
+    link.classList.toggle('active', selected);
+    if (selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.body.dataset.activeView = activeView;
+  if (updateHash && location.hash !== '#' + activeView) history.replaceState(null, '', '#' + activeView);
+  renderFeed();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+document.querySelectorAll('[data-view-link]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  showView(link.dataset.viewLink);
+}));
+window.addEventListener('hashchange', () => showView(location.hash.replace('#', ''), false));
+showView(activeView, false);
 
 // Enable the installable iPhone home-screen experience.
 if ('serviceWorker' in navigator) {
@@ -241,6 +292,7 @@ async function loadPredictionHistory() {
   const market = document.getElementById('history-market');
   if (!host || !count || !search || !status || !market) return;
   let rows = [];
+  let visibleHistoryCount = 20;
   try {
     const response = await fetch('./data/history.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('History is not published yet');
@@ -276,7 +328,9 @@ async function loadPredictionHistory() {
       host.innerHTML = '<div class="empty-state">No archived predictions match these filters.</div>';
       return;
     }
-    host.innerHTML = filtered.map(row => {
+    const visibleRows = filtered.slice(0, visibleHistoryCount);
+    count.textContent = 'Showing ' + visibleRows.length + ' of ' + filtered.length + ' matching records · ' + rows.length + ' total archived';
+    host.innerHTML = visibleRows.map(row => {
       const state = row.settlement_status || 'pending';
       const stateLabel = state === 'settled' ? 'Settled' : state === 'void' ? 'Void' :
         state === 'pending_review' || state === 'manual_review' ? 'Needs review' : 'Pending';
@@ -305,9 +359,11 @@ async function loadPredictionHistory() {
         '</div>' + (selections ? '<div class="history-selections">' + selections + '</div>' : '') +
         (row.settlement_reason && state !== 'settled' ? '<p class="history-reason">' + escapeHtml(row.settlement_reason) + '</p>' : '') +
         '</article>';
-    }).join('');
+    }).join('') + (visibleRows.length < filtered.length ? '<button class="load-more-history" id="load-more-history" type="button">Load 20 more records · ' + (filtered.length - visibleRows.length) + ' remaining</button>' : '');
+    const more = document.getElementById('load-more-history');
+    if (more) more.addEventListener('click', () => { visibleHistoryCount += 20; render(); });
   }
-  [search, status, market].forEach(control => control.addEventListener('input', render));
+  [search, status, market].forEach(control => control.addEventListener('input', () => { visibleHistoryCount = 20; render(); }));
   render();
 }
 loadPredictionHistory();
