@@ -93,6 +93,16 @@ def model_markets(home_lambda, away_lambda):
         markets[f"Away over {line + 0.5:g} goals"] = 1.0 - away_under
     return {name: probability * 100 for name, probability in markets.items()}
 
+def safe_crest_url(value):
+    """Accept only absolute HTTPS team-crest URLs from the configured provider."""
+    if not isinstance(value, str):
+        return None
+    parsed = urllib.parse.urlsplit(value.strip())
+    if parsed.scheme != "https" or not parsed.netloc:
+        return None
+    return value.strip()
+
+
 def number(value):
     try:
         return float(value)
@@ -427,6 +437,10 @@ def main_football_data(token):
             "away_id": away.get("id"),
             "home_team": home.get("name") or "Home team",
             "away_team": away.get("name") or "Away team",
+            "home_team_logo": safe_crest_url(home.get("logo")),
+            "away_team_logo": safe_crest_url(away.get("logo")),
+            "home_team_logo": safe_crest_url(home.get("crest")),
+            "away_team_logo": safe_crest_url(away.get("crest")),
             "kickoff_utc": kickoff.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
             "status": status,
             "selections": [],
