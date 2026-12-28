@@ -412,11 +412,12 @@ function renderResearchCentre() {
   const firstHalf = modeled.filter(item => item.first_half?.feature_snapshot);
   const missingFull = modeled.length - fullTime.length;
   const missingHalf = modeled.length - firstHalf.length;
+  const researchMetric = (label, value) => '<div class="metric-card"><span>' + label + '</span><strong>' + escapeHtml(value) + '</strong></div>';
   summary.innerHTML = '<div class="metric-grid">' +
-    metricCard('Upcoming fixtures', fixtures.length) +
-    metricCard('Modelled fixtures', modeled.length) +
-    metricCard('Full-time snapshots', fullTime.length + ' / ' + modeled.length) +
-    metricCard('First-half snapshots', firstHalf.length + ' / ' + modeled.length) +
+    researchMetric('Upcoming fixtures', fixtures.length) +
+    researchMetric('Modelled fixtures', modeled.length) +
+    researchMetric('Full-time snapshots', fullTime.length + ' / ' + modeled.length) +
+    researchMetric('First-half snapshots', firstHalf.length + ' / ' + modeled.length) +
     '</div><p class="research-coverage-note">Missing snapshots: ' + missingFull +
     ' full-time · ' + missingHalf + ' first-half. Coverage is calculated from the current upcoming feed, not the permanent archive.</p>';
   const rows = modeled.filter(item => item.feature_snapshot || item.first_half?.feature_snapshot);
