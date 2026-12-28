@@ -37,7 +37,7 @@ class WalkForwardTests(unittest.TestCase):
         target=match(99,"2026-08-10T12:00:00Z",1,2,0,0)
         out=bt.evaluate_competition("TEST","2026",[target]+rows)
         # All qualifying and non-qualifying scored predictions are computed from prior rows.
-        self.assertGreater(out["poisson-home-away-v0.3-recency-backtest"]["evaluated_fixtures"],0)
+        self.assertGreater(out["poisson-scoreline-v0.4-recency-backtest"]["evaluated_fixtures"],0)
 
 class ExpandedMarketTests(unittest.TestCase):
     def test_market_outcomes_cover_new_markets(self):
