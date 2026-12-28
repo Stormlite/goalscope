@@ -45,11 +45,10 @@ def api_get(api_key, endpoint, params):
         with urllib.request.urlopen(request, timeout=35) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:400]
-        raise RuntimeError(f"API-Football HTTP {exc.code}: {detail}") from exc
+        raise RuntimeError(f"API_FOOTBALL_HTTP_{exc.code}") from exc
     errors = payload.get("errors")
     if errors:
-        raise RuntimeError(f"API-Football API error: {errors}")
+        raise RuntimeError("API_FOOTBALL_RESPONSE_ERROR")
     return payload.get("response") or []
 
 def poisson_probs(lam, max_goals=12):
@@ -92,6 +91,19 @@ def model_markets(home_lambda, away_lambda):
         markets[f"Away under {line + 0.5:g} goals"] = away_under
         markets[f"Away over {line + 0.5:g} goals"] = 1.0 - away_under
     return {name: probability * 100 for name, probability in markets.items()}
+
+def short_error_code(exc):
+    """Return a stable, non-sensitive code for a published provider warning."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP_{exc.code}"
+    if isinstance(exc, urllib.error.URLError):
+        return "NETWORK_ERROR"
+    if isinstance(exc, TimeoutError):
+        return "TIMEOUT"
+    message = str(exc)
+    if message.startswith(("API_FOOTBALL_HTTP_", "FOOTBALL_DATA_HTTP_", "API_FOOTBALL_RESPONSE_ERROR")):
+        return message
+    return "PROVIDER_REQUEST_FAILED"
 
 def safe_crest_url(value):
     """Accept real absolute HTTPS team-crest URLs, excluding provider placeholders."""
@@ -343,8 +355,7 @@ def football_data_get(token, path, params=None):
                     raise
                 time.sleep(10 * (attempt + 1))  # temporary provider fault
     except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:400]
-        raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
+        raise RuntimeError(f"FOOTBALL_DATA_HTTP_{exc.code}") from exc
 
 def football_data_league_model_from_matches(payload, as_of=None, half_life_days=RECENCY_HALF_LIFE_DAYS, period="full"):
     """Build recency-weighted home/away scoring rates from finished league matches."""
@@ -413,7 +424,6 @@ def main_football_data(token):
     now = datetime.now(timezone.utc)
     today = now.date()
     tomorrow = today + timedelta(days=1)
-    day_after_tomorrow = tomorrow + timedelta(days=1)
     third_day_after_today = today + timedelta(days=3)
     # dateTo is exclusive: include today, tomorrow and the day after tomorrow.
     matches_payload = football_data_get(token, "matches", {
@@ -492,7 +502,7 @@ def main_football_data(token):
                 errors.append(f"{code}: no usable finished match scores in current-season history")
         except Exception as exc:
             failed_histories += 1
-            errors.append(f"{code}: {str(exc)[:180]}")
+            errors.append(f"{code}: {short_error_code(exc)}")
 
     modeled = qualified = 0
     for fixture in fixtures:
@@ -532,7 +542,7 @@ def main_football_data(token):
             for version, result in backtest["versions"].items():
                 print(version, "evaluated:", result["evaluated_fixtures"], "withheld:", result["withheld_fixtures"])
         except Exception as exc:
-            errors.append(f"Walk-forward backtest: {str(exc)[:180]}")
+            errors.append("Walk-forward backtest: BACKTEST_FAILED")
 
     generated = datetime.now(timezone.utc).isoformat(timespec="seconds")
     data = {
@@ -664,7 +674,7 @@ def main():
             if model:
                 league_models[key] = model
         except Exception as exc:
-            errors.append(f"League {key[0]} season {key[1]}: {str(exc)[:180]}")
+            errors.append(f"League {key[0]} season {key[1]}: {short_error_code(exc)}")
         
 
     modeled = 0
