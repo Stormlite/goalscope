@@ -69,10 +69,13 @@ fetch('./data/predictions.json', { cache: 'no-store' })
       : 'Data feed: awaiting provider connection';
     if (pipelineStatus) {
       const provider = data.provider || 'Data provider';
-      const errors = Array.isArray(data.provider_errors) ? data.provider_errors.length : 0;
+      const providerErrors = Array.isArray(data.provider_errors) ? data.provider_errors : [];
+      const pipelineWarnings = Array.isArray(data.pipeline_warnings) ? data.pipeline_warnings : [];
+      const warningCount = providerErrors.length + pipelineWarnings.length;
+      const firstWarning = pipelineWarnings[0] || providerErrors[0];
       pipelineStatus.innerHTML = '<span class="status-dot"></span> ' + escapeHtml(provider) + ' feed connected · ' +
         (data.modeled_fixture_count ?? 0) + ' fixtures modeled · ' +
-        (errors ? errors + ' provider warnings' : 'no provider warnings') +
+        (warningCount ? warningCount + ' pipeline warning(s)' + (firstWarning ? ' · ' + escapeHtml(firstWarning) : '') : 'no provider warnings') +
         (data.model_version ? ' · ' + escapeHtml(data.model_version) : '');
     }
     renderFeed();
