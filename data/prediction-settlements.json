@@ -1,0 +1,76 @@
+{
+  "updated_at": "2026-12-28T01:00:18+00:00",
+  "retention_days": 14,
+  "fixtures": {
+    "560706": {
+      "fixture_id": 560706,
+      "status": "TIMED",
+      "home_team": "Coventry City FC",
+      "away_team": "Chelsea FC",
+      "competition": "Premier League",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "567395": {
+      "fixture_id": 567395,
+      "status": "TIMED",
+      "home_team": "CD Santa Clara",
+      "away_team": "CF Estrela da Amadora",
+      "competition": "Primeira Liga",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "560703": {
+      "fixture_id": 560703,
+      "status": "TIMED",
+      "home_team": "Manchester United FC",
+      "away_team": "Nottingham Forest FC",
+      "competition": "Premier League",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "560704": {
+      "fixture_id": 560704,
+      "status": "TIMED",
+      "home_team": "Crystal Palace FC",
+      "away_team": "Arsenal FC",
+      "competition": "Premier League",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "567399": {
+      "fixture_id": 567399,
+      "status": "TIMED",
+      "home_team": "CS Marítimo",
+      "away_team": "Sporting Clube de Braga",
+      "competition": "Primeira Liga",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "567398": {
+      "fixture_id": 567398,
+      "status": "TIMED",
+      "home_team": "Gil Vicente FC",
+      "away_team": "FC Arouca",
+      "competition": "Primeira Liga",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "567394": {
+      "fixture_id": 567394,
+      "status": "TIMED",
+      "home_team": "FC Porto",
+      "away_team": "CD Nacional",
+      "competition": "Primeira Liga",
+      "updated_at": "2026-12-28T01:00:18+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    }
+  }
+}

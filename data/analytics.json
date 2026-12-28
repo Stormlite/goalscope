@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-28T01:00:18+00:00",
+  "method": "90-minute outcomes; Brier/log loss use probabilities from 0 to 1; all archived estimates included in calibration.",
+  "history_records": 25,
+  "settled_fixtures": 0,
+  "pending_fixtures": 7,
+  "void_fixtures": 0,
+  "models": {},
+  "limitations": [
+    "No ROI is calculated because pre-match odds were not archived.",
+    "Small samples are descriptive, not proof of predictive skill.",
+    "Model versions are kept separate."
+  ]
+}
