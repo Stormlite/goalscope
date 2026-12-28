@@ -413,7 +413,6 @@ def main_football_data(token):
     now = datetime.now(timezone.utc)
     today = now.date()
     tomorrow = today + timedelta(days=1)
-    day_after_tomorrow = tomorrow + timedelta(days=1)
     third_day_after_today = today + timedelta(days=3)
     # dateTo is exclusive: include today, tomorrow and the day after tomorrow.
     matches_payload = football_data_get(token, "matches", {
