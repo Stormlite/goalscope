@@ -114,3 +114,10 @@ The Model Research Centre reports current-feed baseline coverage separately from
 ## Same-fixture live baseline evaluation
 
 For new predictions built from the football-data.org finished-match history, each full-time and first-half market selection stores the pre-match league outcome rate as `baseline_probability`. The permanent settled-market evaluation archive carries that probability alongside the model estimate and result. The Performance scoreboard compares model and league baseline Brier score, log loss and accuracy only on the exact same settled fixture-market rows where both probabilities were recorded. Historical rows without a captured baseline, and provider paths that do not expose match-level historical outcomes, are excluded rather than backfilled. Baseline rates are captured at prediction time and never reconstructed from later results. These comparisons remain descriptive and are not evidence of a profitable betting edge by themselves.
+
+
+## Baseline evidence cohort lifecycle
+
+The Research Centre tracks baseline-backed estimates from the current feed into the permanent prediction archive and through settlement. Current-feed coverage is reported separately from archived evidence: existing archive rows are never rewritten to add later baseline values. The cohort tracker counts unique archived fixtures at each lifecycle stage (awaiting results, settled with a matched comparison, void, review, or settled but unmatched) and separately counts market-estimate rows. A comparison is ready only when the evaluation row has valid model and baseline probabilities, a known outcome, and a matching archived fixture/model/market key. Multiple markets from one fixture are related observations, not independent fixtures.
+
+The Performance summary labels unsettled fixtures **Awaiting results**; this includes fixtures that have not yet been played and should not be described as pending review.
