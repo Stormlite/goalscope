@@ -141,6 +141,40 @@ function fmtMetric(value, suffix='') {
 }
 loadAnalytics();
 
+async function loadBacktest() {
+  const host = document.getElementById('backtest-panel');
+  if (!host) return;
+  try {
+    const response = await fetch('./data/backtest.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Backtest unavailable');
+    const data = await response.json();
+    const versions = Object.entries(data.versions || {});
+    const names = {
+      'poisson-home-away-v0.2-equal-weight-backtest': 'v0.2 · Equal-weight baseline',
+      'poisson-home-away-v0.3-recency-backtest': 'v0.3 · 90-day recency'
+    };
+    host.innerHTML = '<div class="backtest-heading"><div><p class="eyebrow">MODEL VALIDATION</p><h3>Chronological walk-forward backtest</h3></div><span>' +
+      (data.competitions || []).length + ' competitions</span></div>' +
+      '<p class="analytics-footnote">' + escapeHtml(data.method || '') + '</p>' +
+      versions.map(([version, block]) => '<article class="backtest-version"><h4>' +
+        escapeHtml(names[version] || version) + '</h4><div class="backtest-counts"><span>Evaluated fixtures <strong>' +
+        block.evaluated_fixtures + '</strong></span><span>Withheld for insufficient history <strong>' +
+        block.withheld_fixtures + '</strong></span></div>' +
+        Object.entries(block.markets || {}).map(([market, stats]) => '<div class="backtest-market"><strong>' +
+          escapeHtml(market) + '</strong><span>n=' + stats.all_predictions.sample_size +
+          ' · Brier ' + fmtMetric(stats.all_predictions.brier_score) +
+          ' · Log loss ' + fmtMetric(stats.all_predictions.log_loss) +
+          ' · Accuracy ' + fmtMetric(stats.all_predictions.accuracy_percent, '%') +
+          '</span><small>80%+ picks: n=' + stats.qualifying_picks.sample_size +
+          ' · accuracy ' + fmtMetric(stats.qualifying_picks.accuracy_percent, '%') +
+          '</small></div>').join('') + '</article>').join('') +
+      '<p class="analytics-footnote">' + (data.limitations || []).map(escapeHtml).join(' ') + '</p>';
+  } catch (error) {
+    host.innerHTML = '<div class="notice">Walk-forward backtest will appear after the next successful fixture refresh. No backtest results are assumed.</div>';
+  }
+}
+loadBacktest();
+
 
 async function loadPredictionHistory() {
   const host = document.getElementById('history-feed');
