@@ -23,6 +23,12 @@ class WalkForwardTests(unittest.TestCase):
         for version in bt.VERSIONS:
             self.assertGreaterEqual(out[version]["evaluated_fixtures"],1)
 
+    def test_undated_finished_results_are_excluded(self):
+        dated = match(1,"2026-08-01T12:00:00Z",1,2,2,0)
+        undated = match(2,"",1,2,9,0)
+        cutoff = datetime(2026,8,2,tzinfo=timezone.utc)
+        self.assertEqual(bt.matches_before([dated,undated],cutoff),[dated])
+
     def test_target_match_not_in_own_training_data(self):
         rows=[]
         for i in range(6):
