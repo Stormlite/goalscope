@@ -44,15 +44,18 @@ jobs:
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/reconcile_results.py
+      - name: Build browser-friendly prediction history
+        run: python scripts/build_history.py
       - name: Validate generated data
         run: |
           python -m json.tool data/predictions.json > /dev/null
           python -c "import json; [json.loads(l) for l in open('data/prediction-history.jsonl', encoding='utf-8') if l.strip()]"
           python -m json.tool data/prediction-settlements.json > /dev/null
           python -m json.tool data/analytics.json > /dev/null
+          python -m json.tool data/history.json > /dev/null
       - name: Commit updated fixture feed
         run: |
-          if git diff --quiet -- data/predictions.json data/prediction-history.jsonl; then
+          if [ -z "$(git status --porcelain data/)" ]; then
             echo "Fixture feed unchanged."
             exit 0
           fi
