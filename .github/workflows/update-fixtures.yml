@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_fixtures.py'
+      - 'scripts/reconcile_results.py'
       - 'tests/**'
       - '.github/workflows/update-fixtures.yml'
   schedule:
