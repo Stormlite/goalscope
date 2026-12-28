@@ -177,7 +177,8 @@ function showView(view, updateHash = true) {
     else link.removeAttribute('aria-current');
   });
   document.body.dataset.activeView = activeView;
-  if (updateHash && location.hash !== '#' + activeView) history.replaceState(null, '', '#' + activeView);
+  document.querySelectorAll('.dashboard-only').forEach(panel => { panel.hidden = activeView !== 'dashboard'; });
+  if (updateHash && location.hash !== '#' + activeView) history.pushState(null, '', '#' + activeView);
   renderFeed();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -217,7 +218,7 @@ async function loadAnalytics() {
       return;
     }
     modelsNode.innerHTML = versions.map(([version, markets]) =>
-      '<article class="analytics-version"><h3>' + escapeHtml(version) + '</h3>' +
+      '<details class="analytics-version"><summary><strong>' + escapeHtml(version) + '</strong><span>' + Object.keys(markets).length + ' market groups · expand</span></summary>' +
       Object.entries(markets).map(([market, metric]) => {
         const all = metric.all_predictions || {};
         const picks = metric.qualifying_picks || {};
@@ -230,7 +231,7 @@ async function loadAnalytics() {
             (b.mean_predicted_percent == null ? '—' : b.mean_predicted_percent.toFixed(1) + '%') + ' / ' +
             (b.accuracy_percent == null ? '—' : b.accuracy_percent.toFixed(1) + '%') + '</em></div>'
           ).join('') + '</div></div></div>';
-      }).join('') + '</article>'
+      }).join('') + '</details>'
     ).join('');
   } catch (error) {
     summary.innerHTML = '<div class="notice">Analytics are waiting for the first successful results reconciliation.</div>';
@@ -261,8 +262,8 @@ async function loadBacktest() {
     host.innerHTML = '<div class="backtest-heading"><div><p class="eyebrow">MODEL VALIDATION</p><h3>Chronological walk-forward backtest</h3></div><span>' +
       (data.competitions || []).length + ' competitions</span></div>' +
       '<p class="analytics-footnote">' + escapeHtml(data.method || '') + '</p>' +
-      versions.map(([version, block]) => '<article class="backtest-version"><h4>' +
-        escapeHtml(names[version] || version) + '</h4><div class="backtest-counts"><span>Evaluated fixtures <strong>' +
+      versions.map(([version, block]) => '<details class="backtest-version"><summary><strong>' +
+        escapeHtml(names[version] || version) + '</strong><span>' + block.evaluated_fixtures + ' evaluated · expand</span></summary><div class="backtest-counts"><span>Evaluated fixtures <strong>' +
         block.evaluated_fixtures + '</strong></span><span>Withheld for insufficient history <strong>' +
         block.withheld_fixtures + '</strong></span></div>' +
         Object.entries(block.markets || {}).map(([market, stats]) => '<div class="backtest-market"><strong>' +
@@ -275,7 +276,7 @@ async function loadBacktest() {
           (stats.all_predictions.brier_score < stats.baseline.brier_score ? 'Model Brier is lower' : 'Model does not beat baseline') +
           '</small>' : '') + '<small>80%+ picks: n=' + stats.qualifying_picks.sample_size +
           ' · accuracy ' + fmtMetric(stats.qualifying_picks.accuracy_percent, '%') +
-          '</small></div>').join('') + '</article>').join('') +
+          '</small></div>').join('') + '</details>').join('') +
       '<p class="analytics-footnote">' + (data.limitations || []).map(escapeHtml).join(' ') + '</p>';
   } catch (error) {
     host.innerHTML = '<div class="notice">Walk-forward backtest will appear after the next successful fixture refresh. No backtest results are assumed.</div>';
