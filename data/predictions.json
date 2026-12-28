@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:07:11+00:00",
+  "generated_at": "2026-12-28T02:13:34+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
@@ -362,6 +362,56 @@
       }
     },
     {
+      "id": 562046,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Middlesbrough FC",
+      "away_team": "Bolton Wanderers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.8,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 82.4,
+          "qualifies": true
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 61.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 38.9,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 61.5,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.3-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.86,
+      "away_expected_goals": 1.31,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.71,
+        "away_effective_matches": 6.73,
+        "recency_half_life_days": 90.0
+      }
+    },
+    {
       "id": 562042,
       "day": "tomorrow",
       "competition": "Championship",
@@ -562,51 +612,51 @@
       }
     },
     {
-      "id": 562046,
+      "id": 562037,
       "day": "tomorrow",
       "competition": "Championship",
       "country": "England",
-      "home_team": "Middlesbrough FC",
-      "away_team": "Bolton Wanderers FC",
+      "home_team": "West Bromwich Albion FC",
+      "away_team": "Preston North End FC",
       "kickoff_utc": "2026-12-29 19:45:00",
       "status": "SCHEDULED",
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 95.8,
+          "probability": 92.3,
           "qualifies": true
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 82.4,
-          "qualifies": true
+          "probability": 72.5,
+          "qualifies": false
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 61.2,
+          "probability": 47.1,
           "qualifies": false
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 38.9,
+          "probability": 25.5,
           "qualifies": false
         },
         {
           "market": "Both teams to score",
-          "probability": 61.5,
+          "probability": 49.1,
           "qualifies": false
         }
       ],
       "model_status": "experimental_estimate",
       "model": "poisson-home-away-v0.3-recency-experimental",
       "experimental": true,
-      "home_expected_goals": 1.86,
-      "away_expected_goals": 1.31,
+      "home_expected_goals": 1.61,
+      "away_expected_goals": 0.95,
       "threshold": 80.0,
       "sample": {
         "home_home_matches": 11,
         "away_away_matches": 11,
-        "home_effective_matches": 6.71,
+        "home_effective_matches": 6.69,
         "away_effective_matches": 6.73,
         "recency_half_life_days": 90.0
       }
@@ -758,56 +808,6 @@
         "away_away_matches": 11,
         "home_effective_matches": 6.76,
         "away_effective_matches": 6.69,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
-      "id": 562037,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "West Bromwich Albion FC",
-      "away_team": "Preston North End FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Over 0.5 goals",
-          "probability": 92.3,
-          "qualifies": true
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 72.5,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 47.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 25.5,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 49.1,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-home-away-v0.3-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.61,
-      "away_expected_goals": 0.95,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.69,
-        "away_effective_matches": 6.73,
         "recency_half_life_days": 90.0
       }
     },
@@ -1012,6 +1012,56 @@
       }
     },
     {
+      "id": 560713,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Coventry City FC",
+      "away_team": "Brentford FC",
+      "kickoff_utc": "2026-12-30 19:30:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.0,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 80.2,
+          "qualifies": true
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 57.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 35.4,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 59.1,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.3-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.26,
+      "away_expected_goals": 1.75,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 8,
+        "away_away_matches": 8,
+        "home_effective_matches": 5.11,
+        "away_effective_matches": 5.35,
+        "recency_half_life_days": 90.0
+      }
+    },
+    {
       "id": 560715,
       "day": "day_after_tomorrow",
       "competition": "Premier League",
@@ -1162,56 +1212,6 @@
       }
     },
     {
-      "id": 560713,
-      "day": "day_after_tomorrow",
-      "competition": "Premier League",
-      "country": "England",
-      "home_team": "Coventry City FC",
-      "away_team": "Brentford FC",
-      "kickoff_utc": "2026-12-30 19:30:00",
-      "status": "TIMED",
-      "selections": [
-        {
-          "market": "Over 0.5 goals",
-          "probability": 95.0,
-          "qualifies": true
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 80.2,
-          "qualifies": true
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 57.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 35.4,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 59.1,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-home-away-v0.3-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.26,
-      "away_expected_goals": 1.75,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 8,
-        "away_away_matches": 8,
-        "home_effective_matches": 5.11,
-        "away_effective_matches": 5.35,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
       "id": 560712,
       "day": "day_after_tomorrow",
       "competition": "Premier League",
@@ -1312,56 +1312,6 @@
       }
     },
     {
-      "id": 560714,
-      "day": "day_after_tomorrow",
-      "competition": "Premier League",
-      "country": "England",
-      "home_team": "Aston Villa FC",
-      "away_team": "Liverpool FC",
-      "kickoff_utc": "2026-12-30 20:15:00",
-      "status": "TIMED",
-      "selections": [
-        {
-          "market": "Over 0.5 goals",
-          "probability": 93.2,
-          "qualifies": true
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 74.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 50.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 28.3,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 54.4,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-home-away-v0.3-recency-experimental",
-      "experimental": true,
-      "home_expected_goals": 1.43,
-      "away_expected_goals": 1.26,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 8,
-        "home_effective_matches": 6.05,
-        "away_effective_matches": 5.15,
-        "recency_half_life_days": 90.0
-      }
-    },
-    {
       "id": 560718,
       "day": "day_after_tomorrow",
       "competition": "Premier League",
@@ -1408,6 +1358,56 @@
         "away_away_matches": 7,
         "home_effective_matches": 5.3,
         "away_effective_matches": 4.2,
+        "recency_half_life_days": 90.0
+      }
+    },
+    {
+      "id": 560714,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Aston Villa FC",
+      "away_team": "Liverpool FC",
+      "kickoff_utc": "2026-12-30 20:15:00",
+      "status": "TIMED",
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 93.2,
+          "qualifies": true
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 74.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 50.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 28.3,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 54.4,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-home-away-v0.3-recency-experimental",
+      "experimental": true,
+      "home_expected_goals": 1.43,
+      "away_expected_goals": 1.26,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 9,
+        "away_away_matches": 8,
+        "home_effective_matches": 6.05,
+        "away_effective_matches": 5.15,
         "recency_half_life_days": 90.0
       }
     }
