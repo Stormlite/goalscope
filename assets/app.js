@@ -177,7 +177,7 @@ async function loadBaselineReadiness() {
   if (!host) return;
   const validPercent = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
   const validProbability = value => value !== null && value !== undefined && Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 1;
-  const parseJsonl = raw => raw.split(/\\r?\\n/).filter(line => line.trim()).map(line => JSON.parse(line));
+  const parseJsonl = raw => raw.split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line));
   const key = (fixtureId, version, market) => JSON.stringify([String(fixtureId), String(version), String(market)]);
   try {
     const [historyResponse, evaluationResponse, settlementResponse] = await Promise.all([
