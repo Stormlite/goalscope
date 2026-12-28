@@ -1,4 +1,5 @@
 import importlib.util, unittest
+from unittest import mock
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 SCRIPT=Path(__file__).resolve().parents[1]/"scripts"/"reconcile_results.py"
@@ -52,5 +53,34 @@ class SettlementTests(unittest.TestCase):
         self.assertEqual(block["all_predictions"]["sample_size"],1)
         self.assertEqual(block["qualifying_picks"]["sample_size"],1)
         self.assertEqual(block["all_predictions"]["brier_score"],0.04)
+
+class FetchWindowTests(unittest.TestCase):
+    def setUp(self):
+        self.today=datetime(2027,1,20,tzinfo=timezone.utc).date()
+
+    def test_windows_cover_dates_without_exceeding_ten_days(self):
+        days=[self.today-timedelta(days=n) for n in range(40)]
+        windows=rr.date_windows(days)
+        self.assertTrue(all((end-start).days<=10 for start,end in windows))
+        self.assertTrue(all(any(start<=day<end for start,end in windows) for day in days))
+
+    def test_old_unsettled_is_checked_but_old_settled_is_not(self):
+        rows=[record(1,"2026-12-01 12:00:00"),record(2,"2026-12-01 12:00:00"),record(3,"2027-02-01 12:00:00")]
+        settled={"2":{"settlement_status":"settled"}}
+        self.assertEqual([r["fixture_id"] for r in rr.records_to_check(rows,settled,self.today)],[1])
+
+    def test_recent_settled_results_are_rechecked_for_corrections(self):
+        row=record(1,"2027-01-19 12:00:00")
+        self.assertEqual(rr.records_to_check([row],{"1":{"settlement_status":"settled"}},self.today),[row])
+
+    def test_rescheduled_fixture_is_looked_up_by_id(self):
+        paths=[]
+        def fake(token,path):
+            paths.append(path)
+            return {"matches":[]} if "?" in path else match("POSTPONED")
+        with mock.patch.object(rr,"request_json",fake), mock.patch.object(rr.time,"sleep"):
+            out=rr.fetch_results("x",[record(1,"2026-12-27 12:00:00")],{},self.today)
+        self.assertEqual(paths,["matches?dateFrom=2026-12-27&dateTo=2026-12-28","matches/1"])
+        self.assertEqual(out[0]["status"],"POSTPONED")
 
 if __name__=="__main__": unittest.main()
