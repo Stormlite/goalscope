@@ -29,8 +29,10 @@ self.addEventListener('fetch', event => {
   });
   event.waitUntil(cacheUpdate.catch(() => {}));
   event.respondWith(networkResponse.catch(() =>
-    caches.match(cacheKey, { ignoreSearch: true }).then(cached =>
-      cached || (navigating ? caches.match('./index.html') : undefined) || Response.error()
-    )
+    caches.match(cacheKey, { ignoreSearch: true }).then(cached => {
+      if (cached) return cached;
+      if (navigating) return caches.match('./index.html').then(fallback => fallback || Response.error());
+      return Response.error();
+    })
   ));
 });
