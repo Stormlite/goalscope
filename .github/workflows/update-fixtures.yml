@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/update_fixtures.py'
       - 'scripts/reconcile_results.py'
+      - 'scripts/backtest_goals.py'
       - 'tests/**'
       - '.github/workflows/update-fixtures.yml'
   schedule:
@@ -32,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate Python syntax
-        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py
+        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/backtest_goals.py
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Fetch fixtures for today and the next two days
@@ -53,6 +54,7 @@ jobs:
           python -m json.tool data/prediction-settlements.json > /dev/null
           python -m json.tool data/analytics.json > /dev/null
           python -m json.tool data/history.json > /dev/null
+          python -m json.tool data/backtest.json > /dev/null
       - name: Commit updated fixture feed
         run: |
           if [ -z "$(git status --porcelain data/)" ]; then
