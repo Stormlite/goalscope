@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:56:27+00:00",
+  "generated_at": "2026-12-28T22:10:38+00:00",
   "method": "Chronological walk-forward; each fixture is predicted only from finished matches with kickoff strictly earlier than its own. 90-minute outcomes only.",
   "provider": "football-data.org",
   "coverage": "Only competitions and current-season match history returned by the configured free-tier provider; not global coverage.",
@@ -8,10 +8,10 @@
       "markets": {
         "Away over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 72.68,
-            "brier_score": 0.2007,
-            "log_loss": 0.59204
+            "sample_size": 207,
+            "accuracy_percent": 72.95,
+            "brier_score": 0.19971,
+            "log_loss": 0.58988
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -20,18 +20,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 73.66,
-            "brier_score": 0.19767,
-            "log_loss": 0.58587
+            "sample_size": 207,
+            "accuracy_percent": 73.91,
+            "brier_score": 0.19649,
+            "log_loss": 0.58334
           }
         },
         "Away over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 64.88,
-            "brier_score": 0.21199,
-            "log_loss": 0.6147
+            "sample_size": 207,
+            "accuracy_percent": 64.73,
+            "brier_score": 0.21185,
+            "log_loss": 0.6143
           },
           "qualifying_picks": {
             "sample_size": 1,
@@ -40,18 +40,18 @@
             "log_loss": 0.17435
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 67.32,
-            "brier_score": 0.21875,
-            "log_loss": 0.62933
+            "sample_size": 207,
+            "accuracy_percent": 67.15,
+            "brier_score": 0.21912,
+            "log_loss": 0.63007
           }
         },
         "Away over 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 86.83,
-            "brier_score": 0.10919,
-            "log_loss": 0.36563
+            "sample_size": 207,
+            "accuracy_percent": 86.96,
+            "brier_score": 0.10832,
+            "log_loss": 0.36344
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -60,18 +60,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 86.34,
-            "brier_score": 0.11838,
-            "log_loss": 0.40066
+            "sample_size": 207,
+            "accuracy_percent": 86.47,
+            "brier_score": 0.11744,
+            "log_loss": 0.39831
           }
         },
         "Away over 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06416,
-            "log_loss": 0.24621
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06356,
+            "log_loss": 0.24422
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -80,18 +80,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06812,
-            "log_loss": 0.26593
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06754,
+            "log_loss": 0.26424
           }
         },
         "Away under 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 72.68,
-            "brier_score": 0.2007,
-            "log_loss": 0.59204
+            "sample_size": 207,
+            "accuracy_percent": 72.95,
+            "brier_score": 0.19971,
+            "log_loss": 0.58988
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -100,18 +100,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 73.66,
-            "brier_score": 0.19767,
-            "log_loss": 0.58587
+            "sample_size": 207,
+            "accuracy_percent": 73.91,
+            "brier_score": 0.19649,
+            "log_loss": 0.58334
           }
         },
         "Away under 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 64.88,
-            "brier_score": 0.21199,
-            "log_loss": 0.6147
+            "sample_size": 207,
+            "accuracy_percent": 64.73,
+            "brier_score": 0.21185,
+            "log_loss": 0.6143
           },
           "qualifying_picks": {
             "sample_size": 8,
@@ -120,58 +120,58 @@
             "log_loss": 0.77598
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 67.32,
-            "brier_score": 0.21875,
-            "log_loss": 0.62933
+            "sample_size": 207,
+            "accuracy_percent": 67.15,
+            "brier_score": 0.21912,
+            "log_loss": 0.63007
           }
         },
         "Away under 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 86.83,
-            "brier_score": 0.10919,
-            "log_loss": 0.36563
+            "sample_size": 207,
+            "accuracy_percent": 86.96,
+            "brier_score": 0.10832,
+            "log_loss": 0.36344
           },
           "qualifying_picks": {
-            "sample_size": 49,
-            "accuracy_percent": 97.96,
-            "brier_score": 0.02238,
-            "log_loss": 0.12398
+            "sample_size": 50,
+            "accuracy_percent": 98.0,
+            "brier_score": 0.02205,
+            "log_loss": 0.12308
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 86.34,
-            "brier_score": 0.11838,
-            "log_loss": 0.40066
+            "sample_size": 207,
+            "accuracy_percent": 86.47,
+            "brier_score": 0.11744,
+            "log_loss": 0.39831
           }
         },
         "Away under 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06416,
-            "log_loss": 0.24621
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06356,
+            "log_loss": 0.24422
           },
           "qualifying_picks": {
-            "sample_size": 5,
+            "sample_size": 6,
             "accuracy_percent": 100.0,
-            "brier_score": 0.00026,
-            "log_loss": 0.01593
+            "brier_score": 0.00027,
+            "log_loss": 0.0163
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06812,
-            "log_loss": 0.26593
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06754,
+            "log_loss": 0.26424
           }
         },
         "Away win": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 73.17,
-            "brier_score": 0.17667,
-            "log_loss": 0.53379
+            "sample_size": 207,
+            "accuracy_percent": 72.95,
+            "brier_score": 0.1769,
+            "log_loss": 0.53431
           },
           "qualifying_picks": {
             "sample_size": 1,
@@ -180,18 +180,18 @@
             "log_loss": 0.2194
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 75.12,
-            "brier_score": 0.1913,
-            "log_loss": 0.57155
+            "sample_size": 207,
+            "accuracy_percent": 74.88,
+            "brier_score": 0.19206,
+            "log_loss": 0.57312
           }
         },
         "Both teams not to score": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 54.63,
-            "brier_score": 0.2534,
-            "log_loss": 0.70096
+            "sample_size": 207,
+            "accuracy_percent": 54.11,
+            "brier_score": 0.25387,
+            "log_loss": 0.7019
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -200,18 +200,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 54.63,
-            "brier_score": 0.2491,
-            "log_loss": 0.69149
+            "sample_size": 207,
+            "accuracy_percent": 54.59,
+            "brier_score": 0.24913,
+            "log_loss": 0.69155
           }
         },
         "Both teams to score": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 54.63,
-            "brier_score": 0.2534,
-            "log_loss": 0.70096
+            "sample_size": 207,
+            "accuracy_percent": 54.11,
+            "brier_score": 0.25387,
+            "log_loss": 0.7019
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -220,18 +220,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 55.61,
-            "brier_score": 0.2491,
-            "log_loss": 0.69149
+            "sample_size": 207,
+            "accuracy_percent": 55.56,
+            "brier_score": 0.24913,
+            "log_loss": 0.69155
           }
         },
         "Draw": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21881,
-            "log_loss": 0.63181
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21937,
+            "log_loss": 0.63294
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -240,18 +240,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21752,
-            "log_loss": 0.628
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.2185,
+            "log_loss": 0.63018
           }
         },
         "Draw or away": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 60.49,
-            "brier_score": 0.22945,
-            "log_loss": 0.65015
+            "sample_size": 207,
+            "accuracy_percent": 60.87,
+            "brier_score": 0.2283,
+            "log_loss": 0.64775
           },
           "qualifying_picks": {
             "sample_size": 3,
@@ -260,18 +260,18 @@
             "log_loss": 0.66573
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 56.1,
-            "brier_score": 0.24814,
-            "log_loss": 0.6895
+            "sample_size": 207,
+            "accuracy_percent": 56.52,
+            "brier_score": 0.24729,
+            "log_loss": 0.68777
           }
         },
         "Home or away": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21881,
-            "log_loss": 0.63181
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21937,
+            "log_loss": 0.63294
           },
           "qualifying_picks": {
             "sample_size": 17,
@@ -280,18 +280,18 @@
             "log_loss": 0.73834
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21752,
-            "log_loss": 0.628
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.2185,
+            "log_loss": 0.63018
           }
         },
         "Home or draw": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 73.17,
-            "brier_score": 0.17667,
-            "log_loss": 0.53379
+            "sample_size": 207,
+            "accuracy_percent": 72.95,
+            "brier_score": 0.1769,
+            "log_loss": 0.53431
           },
           "qualifying_picks": {
             "sample_size": 30,
@@ -300,18 +300,18 @@
             "log_loss": 0.32709
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 75.12,
-            "brier_score": 0.1913,
-            "log_loss": 0.57155
+            "sample_size": 207,
+            "accuracy_percent": 74.88,
+            "brier_score": 0.19206,
+            "log_loss": 0.57312
           }
         },
         "Home over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 80.49,
-            "brier_score": 0.1517,
-            "log_loss": 0.47988
+            "sample_size": 207,
+            "accuracy_percent": 80.19,
+            "brier_score": 0.15291,
+            "log_loss": 0.48248
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -320,18 +320,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 80.98,
-            "brier_score": 0.15565,
-            "log_loss": 0.49091
+            "sample_size": 207,
+            "accuracy_percent": 80.68,
+            "brier_score": 0.15715,
+            "log_loss": 0.49422
           }
         },
         "Home over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 58.54,
-            "brier_score": 0.24545,
-            "log_loss": 0.68659
+            "sample_size": 207,
+            "accuracy_percent": 58.94,
+            "brier_score": 0.24391,
+            "log_loss": 0.68333
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -340,18 +340,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 52.68,
-            "brier_score": 0.25316,
-            "log_loss": 0.69961
+            "sample_size": 207,
+            "accuracy_percent": 53.14,
+            "brier_score": 0.25232,
+            "log_loss": 0.69791
           }
         },
         "Home over 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 78.05,
-            "brier_score": 0.16118,
-            "log_loss": 0.49672
+            "sample_size": 207,
+            "accuracy_percent": 78.26,
+            "brier_score": 0.15971,
+            "log_loss": 0.4929
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -360,18 +360,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 78.54,
-            "brier_score": 0.17036,
-            "log_loss": 0.52575
+            "sample_size": 207,
+            "accuracy_percent": 78.74,
+            "brier_score": 0.16904,
+            "log_loss": 0.52261
           }
         },
         "Home over 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.05998,
-            "log_loss": 0.23407
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.05941,
+            "log_loss": 0.23205
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -380,18 +380,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.06078,
-            "log_loss": 0.24515
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.06024,
+            "log_loss": 0.24344
           }
         },
         "Home under 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 80.49,
-            "brier_score": 0.1517,
-            "log_loss": 0.47988
+            "sample_size": 207,
+            "accuracy_percent": 80.19,
+            "brier_score": 0.15291,
+            "log_loss": 0.48248
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -400,18 +400,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 80.98,
-            "brier_score": 0.15565,
-            "log_loss": 0.49091
+            "sample_size": 207,
+            "accuracy_percent": 80.68,
+            "brier_score": 0.15715,
+            "log_loss": 0.49422
           }
         },
         "Home under 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 58.54,
-            "brier_score": 0.24545,
-            "log_loss": 0.68659
+            "sample_size": 207,
+            "accuracy_percent": 58.94,
+            "brier_score": 0.24391,
+            "log_loss": 0.68333
           },
           "qualifying_picks": {
             "sample_size": 1,
@@ -420,38 +420,38 @@
             "log_loss": 1.93794
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 52.68,
-            "brier_score": 0.25316,
-            "log_loss": 0.69961
+            "sample_size": 207,
+            "accuracy_percent": 53.14,
+            "brier_score": 0.25232,
+            "log_loss": 0.69791
           }
         },
         "Home under 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 78.05,
-            "brier_score": 0.16118,
-            "log_loss": 0.49672
+            "sample_size": 207,
+            "accuracy_percent": 78.26,
+            "brier_score": 0.15971,
+            "log_loss": 0.4929
           },
           "qualifying_picks": {
-            "sample_size": 71,
-            "accuracy_percent": 88.73,
-            "brier_score": 0.10039,
-            "log_loss": 0.35369
+            "sample_size": 73,
+            "accuracy_percent": 89.04,
+            "brier_score": 0.09789,
+            "log_loss": 0.34678
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 78.54,
-            "brier_score": 0.17036,
-            "log_loss": 0.52575
+            "sample_size": 207,
+            "accuracy_percent": 78.74,
+            "brier_score": 0.16904,
+            "log_loss": 0.52261
           }
         },
         "Home under 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.05998,
-            "log_loss": 0.23407
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.05941,
+            "log_loss": 0.23205
           },
           "qualifying_picks": {
             "sample_size": 51,
@@ -460,18 +460,18 @@
             "log_loss": 0.16341
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.06078,
-            "log_loss": 0.24515
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.06024,
+            "log_loss": 0.24344
           }
         },
         "Home win": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 60.98,
-            "brier_score": 0.22945,
-            "log_loss": 0.65015
+            "sample_size": 207,
+            "accuracy_percent": 61.35,
+            "brier_score": 0.2283,
+            "log_loss": 0.64775
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -480,18 +480,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 56.1,
-            "brier_score": 0.24814,
-            "log_loss": 0.6895
+            "sample_size": 207,
+            "accuracy_percent": 56.52,
+            "brier_score": 0.24729,
+            "log_loss": 0.68777
           }
         },
         "Over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.04261,
-            "log_loss": 0.18172
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.0423,
+            "log_loss": 0.18103
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -500,18 +500,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.0424,
-            "log_loss": 0.18403
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.04203,
+            "log_loss": 0.18283
           }
         },
         "Over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.15147,
-            "log_loss": 0.47976
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.15112,
+            "log_loss": 0.4791
           },
           "qualifying_picks": {
             "sample_size": 53,
@@ -520,18 +520,18 @@
             "log_loss": 0.31255
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.15148,
-            "log_loss": 0.48236
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.15061,
+            "log_loss": 0.48045
           }
         },
         "Over 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 54.63,
-            "brier_score": 0.25347,
-            "log_loss": 0.70174
+            "sample_size": 207,
+            "accuracy_percent": 55.07,
+            "brier_score": 0.25263,
+            "log_loss": 0.69999
           },
           "qualifying_picks": {
             "sample_size": 1,
@@ -540,18 +540,18 @@
             "log_loss": 0.21567
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 51.22,
-            "brier_score": 0.25441,
-            "log_loss": 0.70212
+            "sample_size": 207,
+            "accuracy_percent": 50.72,
+            "brier_score": 0.25483,
+            "log_loss": 0.70296
           }
         },
         "Over 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 66.34,
-            "brier_score": 0.21641,
-            "log_loss": 0.62309
+            "sample_size": 207,
+            "accuracy_percent": 66.67,
+            "brier_score": 0.21474,
+            "log_loss": 0.61927
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -560,18 +560,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.29,
-            "brier_score": 0.21843,
-            "log_loss": 0.62883
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21759,
+            "log_loss": 0.62713
           }
         },
         "Under 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.04261,
-            "log_loss": 0.18172
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.0423,
+            "log_loss": 0.18103
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -580,18 +580,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.0424,
-            "log_loss": 0.18403
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.04203,
+            "log_loss": 0.18283
           }
         },
         "Under 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.15147,
-            "log_loss": 0.47976
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.15112,
+            "log_loss": 0.4791
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -600,18 +600,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.15148,
-            "log_loss": 0.48236
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.15061,
+            "log_loss": 0.48045
           }
         },
         "Under 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 55.12,
-            "brier_score": 0.25347,
-            "log_loss": 0.70174
+            "sample_size": 207,
+            "accuracy_percent": 55.56,
+            "brier_score": 0.25263,
+            "log_loss": 0.69999
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -620,44 +620,44 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 50.24,
-            "brier_score": 0.25441,
-            "log_loss": 0.70212
+            "sample_size": 207,
+            "accuracy_percent": 49.76,
+            "brier_score": 0.25483,
+            "log_loss": 0.70296
           }
         },
         "Under 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 66.34,
-            "brier_score": 0.21641,
-            "log_loss": 0.62309
+            "sample_size": 207,
+            "accuracy_percent": 66.67,
+            "brier_score": 0.21474,
+            "log_loss": 0.61927
           },
           "qualifying_picks": {
-            "sample_size": 20,
-            "accuracy_percent": 85.0,
-            "brier_score": 0.1313,
-            "log_loss": 0.4361
+            "sample_size": 21,
+            "accuracy_percent": 85.71,
+            "brier_score": 0.12616,
+            "log_loss": 0.42324
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.29,
-            "brier_score": 0.21843,
-            "log_loss": 0.62883
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21759,
+            "log_loss": 0.62713
           }
         }
       },
-      "evaluated_fixtures": 205,
+      "evaluated_fixtures": 207,
       "withheld_fixtures": 376
     },
     "poisson-scoreline-v0.4.1-recency-backtest": {
       "markets": {
         "Away over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 73.66,
-            "brier_score": 0.19789,
-            "log_loss": 0.58514
+            "sample_size": 207,
+            "accuracy_percent": 73.91,
+            "brier_score": 0.19666,
+            "log_loss": 0.58245
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -666,18 +666,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 73.66,
-            "brier_score": 0.19767,
-            "log_loss": 0.58587
+            "sample_size": 207,
+            "accuracy_percent": 73.91,
+            "brier_score": 0.19649,
+            "log_loss": 0.58334
           }
         },
         "Away over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 66.83,
-            "brier_score": 0.21121,
-            "log_loss": 0.61269
+            "sample_size": 207,
+            "accuracy_percent": 66.67,
+            "brier_score": 0.21129,
+            "log_loss": 0.61285
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -686,18 +686,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 67.32,
-            "brier_score": 0.21875,
-            "log_loss": 0.62933
+            "sample_size": 207,
+            "accuracy_percent": 67.15,
+            "brier_score": 0.21912,
+            "log_loss": 0.63007
           }
         },
         "Away over 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 86.34,
-            "brier_score": 0.11054,
-            "log_loss": 0.36925
+            "sample_size": 207,
+            "accuracy_percent": 86.47,
+            "brier_score": 0.10971,
+            "log_loss": 0.3673
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -706,18 +706,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 86.34,
-            "brier_score": 0.11838,
-            "log_loss": 0.40066
+            "sample_size": 207,
+            "accuracy_percent": 86.47,
+            "brier_score": 0.11744,
+            "log_loss": 0.39831
           }
         },
         "Away over 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06589,
-            "log_loss": 0.25046
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06527,
+            "log_loss": 0.24852
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -726,18 +726,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06812,
-            "log_loss": 0.26593
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06754,
+            "log_loss": 0.26424
           }
         },
         "Away under 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 73.66,
-            "brier_score": 0.19789,
-            "log_loss": 0.58514
+            "sample_size": 207,
+            "accuracy_percent": 73.91,
+            "brier_score": 0.19666,
+            "log_loss": 0.58245
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -746,18 +746,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 73.66,
-            "brier_score": 0.19767,
-            "log_loss": 0.58587
+            "sample_size": 207,
+            "accuracy_percent": 73.91,
+            "brier_score": 0.19649,
+            "log_loss": 0.58334
           }
         },
         "Away under 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 66.83,
-            "brier_score": 0.21121,
-            "log_loss": 0.61269
+            "sample_size": 207,
+            "accuracy_percent": 66.67,
+            "brier_score": 0.21129,
+            "log_loss": 0.61285
           },
           "qualifying_picks": {
             "sample_size": 2,
@@ -766,18 +766,18 @@
             "log_loss": 1.00869
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 67.32,
-            "brier_score": 0.21875,
-            "log_loss": 0.62933
+            "sample_size": 207,
+            "accuracy_percent": 67.15,
+            "brier_score": 0.21912,
+            "log_loss": 0.63007
           }
         },
         "Away under 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 86.34,
-            "brier_score": 0.11054,
-            "log_loss": 0.36925
+            "sample_size": 207,
+            "accuracy_percent": 86.47,
+            "brier_score": 0.10971,
+            "log_loss": 0.3673
           },
           "qualifying_picks": {
             "sample_size": 42,
@@ -786,38 +786,38 @@
             "log_loss": 0.13469
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 86.34,
-            "brier_score": 0.11838,
-            "log_loss": 0.40066
+            "sample_size": 207,
+            "accuracy_percent": 86.47,
+            "brier_score": 0.11744,
+            "log_loss": 0.39831
           }
         },
         "Away under 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06589,
-            "log_loss": 0.25046
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06527,
+            "log_loss": 0.24852
           },
           "qualifying_picks": {
-            "sample_size": 5,
+            "sample_size": 6,
             "accuracy_percent": 100.0,
-            "brier_score": 0.00053,
-            "log_loss": 0.02307
+            "brier_score": 0.00065,
+            "log_loss": 0.02516
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 92.68,
-            "brier_score": 0.06812,
-            "log_loss": 0.26593
+            "sample_size": 207,
+            "accuracy_percent": 92.75,
+            "brier_score": 0.06754,
+            "log_loss": 0.26424
           }
         },
         "Away win": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 74.63,
-            "brier_score": 0.17784,
-            "log_loss": 0.53722
+            "sample_size": 207,
+            "accuracy_percent": 74.4,
+            "brier_score": 0.17829,
+            "log_loss": 0.5382
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -826,18 +826,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 75.12,
-            "brier_score": 0.1913,
-            "log_loss": 0.57155
+            "sample_size": 207,
+            "accuracy_percent": 74.88,
+            "brier_score": 0.19206,
+            "log_loss": 0.57312
           }
         },
         "Both teams not to score": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 55.12,
-            "brier_score": 0.24894,
-            "log_loss": 0.69157
+            "sample_size": 207,
+            "accuracy_percent": 54.59,
+            "brier_score": 0.24915,
+            "log_loss": 0.69198
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -846,18 +846,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 54.63,
-            "brier_score": 0.2491,
-            "log_loss": 0.69149
+            "sample_size": 207,
+            "accuracy_percent": 54.59,
+            "brier_score": 0.24913,
+            "log_loss": 0.69155
           }
         },
         "Both teams to score": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 55.61,
-            "brier_score": 0.24894,
-            "log_loss": 0.69157
+            "sample_size": 207,
+            "accuracy_percent": 55.07,
+            "brier_score": 0.24915,
+            "log_loss": 0.69198
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -866,18 +866,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 55.61,
-            "brier_score": 0.2491,
-            "log_loss": 0.69149
+            "sample_size": 207,
+            "accuracy_percent": 55.56,
+            "brier_score": 0.24913,
+            "log_loss": 0.69155
           }
         },
         "Draw": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21912,
-            "log_loss": 0.63239
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21987,
+            "log_loss": 0.63399
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -886,18 +886,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21752,
-            "log_loss": 0.628
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.2185,
+            "log_loss": 0.63018
           }
         },
         "Draw or away": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 60.98,
-            "brier_score": 0.23136,
-            "log_loss": 0.65464
+            "sample_size": 207,
+            "accuracy_percent": 61.35,
+            "brier_score": 0.23025,
+            "log_loss": 0.65233
           },
           "qualifying_picks": {
             "sample_size": 1,
@@ -906,18 +906,18 @@
             "log_loss": 0.16487
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 56.1,
-            "brier_score": 0.24814,
-            "log_loss": 0.6895
+            "sample_size": 207,
+            "accuracy_percent": 56.52,
+            "brier_score": 0.24729,
+            "log_loss": 0.68777
           }
         },
         "Home or away": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21912,
-            "log_loss": 0.63239
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21987,
+            "log_loss": 0.63399
           },
           "qualifying_picks": {
             "sample_size": 13,
@@ -926,18 +926,18 @@
             "log_loss": 0.87689
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.78,
-            "brier_score": 0.21752,
-            "log_loss": 0.628
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.2185,
+            "log_loss": 0.63018
           }
         },
         "Home or draw": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 74.63,
-            "brier_score": 0.17784,
-            "log_loss": 0.53722
+            "sample_size": 207,
+            "accuracy_percent": 74.4,
+            "brier_score": 0.17829,
+            "log_loss": 0.5382
           },
           "qualifying_picks": {
             "sample_size": 26,
@@ -946,18 +946,18 @@
             "log_loss": 0.35992
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 75.12,
-            "brier_score": 0.1913,
-            "log_loss": 0.57155
+            "sample_size": 207,
+            "accuracy_percent": 74.88,
+            "brier_score": 0.19206,
+            "log_loss": 0.57312
           }
         },
         "Home over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 80.98,
-            "brier_score": 0.15132,
-            "log_loss": 0.47885
+            "sample_size": 207,
+            "accuracy_percent": 80.68,
+            "brier_score": 0.15263,
+            "log_loss": 0.48169
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -966,18 +966,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 80.98,
-            "brier_score": 0.15565,
-            "log_loss": 0.49091
+            "sample_size": 207,
+            "accuracy_percent": 80.68,
+            "brier_score": 0.15715,
+            "log_loss": 0.49422
           }
         },
         "Home over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 60.98,
-            "brier_score": 0.2444,
-            "log_loss": 0.68306
+            "sample_size": 207,
+            "accuracy_percent": 61.35,
+            "brier_score": 0.24318,
+            "log_loss": 0.68052
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -986,18 +986,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 52.68,
-            "brier_score": 0.25316,
-            "log_loss": 0.69961
+            "sample_size": 207,
+            "accuracy_percent": 53.14,
+            "brier_score": 0.25232,
+            "log_loss": 0.69791
           }
         },
         "Home over 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 78.54,
-            "brier_score": 0.16234,
-            "log_loss": 0.50062
+            "sample_size": 207,
+            "accuracy_percent": 78.74,
+            "brier_score": 0.16092,
+            "log_loss": 0.49707
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1006,18 +1006,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 78.54,
-            "brier_score": 0.17036,
-            "log_loss": 0.52575
+            "sample_size": 207,
+            "accuracy_percent": 78.74,
+            "brier_score": 0.16904,
+            "log_loss": 0.52261
           }
         },
         "Home over 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.05974,
-            "log_loss": 0.23446
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.05918,
+            "log_loss": 0.23254
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1026,18 +1026,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.06078,
-            "log_loss": 0.24515
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.06024,
+            "log_loss": 0.24344
           }
         },
         "Home under 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 80.98,
-            "brier_score": 0.15132,
-            "log_loss": 0.47885
+            "sample_size": 207,
+            "accuracy_percent": 80.68,
+            "brier_score": 0.15263,
+            "log_loss": 0.48169
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1046,18 +1046,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 80.98,
-            "brier_score": 0.15565,
-            "log_loss": 0.49091
+            "sample_size": 207,
+            "accuracy_percent": 80.68,
+            "brier_score": 0.15715,
+            "log_loss": 0.49422
           }
         },
         "Home under 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 60.98,
-            "brier_score": 0.2444,
-            "log_loss": 0.68306
+            "sample_size": 207,
+            "accuracy_percent": 61.35,
+            "brier_score": 0.24318,
+            "log_loss": 0.68052
           },
           "qualifying_picks": {
             "sample_size": 1,
@@ -1066,38 +1066,38 @@
             "log_loss": 1.61445
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 52.68,
-            "brier_score": 0.25316,
-            "log_loss": 0.69961
+            "sample_size": 207,
+            "accuracy_percent": 53.14,
+            "brier_score": 0.25232,
+            "log_loss": 0.69791
           }
         },
         "Home under 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 78.54,
-            "brier_score": 0.16234,
-            "log_loss": 0.50062
+            "sample_size": 207,
+            "accuracy_percent": 78.74,
+            "brier_score": 0.16092,
+            "log_loss": 0.49707
           },
           "qualifying_picks": {
-            "sample_size": 53,
-            "accuracy_percent": 88.68,
-            "brier_score": 0.10159,
-            "log_loss": 0.357
+            "sample_size": 55,
+            "accuracy_percent": 89.09,
+            "brier_score": 0.09846,
+            "log_loss": 0.34885
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 78.54,
-            "brier_score": 0.17036,
-            "log_loss": 0.52575
+            "sample_size": 207,
+            "accuracy_percent": 78.74,
+            "brier_score": 0.16904,
+            "log_loss": 0.52261
           }
         },
         "Home under 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.05974,
-            "log_loss": 0.23446
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.05918,
+            "log_loss": 0.23254
           },
           "qualifying_picks": {
             "sample_size": 39,
@@ -1106,18 +1106,18 @@
             "log_loss": 0.19457
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 93.66,
-            "brier_score": 0.06078,
-            "log_loss": 0.24515
+            "sample_size": 207,
+            "accuracy_percent": 93.72,
+            "brier_score": 0.06024,
+            "log_loss": 0.24344
           }
         },
         "Home win": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 61.46,
-            "brier_score": 0.23136,
-            "log_loss": 0.65464
+            "sample_size": 207,
+            "accuracy_percent": 61.84,
+            "brier_score": 0.23025,
+            "log_loss": 0.65233
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1126,18 +1126,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 56.1,
-            "brier_score": 0.24814,
-            "log_loss": 0.6895
+            "sample_size": 207,
+            "accuracy_percent": 56.52,
+            "brier_score": 0.24729,
+            "log_loss": 0.68777
           }
         },
         "Over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.04235,
-            "log_loss": 0.18118
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.042,
+            "log_loss": 0.1802
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1146,18 +1146,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.0424,
-            "log_loss": 0.18403
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.04203,
+            "log_loss": 0.18283
           }
         },
         "Over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.14988,
-            "log_loss": 0.47676
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.14917,
+            "log_loss": 0.47528
           },
           "qualifying_picks": {
             "sample_size": 42,
@@ -1166,18 +1166,18 @@
             "log_loss": 0.34674
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.15148,
-            "log_loss": 0.48236
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.15061,
+            "log_loss": 0.48045
           }
         },
         "Over 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 55.12,
-            "brier_score": 0.25092,
-            "log_loss": 0.6957
+            "sample_size": 207,
+            "accuracy_percent": 55.56,
+            "brier_score": 0.25065,
+            "log_loss": 0.69515
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1186,18 +1186,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 51.22,
-            "brier_score": 0.25441,
-            "log_loss": 0.70212
+            "sample_size": 207,
+            "accuracy_percent": 50.72,
+            "brier_score": 0.25483,
+            "log_loss": 0.70296
           }
         },
         "Over 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 67.8,
-            "brier_score": 0.21481,
-            "log_loss": 0.61982
+            "sample_size": 207,
+            "accuracy_percent": 68.12,
+            "brier_score": 0.21337,
+            "log_loss": 0.61668
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1206,18 +1206,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.29,
-            "brier_score": 0.21843,
-            "log_loss": 0.62883
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21759,
+            "log_loss": 0.62713
           }
         },
         "Under 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.04235,
-            "log_loss": 0.18118
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.042,
+            "log_loss": 0.1802
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1226,18 +1226,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 95.61,
-            "brier_score": 0.0424,
-            "log_loss": 0.18403
+            "sample_size": 207,
+            "accuracy_percent": 95.65,
+            "brier_score": 0.04203,
+            "log_loss": 0.18283
           }
         },
         "Under 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.14988,
-            "log_loss": 0.47676
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.14917,
+            "log_loss": 0.47528
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1246,18 +1246,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 81.95,
-            "brier_score": 0.15148,
-            "log_loss": 0.48236
+            "sample_size": 207,
+            "accuracy_percent": 82.13,
+            "brier_score": 0.15061,
+            "log_loss": 0.48045
           }
         },
         "Under 2.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 55.61,
-            "brier_score": 0.25092,
-            "log_loss": 0.6957
+            "sample_size": 207,
+            "accuracy_percent": 56.04,
+            "brier_score": 0.25065,
+            "log_loss": 0.69515
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1266,18 +1266,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 50.24,
-            "brier_score": 0.25441,
-            "log_loss": 0.70212
+            "sample_size": 207,
+            "accuracy_percent": 49.76,
+            "brier_score": 0.25483,
+            "log_loss": 0.70296
           }
         },
         "Under 3.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 67.8,
-            "brier_score": 0.21481,
-            "log_loss": 0.61982
+            "sample_size": 207,
+            "accuracy_percent": 68.12,
+            "brier_score": 0.21337,
+            "log_loss": 0.61668
           },
           "qualifying_picks": {
             "sample_size": 14,
@@ -1286,24 +1286,24 @@
             "log_loss": 0.51823
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 68.29,
-            "brier_score": 0.21843,
-            "log_loss": 0.62883
+            "sample_size": 207,
+            "accuracy_percent": 68.6,
+            "brier_score": 0.21759,
+            "log_loss": 0.62713
           }
         }
       },
-      "evaluated_fixtures": 205,
+      "evaluated_fixtures": 207,
       "withheld_fixtures": 376
     },
     "poisson-firsthalf-v0.1-backtest": {
       "markets": {
         "1H Away win": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 71.71,
-            "brier_score": 0.2036,
-            "log_loss": 0.5993
+            "sample_size": 207,
+            "accuracy_percent": 71.98,
+            "brier_score": 0.20229,
+            "log_loss": 0.59643
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1312,18 +1312,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 71.71,
-            "brier_score": 0.20689,
-            "log_loss": 0.60566
+            "sample_size": 207,
+            "accuracy_percent": 71.98,
+            "brier_score": 0.20575,
+            "log_loss": 0.60323
           }
         },
         "1H Draw": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 63.9,
-            "brier_score": 0.23243,
-            "log_loss": 0.65744
+            "sample_size": 207,
+            "accuracy_percent": 63.29,
+            "brier_score": 0.23297,
+            "log_loss": 0.65854
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1332,18 +1332,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 63.9,
-            "brier_score": 0.23474,
-            "log_loss": 0.66256
+            "sample_size": 207,
+            "accuracy_percent": 63.29,
+            "brier_score": 0.23599,
+            "log_loss": 0.6651
           }
         },
         "1H Home win": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 64.39,
-            "brier_score": 0.23084,
-            "log_loss": 0.65561
+            "sample_size": 207,
+            "accuracy_percent": 64.73,
+            "brier_score": 0.22935,
+            "log_loss": 0.65241
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1352,18 +1352,18 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 64.39,
-            "brier_score": 0.23122,
-            "log_loss": 0.65548
+            "sample_size": 207,
+            "accuracy_percent": 64.73,
+            "brier_score": 0.22993,
+            "log_loss": 0.65277
           }
         },
         "1H Over 0.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 76.1,
-            "brier_score": 0.18694,
-            "log_loss": 0.56246
+            "sample_size": 207,
+            "accuracy_percent": 75.85,
+            "brier_score": 0.1879,
+            "log_loss": 0.56446
           },
           "qualifying_picks": {
             "sample_size": 11,
@@ -1372,18 +1372,18 @@
             "log_loss": 0.7402
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 76.1,
-            "brier_score": 0.18711,
-            "log_loss": 0.56329
+            "sample_size": 207,
+            "accuracy_percent": 75.85,
+            "brier_score": 0.18821,
+            "log_loss": 0.56564
           }
         },
         "1H Over 1.5 goals": {
           "all_predictions": {
-            "sample_size": 205,
-            "accuracy_percent": 64.39,
-            "brier_score": 0.23074,
-            "log_loss": 0.65434
+            "sample_size": 207,
+            "accuracy_percent": 64.25,
+            "brier_score": 0.23162,
+            "log_loss": 0.65632
           },
           "qualifying_picks": {
             "sample_size": 0,
@@ -1392,14 +1392,14 @@
             "log_loss": null
           },
           "baseline": {
-            "sample_size": 205,
-            "accuracy_percent": 65.85,
-            "brier_score": 0.22815,
-            "log_loss": 0.64921
+            "sample_size": 207,
+            "accuracy_percent": 65.7,
+            "brier_score": 0.22874,
+            "log_loss": 0.65045
           }
         }
       },
-      "evaluated_fixtures": 205,
+      "evaluated_fixtures": 207,
       "withheld_fixtures": 376
     }
   },
@@ -2818,10 +2818,10 @@
           "markets": {
             "Away over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.12373,
-                "log_loss": 0.41415
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.12169,
+                "log_loss": 0.41055
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -2830,18 +2830,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.1234,
-                "log_loss": 0.42698
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.11964,
+                "log_loss": 0.4187
               }
             },
             "Away over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.23905,
-                "log_loss": 0.66996
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.23568,
+                "log_loss": 0.66223
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -2850,18 +2850,18 @@
                 "log_loss": 0.17435
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.26025,
-                "log_loss": 0.71389
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.25996,
+                "log_loss": 0.7133
               }
             },
             "Away over 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 86.96,
-                "brier_score": 0.09614,
-                "log_loss": 0.33358
+                "sample_size": 25,
+                "accuracy_percent": 88.0,
+                "brier_score": 0.08997,
+                "log_loss": 0.318
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -2870,18 +2870,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.14552,
-                "log_loss": 0.46939
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.13557,
+                "log_loss": 0.44441
               }
             },
             "Away over 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.11858,
-                "log_loss": 0.38727
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.10925,
+                "log_loss": 0.35949
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -2890,18 +2890,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.15368,
-                "log_loss": 0.51651
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.142,
+                "log_loss": 0.4825
               }
             },
             "Away under 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.12373,
-                "log_loss": 0.41415
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.12169,
+                "log_loss": 0.41055
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -2910,18 +2910,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.1234,
-                "log_loss": 0.42698
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.11964,
+                "log_loss": 0.4187
               }
             },
             "Away under 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.23905,
-                "log_loss": 0.66996
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.23568,
+                "log_loss": 0.66223
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -2930,58 +2930,58 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.26025,
-                "log_loss": 0.71389
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.25996,
+                "log_loss": 0.7133
               }
             },
             "Away under 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 86.96,
-                "brier_score": 0.09614,
-                "log_loss": 0.33358
+                "sample_size": 25,
+                "accuracy_percent": 88.0,
+                "brier_score": 0.08997,
+                "log_loss": 0.318
               },
               "qualifying_picks": {
-                "sample_size": 5,
+                "sample_size": 6,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00508,
-                "log_loss": 0.07347
+                "brier_score": 0.0052,
+                "log_loss": 0.0744
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.14552,
-                "log_loss": 0.46939
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.13557,
+                "log_loss": 0.44441
               }
             },
             "Away under 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.11858,
-                "log_loss": 0.38727
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.10925,
+                "log_loss": 0.35949
               },
               "qualifying_picks": {
-                "sample_size": 5,
+                "sample_size": 6,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00026,
-                "log_loss": 0.01593
+                "brier_score": 0.00027,
+                "log_loss": 0.0163
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.15368,
-                "log_loss": 0.51651
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.142,
+                "log_loss": 0.4825
               }
             },
             "Away win": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.16715,
-                "log_loss": 0.51234
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.16976,
+                "log_loss": 0.51831
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -2990,18 +2990,18 @@
                 "log_loss": 0.2194
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.21778,
-                "log_loss": 0.62774
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22195,
+                "log_loss": 0.63629
               }
             },
             "Both teams not to score": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.23858,
-                "log_loss": 0.66993
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.24364,
+                "log_loss": 0.68018
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3010,18 +3010,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.24928,
-                "log_loss": 0.69171
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.24954,
+                "log_loss": 0.69222
               }
             },
             "Both teams to score": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.23858,
-                "log_loss": 0.66993
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.24364,
+                "log_loss": 0.68018
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3030,18 +3030,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.24928,
-                "log_loss": 0.69171
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.24954,
+                "log_loss": 0.69222
               }
             },
             "Draw": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23036,
-                "log_loss": 0.65154
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.23411,
+                "log_loss": 0.65933
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3050,18 +3050,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24266,
-                "log_loss": 0.68715
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.24873,
+                "log_loss": 0.70043
               }
             },
             "Draw or away": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 78.26,
-                "brier_score": 0.17994,
-                "log_loss": 0.54366
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.17438,
+                "log_loss": 0.53228
               },
               "qualifying_picks": {
                 "sample_size": 3,
@@ -3070,18 +3070,18 @@
                 "log_loss": 0.66573
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23115,
-                "log_loss": 0.65515
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22545,
+                "log_loss": 0.64361
               }
             },
             "Home or away": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23036,
-                "log_loss": 0.65154
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.23411,
+                "log_loss": 0.65933
               },
               "qualifying_picks": {
                 "sample_size": 2,
@@ -3090,18 +3090,18 @@
                 "log_loss": 0.16031
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24266,
-                "log_loss": 0.68715
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.24873,
+                "log_loss": 0.70043
               }
             },
             "Home or draw": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.16715,
-                "log_loss": 0.51234
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.16976,
+                "log_loss": 0.51831
               },
               "qualifying_picks": {
                 "sample_size": 2,
@@ -3110,18 +3110,18 @@
                 "log_loss": 0.16974
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.21778,
-                "log_loss": 0.62774
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22195,
+                "log_loss": 0.63629
               }
             },
             "Home over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 78.26,
-                "brier_score": 0.14753,
-                "log_loss": 0.46438
+                "sample_size": 25,
+                "accuracy_percent": 76.0,
+                "brier_score": 0.15786,
+                "log_loss": 0.48718
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3130,18 +3130,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.1527,
-                "log_loss": 0.48714
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.16538,
+                "log_loss": 0.51484
               }
             },
             "Home over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 52.17,
-                "brier_score": 0.28039,
-                "log_loss": 0.77096
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.26492,
+                "log_loss": 0.73725
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3150,18 +3150,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.27724,
-                "log_loss": 0.74882
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.26833,
+                "log_loss": 0.73076
               }
             },
             "Home over 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.19596,
-                "log_loss": 0.57753
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.18103,
+                "log_loss": 0.53944
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3170,18 +3170,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.23098,
-                "log_loss": 0.67341
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.21515,
+                "log_loss": 0.6356
               }
             },
             "Home over 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08032,
-                "log_loss": 0.29378
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.07394,
+                "log_loss": 0.27227
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3190,18 +3190,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08061,
-                "log_loss": 0.30535
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.0745,
+                "log_loss": 0.28633
               }
             },
             "Home under 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 78.26,
-                "brier_score": 0.14753,
-                "log_loss": 0.46438
+                "sample_size": 25,
+                "accuracy_percent": 76.0,
+                "brier_score": 0.15786,
+                "log_loss": 0.48718
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3210,18 +3210,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.1527,
-                "log_loss": 0.48714
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.16538,
+                "log_loss": 0.51484
               }
             },
             "Home under 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 52.17,
-                "brier_score": 0.28039,
-                "log_loss": 0.77096
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.26492,
+                "log_loss": 0.73725
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3230,38 +3230,38 @@
                 "log_loss": 1.93794
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.27724,
-                "log_loss": 0.74882
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.26833,
+                "log_loss": 0.73076
               }
             },
             "Home under 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.19596,
-                "log_loss": 0.57753
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.18103,
+                "log_loss": 0.53944
               },
               "qualifying_picks": {
-                "sample_size": 8,
-                "accuracy_percent": 87.5,
-                "brier_score": 0.11222,
-                "log_loss": 0.39146
+                "sample_size": 10,
+                "accuracy_percent": 90.0,
+                "brier_score": 0.09164,
+                "log_loss": 0.33346
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.23098,
-                "log_loss": 0.67341
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.21515,
+                "log_loss": 0.6356
               }
             },
             "Home under 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08032,
-                "log_loss": 0.29378
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.07394,
+                "log_loss": 0.27227
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3270,18 +3270,18 @@
                 "log_loss": 0.00501
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08061,
-                "log_loss": 0.30535
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.0745,
+                "log_loss": 0.28633
               }
             },
             "Home win": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 78.26,
-                "brier_score": 0.17994,
-                "log_loss": 0.54366
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.17438,
+                "log_loss": 0.53228
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3290,18 +3290,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23115,
-                "log_loss": 0.65515
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22545,
+                "log_loss": 0.64361
               }
             },
             "Over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00586,
-                "log_loss": 0.07395
+                "brier_score": 0.0063,
+                "log_loss": 0.0768
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3310,18 +3310,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00402,
-                "log_loss": 0.06543
+                "brier_score": 0.00397,
+                "log_loss": 0.06499
               }
             },
             "Over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.10861,
-                "log_loss": 0.37982
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10915,
+                "log_loss": 0.38236
               },
               "qualifying_picks": {
                 "sample_size": 7,
@@ -3330,18 +3330,18 @@
                 "log_loss": 0.16807
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.11076,
-                "log_loss": 0.39566
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10679,
+                "log_loss": 0.38673
               }
             },
             "Over 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.22262,
-                "log_loss": 0.63478
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.21809,
+                "log_loss": 0.62565
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3350,18 +3350,18 @@
                 "log_loss": 0.21567
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24147,
-                "log_loss": 0.67608
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.24596,
+                "log_loss": 0.68507
               }
             },
             "Over 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.28062,
-                "log_loss": 0.7598
+                "sample_size": 25,
+                "accuracy_percent": 52.0,
+                "brier_score": 0.26163,
+                "log_loss": 0.71722
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3370,18 +3370,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.29687,
-                "log_loss": 0.79144
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.2837,
+                "log_loss": 0.76428
               }
             },
             "Under 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00586,
-                "log_loss": 0.07395
+                "brier_score": 0.0063,
+                "log_loss": 0.0768
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3390,18 +3390,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00402,
-                "log_loss": 0.06543
+                "brier_score": 0.00397,
+                "log_loss": 0.06499
               }
             },
             "Under 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.10861,
-                "log_loss": 0.37982
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10915,
+                "log_loss": 0.38236
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3410,18 +3410,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.11076,
-                "log_loss": 0.39566
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10679,
+                "log_loss": 0.38673
               }
             },
             "Under 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.22262,
-                "log_loss": 0.63478
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.21809,
+                "log_loss": 0.62565
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3430,44 +3430,44 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24147,
-                "log_loss": 0.67608
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.24596,
+                "log_loss": 0.68507
               }
             },
             "Under 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.28062,
-                "log_loss": 0.7598
+                "sample_size": 25,
+                "accuracy_percent": 52.0,
+                "brier_score": 0.26163,
+                "log_loss": 0.71722
               },
               "qualifying_picks": {
-                "sample_size": 3,
+                "sample_size": 4,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.02948,
-                "log_loss": 0.18771
+                "brier_score": 0.02796,
+                "log_loss": 0.18229
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.29687,
-                "log_loss": 0.79144
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.2837,
+                "log_loss": 0.76428
               }
             }
           },
-          "evaluated_fixtures": 23,
+          "evaluated_fixtures": 25,
           "withheld_fixtures": 112
         },
         "poisson-scoreline-v0.4.1-recency-backtest": {
           "markets": {
             "Away over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.11656,
-                "log_loss": 0.40271
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.1129,
+                "log_loss": 0.3951
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3476,18 +3476,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.1234,
-                "log_loss": 0.42698
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.11964,
+                "log_loss": 0.4187
               }
             },
             "Away over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.24832,
-                "log_loss": 0.69188
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.24604,
+                "log_loss": 0.68685
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3496,18 +3496,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.26025,
-                "log_loss": 0.71389
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.25996,
+                "log_loss": 0.7133
               }
             },
             "Away over 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.11226,
-                "log_loss": 0.37311
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.10524,
+                "log_loss": 0.35665
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3516,18 +3516,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.14552,
-                "log_loss": 0.46939
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.13557,
+                "log_loss": 0.44441
               }
             },
             "Away over 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.13623,
-                "log_loss": 0.44257
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.12553,
+                "log_loss": 0.41115
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3536,18 +3536,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.15368,
-                "log_loss": 0.51651
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.142,
+                "log_loss": 0.4825
               }
             },
             "Away under 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.11656,
-                "log_loss": 0.40271
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.1129,
+                "log_loss": 0.3951
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3556,18 +3556,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.1234,
-                "log_loss": 0.42698
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.11964,
+                "log_loss": 0.4187
               }
             },
             "Away under 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.24832,
-                "log_loss": 0.69188
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.24604,
+                "log_loss": 0.68685
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3576,18 +3576,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.26025,
-                "log_loss": 0.71389
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.25996,
+                "log_loss": 0.7133
               }
             },
             "Away under 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.11226,
-                "log_loss": 0.37311
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.10524,
+                "log_loss": 0.35665
               },
               "qualifying_picks": {
                 "sample_size": 3,
@@ -3596,38 +3596,38 @@
                 "log_loss": 0.08923
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.14552,
-                "log_loss": 0.46939
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.13557,
+                "log_loss": 0.44441
               }
             },
             "Away under 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.13623,
-                "log_loss": 0.44257
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.12553,
+                "log_loss": 0.41115
               },
               "qualifying_picks": {
-                "sample_size": 5,
+                "sample_size": 6,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00053,
-                "log_loss": 0.02307
+                "brier_score": 0.00065,
+                "log_loss": 0.02516
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.15368,
-                "log_loss": 0.51651
+                "sample_size": 25,
+                "accuracy_percent": 84.0,
+                "brier_score": 0.142,
+                "log_loss": 0.4825
               }
             },
             "Away win": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.18275,
-                "log_loss": 0.55022
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.18607,
+                "log_loss": 0.55731
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3636,18 +3636,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.21778,
-                "log_loss": 0.62774
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22195,
+                "log_loss": 0.63629
               }
             },
             "Both teams not to score": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.2309,
-                "log_loss": 0.65449
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.23409,
+                "log_loss": 0.6609
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3656,18 +3656,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.24928,
-                "log_loss": 0.69171
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.24954,
+                "log_loss": 0.69222
               }
             },
             "Both teams to score": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.2309,
-                "log_loss": 0.65449
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.23409,
+                "log_loss": 0.6609
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3676,18 +3676,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 56.52,
-                "brier_score": 0.24928,
-                "log_loss": 0.69171
+                "sample_size": 25,
+                "accuracy_percent": 56.0,
+                "brier_score": 0.24954,
+                "log_loss": 0.69222
               }
             },
             "Draw": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23237,
-                "log_loss": 0.65852
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.23756,
+                "log_loss": 0.66965
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3696,18 +3696,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24266,
-                "log_loss": 0.68715
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.24873,
+                "log_loss": 0.70043
               }
             },
             "Draw or away": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.19,
-                "log_loss": 0.56738
+                "sample_size": 25,
+                "accuracy_percent": 76.0,
+                "brier_score": 0.18407,
+                "log_loss": 0.5552
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3716,18 +3716,18 @@
                 "log_loss": 0.16487
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23115,
-                "log_loss": 0.65515
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22545,
+                "log_loss": 0.64361
               }
             },
             "Home or away": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23237,
-                "log_loss": 0.65852
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.23756,
+                "log_loss": 0.66965
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3736,18 +3736,18 @@
                 "log_loss": 0.18754
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24266,
-                "log_loss": 0.68715
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.24873,
+                "log_loss": 0.70043
               }
             },
             "Home or draw": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.18275,
-                "log_loss": 0.55022
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.18607,
+                "log_loss": 0.55731
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3756,18 +3756,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.21778,
-                "log_loss": 0.62774
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22195,
+                "log_loss": 0.63629
               }
             },
             "Home over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.14831,
-                "log_loss": 0.47
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.15937,
+                "log_loss": 0.49418
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3776,18 +3776,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.1527,
-                "log_loss": 0.48714
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.16538,
+                "log_loss": 0.51484
               }
             },
             "Home over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.27421,
-                "log_loss": 0.75001
+                "sample_size": 25,
+                "accuracy_percent": 52.0,
+                "brier_score": 0.26171,
+                "log_loss": 0.72368
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3796,18 +3796,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.27724,
-                "log_loss": 0.74882
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.26833,
+                "log_loss": 0.73076
               }
             },
             "Home over 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.20357,
-                "log_loss": 0.58955
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.18852,
+                "log_loss": 0.55302
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3816,18 +3816,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.23098,
-                "log_loss": 0.67341
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.21515,
+                "log_loss": 0.6356
               }
             },
             "Home over 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08072,
-                "log_loss": 0.30422
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.07436,
+                "log_loss": 0.28277
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3836,18 +3836,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08061,
-                "log_loss": 0.30535
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.0745,
+                "log_loss": 0.28633
               }
             },
             "Home under 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.14831,
-                "log_loss": 0.47
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.15937,
+                "log_loss": 0.49418
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3856,18 +3856,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.1527,
-                "log_loss": 0.48714
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.16538,
+                "log_loss": 0.51484
               }
             },
             "Home under 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.27421,
-                "log_loss": 0.75001
+                "sample_size": 25,
+                "accuracy_percent": 52.0,
+                "brier_score": 0.26171,
+                "log_loss": 0.72368
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3876,38 +3876,38 @@
                 "log_loss": 1.61445
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.27724,
-                "log_loss": 0.74882
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.26833,
+                "log_loss": 0.73076
               }
             },
             "Home under 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.20357,
-                "log_loss": 0.58955
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.18852,
+                "log_loss": 0.55302
               },
               "qualifying_picks": {
-                "sample_size": 3,
+                "sample_size": 5,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00722,
-                "log_loss": 0.08585
+                "brier_score": 0.01054,
+                "log_loss": 0.1047
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 69.57,
-                "brier_score": 0.23098,
-                "log_loss": 0.67341
+                "sample_size": 25,
+                "accuracy_percent": 72.0,
+                "brier_score": 0.21515,
+                "log_loss": 0.6356
               }
             },
             "Home under 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08072,
-                "log_loss": 0.30422
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.07436,
+                "log_loss": 0.28277
               },
               "qualifying_picks": {
                 "sample_size": 1,
@@ -3916,18 +3916,18 @@
                 "log_loss": 0.01005
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.08061,
-                "log_loss": 0.30535
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.0745,
+                "log_loss": 0.28633
               }
             },
             "Home win": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.19,
-                "log_loss": 0.56738
+                "sample_size": 25,
+                "accuracy_percent": 76.0,
+                "brier_score": 0.18407,
+                "log_loss": 0.5552
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3936,18 +3936,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.23115,
-                "log_loss": 0.65515
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22545,
+                "log_loss": 0.64361
               }
             },
             "Over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00512,
-                "log_loss": 0.07097
+                "brier_score": 0.0052,
+                "log_loss": 0.07175
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3956,18 +3956,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00402,
-                "log_loss": 0.06543
+                "brier_score": 0.00397,
+                "log_loss": 0.06499
               }
             },
             "Over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.10591,
-                "log_loss": 0.37707
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10357,
+                "log_loss": 0.37278
               },
               "qualifying_picks": {
                 "sample_size": 5,
@@ -3976,18 +3976,18 @@
                 "log_loss": 0.18496
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.11076,
-                "log_loss": 0.39566
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10679,
+                "log_loss": 0.38673
               }
             },
             "Over 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.22749,
-                "log_loss": 0.64675
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.2271,
+                "log_loss": 0.64606
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -3996,18 +3996,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24147,
-                "log_loss": 0.67608
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.24596,
+                "log_loss": 0.68507
               }
             },
             "Over 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.29211,
-                "log_loss": 0.7836
+                "sample_size": 25,
+                "accuracy_percent": 52.0,
+                "brier_score": 0.27399,
+                "log_loss": 0.7445
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4016,18 +4016,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.29687,
-                "log_loss": 0.79144
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.2837,
+                "log_loss": 0.76428
               }
             },
             "Under 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00512,
-                "log_loss": 0.07097
+                "brier_score": 0.0052,
+                "log_loss": 0.07175
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4036,18 +4036,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
+                "sample_size": 25,
                 "accuracy_percent": 100.0,
-                "brier_score": 0.00402,
-                "log_loss": 0.06543
+                "brier_score": 0.00397,
+                "log_loss": 0.06499
               }
             },
             "Under 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.10591,
-                "log_loss": 0.37707
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10357,
+                "log_loss": 0.37278
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4056,18 +4056,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 91.3,
-                "brier_score": 0.11076,
-                "log_loss": 0.39566
+                "sample_size": 25,
+                "accuracy_percent": 92.0,
+                "brier_score": 0.10679,
+                "log_loss": 0.38673
               }
             },
             "Under 2.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.22749,
-                "log_loss": 0.64675
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.2271,
+                "log_loss": 0.64606
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4076,18 +4076,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24147,
-                "log_loss": 0.67608
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.24596,
+                "log_loss": 0.68507
               }
             },
             "Under 3.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 47.83,
-                "brier_score": 0.29211,
-                "log_loss": 0.7836
+                "sample_size": 25,
+                "accuracy_percent": 52.0,
+                "brier_score": 0.27399,
+                "log_loss": 0.7445
               },
               "qualifying_picks": {
                 "sample_size": 2,
@@ -4096,24 +4096,24 @@
                 "log_loss": 0.20889
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 43.48,
-                "brier_score": 0.29687,
-                "log_loss": 0.79144
+                "sample_size": 25,
+                "accuracy_percent": 48.0,
+                "brier_score": 0.2837,
+                "log_loss": 0.76428
               }
             }
           },
-          "evaluated_fixtures": 23,
+          "evaluated_fixtures": 25,
           "withheld_fixtures": 112
         },
         "poisson-firsthalf-v0.1-backtest": {
           "markets": {
             "1H Away win": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.22499,
-                "log_loss": 0.6364
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.2125,
+                "log_loss": 0.6097
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4122,18 +4122,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.25002,
-                "log_loss": 0.6967
+                "sample_size": 25,
+                "accuracy_percent": 64.0,
+                "brier_score": 0.23713,
+                "log_loss": 0.66929
               }
             },
             "1H Draw": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.22136,
-                "log_loss": 0.63541
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22678,
+                "log_loss": 0.64629
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4142,18 +4142,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 73.91,
-                "brier_score": 0.21602,
-                "log_loss": 0.62456
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.22789,
+                "log_loss": 0.64863
               }
             },
             "1H Home win": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.24694,
-                "log_loss": 0.70018
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.23335,
+                "log_loss": 0.67014
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4162,18 +4162,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 65.22,
-                "brier_score": 0.22967,
-                "log_loss": 0.65261
+                "sample_size": 25,
+                "accuracy_percent": 68.0,
+                "brier_score": 0.21912,
+                "log_loss": 0.63041
               }
             },
             "1H Over 0.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.16194,
-                "log_loss": 0.50925
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.17185,
+                "log_loss": 0.53003
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4182,18 +4182,18 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 82.61,
-                "brier_score": 0.15778,
-                "log_loss": 0.49973
+                "sample_size": 25,
+                "accuracy_percent": 80.0,
+                "brier_score": 0.16924,
+                "log_loss": 0.52433
               }
             },
             "1H Over 1.5 goals": {
               "all_predictions": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.24477,
-                "log_loss": 0.68419
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.2509,
+                "log_loss": 0.69822
               },
               "qualifying_picks": {
                 "sample_size": 0,
@@ -4202,14 +4202,14 @@
                 "log_loss": null
               },
               "baseline": {
-                "sample_size": 23,
-                "accuracy_percent": 60.87,
-                "brier_score": 0.24814,
-                "log_loss": 0.69206
+                "sample_size": 25,
+                "accuracy_percent": 60.0,
+                "brier_score": 0.25141,
+                "log_loss": 0.69893
               }
             }
           },
-          "evaluated_fixtures": 23,
+          "evaluated_fixtures": 25,
           "withheld_fixtures": 112
         }
       }
