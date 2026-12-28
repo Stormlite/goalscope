@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:47:01+00:00",
+  "generated_at": "2026-12-28T01:47:41+00:00",
   "record_count": 42,
   "settled_count": 0,
   "pending_count": 21,
@@ -56,7 +56,7 @@
     {
       "fixture_id": 567400,
       "kickoff_utc": "2026-12-30 20:15:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Primeira Liga",
       "home_team": "GD Estoril Praia",
       "away_team": "FC Alverca",
@@ -152,14 +152,14 @@
     {
       "fixture_id": 560718,
       "kickoff_utc": "2026-12-30 20:15:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Ipswich Town FC",
       "away_team": "Chelsea FC",
       "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
       "experimental": true,
-      "home_expected_goals": 1.39,
-      "away_expected_goals": 1.64,
+      "home_expected_goals": 1.43,
+      "away_expected_goals": 1.51,
       "settlement_status": "pending",
       "settlement_reason": null,
       "home_goals": null,
@@ -167,31 +167,31 @@
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 95.1,
+          "probability": 94.7,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 80.4,
-          "qualifies": true,
+          "probability": 79.2,
+          "qualifies": false,
           "result": null
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 58.2,
+          "probability": 56.3,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 35.8,
+          "probability": 33.9,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Both teams to score",
-          "probability": 60.4,
+          "probability": 59.3,
           "qualifies": false,
           "result": null
         }
@@ -248,7 +248,7 @@
     {
       "fixture_id": 560714,
       "kickoff_utc": "2026-12-30 20:15:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Aston Villa FC",
       "away_team": "Liverpool FC",
@@ -344,14 +344,14 @@
     {
       "fixture_id": 560721,
       "kickoff_utc": "2026-12-30 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Crystal Palace FC",
       "away_team": "AFC Bournemouth",
       "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
       "experimental": true,
-      "home_expected_goals": 1.68,
-      "away_expected_goals": 1.65,
+      "home_expected_goals": 1.73,
+      "away_expected_goals": 1.7,
       "settlement_status": "pending",
       "settlement_reason": null,
       "home_goals": null,
@@ -359,31 +359,31 @@
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 96.4,
+          "probability": 96.7,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 84.5,
+          "probability": 85.6,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 64.6,
+          "probability": 66.5,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 42.6,
+          "probability": 44.7,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Both teams to score",
-          "probability": 65.7,
+          "probability": 67.2,
           "qualifies": false,
           "result": null
         }
@@ -440,14 +440,14 @@
     {
       "fixture_id": 560717,
       "kickoff_utc": "2026-12-30 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Manchester United FC",
       "away_team": "Sunderland AFC",
       "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
       "experimental": true,
-      "home_expected_goals": 1.59,
-      "away_expected_goals": 1.45,
+      "home_expected_goals": 1.57,
+      "away_expected_goals": 1.57,
       "settlement_status": "pending",
       "settlement_reason": null,
       "home_goals": null,
@@ -455,31 +455,31 @@
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 95.3,
+          "probability": 95.7,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 80.8,
+          "probability": 82.1,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 58.7,
+          "probability": 60.7,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 36.3,
+          "probability": 38.4,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Both teams to score",
-          "probability": 61.1,
+          "probability": 62.7,
           "qualifies": false,
           "result": null
         }
@@ -536,14 +536,14 @@
     {
       "fixture_id": 560715,
       "kickoff_utc": "2026-12-30 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Newcastle United FC",
       "away_team": "Nottingham Forest FC",
       "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
       "experimental": true,
-      "home_expected_goals": 1.46,
-      "away_expected_goals": 1.16,
+      "home_expected_goals": 1.43,
+      "away_expected_goals": 1.25,
       "settlement_status": "pending",
       "settlement_reason": null,
       "home_goals": null,
@@ -551,31 +551,31 @@
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 92.7,
+          "probability": 93.2,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 73.7,
+          "probability": 74.9,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 48.7,
+          "probability": 50.3,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 26.9,
+          "probability": 28.3,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Both teams to score",
-          "probability": 52.8,
+          "probability": 54.4,
           "qualifies": false,
           "result": null
         }
@@ -632,14 +632,14 @@
     {
       "fixture_id": 560713,
       "kickoff_utc": "2026-12-30 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Coventry City FC",
       "away_team": "Brentford FC",
       "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
       "experimental": true,
-      "home_expected_goals": 1.23,
-      "away_expected_goals": 1.85,
+      "home_expected_goals": 1.26,
+      "away_expected_goals": 1.75,
       "settlement_status": "pending",
       "settlement_reason": null,
       "home_goals": null,
@@ -647,31 +647,31 @@
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 95.4,
+          "probability": 95.0,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 81.2,
+          "probability": 80.2,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 59.4,
+          "probability": 57.8,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 37.0,
+          "probability": 35.4,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Both teams to score",
-          "probability": 59.5,
+          "probability": 59.1,
           "qualifies": false,
           "result": null
         }
@@ -728,14 +728,14 @@
     {
       "fixture_id": 560712,
       "kickoff_utc": "2026-12-30 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Fulham FC",
       "away_team": "Arsenal FC",
       "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
       "experimental": true,
-      "home_expected_goals": 1.03,
-      "away_expected_goals": 1.51,
+      "home_expected_goals": 1.05,
+      "away_expected_goals": 1.53,
       "settlement_status": "pending",
       "settlement_reason": null,
       "home_goals": null,
@@ -743,31 +743,31 @@
       "selections": [
         {
           "market": "Over 0.5 goals",
-          "probability": 92.2,
+          "probability": 92.5,
           "qualifies": true,
           "result": null
         },
         {
           "market": "Over 1.5 goals",
-          "probability": 72.3,
+          "probability": 73.0,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 2.5 goals",
-          "probability": 46.9,
+          "probability": 47.8,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Over 3.5 goals",
-          "probability": 25.3,
+          "probability": 26.1,
           "qualifies": false,
           "result": null
         },
         {
           "market": "Both teams to score",
-          "probability": 50.3,
+          "probability": 51.1,
           "qualifies": false,
           "result": null
         }
@@ -824,7 +824,7 @@
     {
       "fixture_id": 567397,
       "kickoff_utc": "2026-12-29 20:45:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Primeira Liga",
       "home_team": "Sport Lisboa e Benfica",
       "away_team": "Sporting Clube de Portugal",
@@ -920,7 +920,7 @@
     {
       "fixture_id": 560720,
       "kickoff_utc": "2026-12-29 20:15:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Everton FC",
       "away_team": "Manchester City FC",
@@ -1016,7 +1016,7 @@
     {
       "fixture_id": 562048,
       "kickoff_utc": "2026-12-29 19:45:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Championship",
       "home_team": "Millwall FC",
       "away_team": "Portsmouth FC",
@@ -1112,7 +1112,7 @@
     {
       "fixture_id": 560719,
       "kickoff_utc": "2026-12-29 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Tottenham Hotspur FC",
       "away_team": "Brighton & Hove Albion FC",
@@ -1151,7 +1151,7 @@
         },
         {
           "market": "Both teams to score",
-          "probability": 45.7,
+          "probability": 45.8,
           "qualifies": false,
           "result": null
         }
@@ -1208,7 +1208,7 @@
     {
       "fixture_id": 560716,
       "kickoff_utc": "2026-12-29 19:30:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Premier League",
       "home_team": "Hull City AFC",
       "away_team": "Leeds United FC",
@@ -1304,7 +1304,7 @@
     {
       "fixture_id": 567393,
       "kickoff_utc": "2026-12-29 18:45:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Primeira Liga",
       "home_team": "Casa Pia AC",
       "away_team": "FC Famalicão",
@@ -1400,7 +1400,7 @@
     {
       "fixture_id": 567394,
       "kickoff_utc": "2026-12-28 20:45:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Primeira Liga",
       "home_team": "FC Porto",
       "away_team": "CD Nacional",
@@ -1496,7 +1496,7 @@
     {
       "fixture_id": 567398,
       "kickoff_utc": "2026-12-28 18:45:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Primeira Liga",
       "home_team": "Gil Vicente FC",
       "away_team": "FC Arouca",
@@ -1592,7 +1592,7 @@
     {
       "fixture_id": 567399,
       "kickoff_utc": "2026-12-28 18:00:00",
-      "recorded_at": "2026-12-28T01:47:00+00:00",
+      "recorded_at": "2026-12-28T01:47:40+00:00",
       "competition": "Primeira Liga",
       "home_team": "CS Marítimo",
       "away_team": "Sporting Clube de Braga",
