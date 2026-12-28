@@ -10,7 +10,7 @@ import update_fixtures as uf
 OUTPUT = Path("data/backtest.json")
 VERSIONS = {
     "poisson-home-away-v0.2-equal-weight-backtest": 0.0,
-    "poisson-home-away-v0.3-recency-backtest": uf.RECENCY_HALF_LIFE_DAYS,
+    "poisson-scoreline-v0.4-recency-backtest": uf.RECENCY_HALF_LIFE_DAYS,
 }
 
 def parse_date(value):
