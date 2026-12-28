@@ -84,6 +84,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(data["modeled_fixture_count"], 1)
         self.assertEqual(len(lines), 1)
 
+    def test_over_05_is_not_marked_as_a_qualifying_pick(self):
+        markets=uf.model_markets(2.0,2.0)
+        fixture={"league_id":"T","season":"2026","home_id":1,"away_id":2}
+        team={"home_played":6,"home_weight":6,"home_for_weighted":12,"home_against_weighted":6,
+              "away_played":6,"away_weight":6,"away_for_weighted":12,"away_against_weighted":6}
+        model={"teams":{1:team,2:team},"home_avg":2,"away_avg":1}
+        estimate,_=uf.estimate_fixture(fixture,{("T","2026"):model})
+        over05=next(x for x in estimate["selections"] if x["market"]=="Over 0.5 goals")
+        self.assertFalse(over05["qualifies"])
+
     def test_corrupt_history_fails_loudly(self):
         old = os.getcwd()
         with tempfile.TemporaryDirectory() as tmp:
