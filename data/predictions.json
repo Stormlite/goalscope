@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:19:12+00:00",
+  "generated_at": "2026-12-28T20:20:05+00:00",
   "timezone": "UTC",
   "provider": "football-data.org",
   "status": "experimental_model",
@@ -7,9 +7,9 @@
   "selection_threshold_percent": 80.0,
   "selection_rule": "p80-lift5-v1",
   "fixture_count": 26,
-  "modeled_fixture_count": 26,
-  "qualified_market_count": 24,
-  "league_match_history_requests": 3,
+  "modeled_fixture_count": 16,
+  "qualified_market_count": 16,
+  "league_match_history_requests": 2,
   "league_match_history_limit": 3,
   "fixtures": [
     {
@@ -190,22 +190,22 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:18:56+00:00",
+        "as_of_utc": "2026-12-28T20:19:43+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.439342,
           "away_goals_per_match": 1.427082
         },
         "home_team": {
           "home_matches": 7,
-          "effective_matches": 3.922448,
+          "effective_matches": 3.922432,
           "weighted_goals_for_per_match": 2.672259,
           "weighted_goals_against_per_match": 0.678297,
-          "shrunk_attack_rate": 1.844968,
-          "shrunk_defence_rate": 1.180734
+          "shrunk_attack_rate": 1.844967,
+          "shrunk_defence_rate": 1.180735
         },
         "away_team": {
           "away_matches": 7,
-          "effective_matches": 3.999109,
+          "effective_matches": 3.999093,
           "weighted_goals_for_per_match": 1.06015,
           "weighted_goals_against_per_match": 1.240266,
           "shrunk_attack_rate": 1.30479,
@@ -214,8 +214,8 @@
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.759921,
-          "away": 1.079552
+          "home": 1.75992,
+          "away": 1.079553
         },
         "league_market_rates": {
           "Home win": 0.398551,
@@ -268,14 +268,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:18:56+00:00",
+          "as_of_utc": "2026-12-28T20:19:43+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.562985,
             "away_goals_per_match": 0.584978
           },
           "home_team": {
             "home_matches": 7,
-            "effective_matches": 3.922448,
+            "effective_matches": 3.922432,
             "weighted_goals_for_per_match": 1.19406,
             "weighted_goals_against_per_match": 0.332252,
             "shrunk_attack_rate": 0.718448,
@@ -283,7 +283,7 @@
           },
           "away_team": {
             "away_matches": 7,
-            "effective_matches": 3.999109,
+            "effective_matches": 3.999093,
             "weighted_goals_for_per_match": 0.726329,
             "weighted_goals_against_per_match": 0.504708,
             "shrunk_attack_rate": 0.62031,
@@ -512,14 +512,14 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.693945,
+          "effective_matches": 6.693917,
           "weighted_goals_for_per_match": 1.691628,
           "weighted_goals_against_per_match": 0.796562,
           "shrunk_attack_rate": 1.625816,
@@ -527,7 +527,7 @@
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.696701,
+          "effective_matches": 6.696673,
           "weighted_goals_for_per_match": 1.303389,
           "weighted_goals_against_per_match": 2.022059,
           "shrunk_attack_rate": 1.266818,
@@ -536,7 +536,7 @@
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.83867,
+          "home": 1.838669,
           "away": 1.061575
         },
         "league_market_rates": {
@@ -590,14 +590,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.693945,
+            "effective_matches": 6.693917,
             "weighted_goals_for_per_match": 0.514881,
             "weighted_goals_against_per_match": 0.36373,
             "shrunk_attack_rate": 0.65238,
@@ -605,11 +605,11 @@
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.696701,
+            "effective_matches": 6.696673,
             "weighted_goals_for_per_match": 0.627621,
             "weighted_goals_against_per_match": 1.243103,
-            "shrunk_attack_rate": 0.569841,
-            "shrunk_defence_rate": 0.913191
+            "shrunk_attack_rate": 0.56984,
+            "shrunk_defence_rate": 0.91319
           },
           "shrinkage_prior_matches": 12.0,
           "recency_half_life_days": 90.0,
@@ -834,31 +834,31 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:18:56+00:00",
+        "as_of_utc": "2026-12-28T20:19:43+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.439342,
           "away_goals_per_match": 1.427082
         },
         "home_team": {
           "home_matches": 7,
-          "effective_matches": 4.067928,
+          "effective_matches": 4.067911,
           "weighted_goals_for_per_match": 0.305851,
           "weighted_goals_against_per_match": 2.008585,
-          "shrunk_attack_rate": 1.057258,
-          "shrunk_defence_rate": 1.623099
+          "shrunk_attack_rate": 1.057259,
+          "shrunk_defence_rate": 1.623098
         },
         "away_team": {
           "away_matches": 8,
-          "effective_matches": 4.5355,
+          "effective_matches": 4.535481,
           "weighted_goals_for_per_match": 1.594296,
           "weighted_goals_against_per_match": 1.86856,
           "shrunk_attack_rate": 1.487582,
-          "shrunk_defence_rate": 1.594639
+          "shrunk_defence_rate": 1.594638
         },
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.17133,
+          "home": 1.171331,
           "away": 1.691908
         },
         "league_market_rates": {
@@ -912,14 +912,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:18:56+00:00",
+          "as_of_utc": "2026-12-28T20:19:43+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.562985,
             "away_goals_per_match": 0.584978
           },
           "home_team": {
             "home_matches": 7,
-            "effective_matches": 4.067928,
+            "effective_matches": 4.067911,
             "weighted_goals_for_per_match": 0.305851,
             "weighted_goals_against_per_match": 0.756351,
             "shrunk_attack_rate": 0.497886,
@@ -927,7 +927,7 @@
           },
           "away_team": {
             "away_matches": 8,
-            "effective_matches": 4.5355,
+            "effective_matches": 4.535481,
             "weighted_goals_for_per_match": 0.666498,
             "weighted_goals_against_per_match": 0.652777,
             "shrunk_attack_rate": 0.607338,
@@ -987,318 +987,10 @@
       "away_team": "Brighton & Hove Albion FC",
       "kickoff_utc": "2026-12-29 19:30:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 35.6,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 28.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 35.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 64.3,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 64.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 71.3,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 45.8,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 54.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 10.5,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 89.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 32.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 67.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 32.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 67.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 34.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 65.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 68.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 31.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 68.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 31.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 60.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 39.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 89.5,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 10.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 89.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 10.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 80.8,
-          "qualifies": true
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 19.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 97.2,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 2.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 97.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 2.8,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 9,
-          "effective_matches": 5.916912,
-          "weighted_goals_for_per_match": 1.369476,
-          "weighted_goals_against_per_match": 0.747423,
-          "shrunk_attack_rate": 1.463289,
-          "shrunk_defence_rate": 1.044476
-        },
-        "away_team": {
-          "away_matches": 9,
-          "effective_matches": 6.023055,
-          "weighted_goals_for_per_match": 1.502514,
-          "weighted_goals_against_per_match": 0.716505,
-          "shrunk_attack_rate": 1.366548,
-          "shrunk_defence_rate": 1.182121
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.128605,
-          "away": 1.129052
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.13,
-      "away_expected_goals": 1.13,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 9,
-        "home_effective_matches": 5.92,
-        "away_effective_matches": 6.02,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 9,
-            "effective_matches": 5.916912,
-            "weighted_goals_for_per_match": 0.642072,
-            "weighted_goals_against_per_match": 0.217412,
-            "shrunk_attack_rate": 0.674531,
-            "shrunk_defence_rate": 0.442925
-          },
-          "away_team": {
-            "away_matches": 9,
-            "effective_matches": 6.023055,
-            "weighted_goals_for_per_match": 0.408198,
-            "weighted_goals_against_per_match": 0.399628,
-            "shrunk_attack_rate": 0.505355,
-            "shrunk_defence_rate": 0.593318
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.579567,
-            "away": 0.403945
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.58,
-        "away_expected_goals": 0.4,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 62.6,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 25.8,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 32.6,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 46.7,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 20.7,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 560716,
@@ -1309,640 +1001,10 @@
       "away_team": "Leeds United FC",
       "kickoff_utc": "2026-12-29 19:30:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 48.3,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 27.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 23.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 76.1,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 51.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 72.2,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 43.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 57.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 10.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 89.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 25.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 74.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 42.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 57.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 34.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 65.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 60.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 39.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 78.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 21.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 61.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 38.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 84.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 15.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 94.3,
-          "qualifies": true
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 5.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 81.5,
-          "qualifies": true
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 18.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 95.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 4.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 98.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 1.2,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 9,
-          "effective_matches": 6.038736,
-          "weighted_goals_for_per_match": 1.463137,
-          "weighted_goals_against_per_match": 0.792103,
-          "shrunk_attack_rate": 1.502763,
-          "shrunk_defence_rate": 1.061117
-        },
-        "away_team": {
-          "away_matches": 9,
-          "effective_matches": 6.012455,
-          "weighted_goals_for_per_match": 0.720649,
-          "weighted_goals_against_per_match": 1.185754,
-          "shrunk_attack_rate": 1.030963,
-          "shrunk_defence_rate": 1.383819
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.356812,
-          "away": 0.865361
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.36,
-      "away_expected_goals": 0.87,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 9,
-        "home_effective_matches": 6.04,
-        "away_effective_matches": 6.01,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 9,
-            "effective_matches": 6.038736,
-            "weighted_goals_for_per_match": 0.657005,
-            "weighted_goals_against_per_match": 0.404189,
-            "shrunk_attack_rate": 0.679311,
-            "shrunk_defence_rate": 0.503929
-          },
-          "away_team": {
-            "away_matches": 9,
-            "effective_matches": 6.012455,
-            "weighted_goals_for_per_match": 0.193854,
-            "weighted_goals_against_per_match": 0.830033,
-            "shrunk_attack_rate": 0.433866,
-            "shrunk_defence_rate": 0.737099
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.725117,
-            "away": 0.394566
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.73,
-        "away_expected_goals": 0.39,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 67.4,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 30.8,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 39.3,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 42.7,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 18.0,
-            "qualifies": false
-          }
-        ]
-      }
-    },
-    {
-      "id": 562040,
-      "day": "tomorrow",
-      "competition": "Championship",
-      "country": "England",
-      "home_team": "Watford FC",
-      "away_team": "Wolverhampton Wanderers FC",
-      "kickoff_utc": "2026-12-29 19:45:00",
-      "status": "SCHEDULED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 36.4,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 27.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 36.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 63.4,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 63.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 73.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 51.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 49.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 8.2,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 91.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 28.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 71.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 28.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 71.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 28.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 71.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 64.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 35.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 64.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 35.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 54.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 45.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 86.8,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 13.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 86.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 13.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 75.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 24.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 96.2,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 3.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 96.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 3.9,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.570748,
-          "away_goals_per_match": 1.236205
-        },
-        "home_team": {
-          "home_matches": 11,
-          "effective_matches": 6.597392,
-          "weighted_goals_for_per_match": 1.185236,
-          "weighted_goals_against_per_match": 1.292843,
-          "shrunk_attack_rate": 1.396513,
-          "shrunk_defence_rate": 1.261803
-        },
-        "away_team": {
-          "away_matches": 11,
-          "effective_matches": 6.659699,
-          "weighted_goals_for_per_match": 1.219188,
-          "weighted_goals_against_per_match": 1.210126,
-          "shrunk_attack_rate": 1.228474,
-          "shrunk_defence_rate": 1.406922
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.25086,
-          "away": 1.253912
-        },
-        "league_market_rates": {
-          "Home win": 0.428058,
-          "Draw": 0.28777,
-          "Away win": 0.28777,
-          "Home or draw": 0.71223,
-          "Draw or away": 0.571942,
-          "Home or away": 0.71223,
-          "Both teams to score": 0.600719,
-          "Both teams not to score": 0.399281,
-          "Over 0.5 goals": 0.946043,
-          "Under 0.5 goals": 0.053957,
-          "Home over 0.5 goals": 0.805755,
-          "Home under 0.5 goals": 0.194245,
-          "Away over 0.5 goals": 0.741007,
-          "Away under 0.5 goals": 0.258993,
-          "Over 1.5 goals": 0.769784,
-          "Under 1.5 goals": 0.230216,
-          "Home over 1.5 goals": 0.456835,
-          "Home under 1.5 goals": 0.543165,
-          "Away over 1.5 goals": 0.323741,
-          "Away under 1.5 goals": 0.676259,
-          "Over 2.5 goals": 0.55036,
-          "Under 2.5 goals": 0.44964,
-          "Home over 2.5 goals": 0.215827,
-          "Home under 2.5 goals": 0.784173,
-          "Away over 2.5 goals": 0.125899,
-          "Away under 2.5 goals": 0.874101,
-          "Over 3.5 goals": 0.334532,
-          "Under 3.5 goals": 0.665468,
-          "Home over 3.5 goals": 0.089928,
-          "Home under 3.5 goals": 0.910072,
-          "Away over 3.5 goals": 0.046763,
-          "Away under 3.5 goals": 0.953237
-        }
-      },
-      "home_expected_goals": 1.25,
-      "away_expected_goals": 1.25,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 11,
-        "away_away_matches": 11,
-        "home_effective_matches": 6.6,
-        "away_effective_matches": 6.66,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.72908,
-            "away_goals_per_match": 0.537596
-          },
-          "home_team": {
-            "home_matches": 11,
-            "effective_matches": 6.597392,
-            "weighted_goals_for_per_match": 0.717169,
-            "weighted_goals_against_per_match": 0.578393,
-            "shrunk_attack_rate": 0.724855,
-            "shrunk_defence_rate": 0.552068
-          },
-          "away_team": {
-            "away_matches": 11,
-            "effective_matches": 6.659699,
-            "weighted_goals_for_per_match": 0.568341,
-            "weighted_goals_against_per_match": 0.671966,
-            "shrunk_attack_rate": 0.548569,
-            "shrunk_defence_rate": 0.708696
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.704589,
-            "away": 0.563337
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.744604,
-            "1H Over 1.5 goals": 0.359712,
-            "1H Home win": 0.334532,
-            "1H Draw": 0.388489,
-            "1H Away win": 0.280576
-          }
-        },
-        "home_expected_goals": 0.7,
-        "away_expected_goals": 0.56,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 71.9,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 36.2,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 34.2,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 40.5,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 25.4,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 562046,
@@ -2122,31 +1184,31 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.673679,
+          "effective_matches": 6.673651,
           "weighted_goals_for_per_match": 1.939574,
           "weighted_goals_against_per_match": 0.855094,
           "shrunk_attack_rate": 1.738492,
-          "shrunk_defence_rate": 1.062873
+          "shrunk_defence_rate": 1.062874
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.689775,
+          "effective_matches": 6.689747,
           "weighted_goals_for_per_match": 1.854531,
           "weighted_goals_against_per_match": 1.803329,
-          "shrunk_attack_rate": 1.517793,
+          "shrunk_attack_rate": 1.517792,
           "shrunk_defence_rate": 1.676666
         },
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.855722,
+          "home": 1.855721,
           "away": 1.304979
         },
         "league_market_rates": {
@@ -2200,14 +1262,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.673679,
+            "effective_matches": 6.673651,
             "weighted_goals_for_per_match": 0.615972,
             "weighted_goals_against_per_match": 0.665064,
             "shrunk_attack_rate": 0.688657,
@@ -2215,10 +1277,10 @@
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.689775,
+            "effective_matches": 6.689747,
             "weighted_goals_for_per_match": 0.866214,
             "weighted_goals_against_per_match": 0.797144,
-            "shrunk_attack_rate": 0.655221,
+            "shrunk_attack_rate": 0.65522,
             "shrunk_defence_rate": 0.753443
           },
           "shrinkage_prior_matches": 12.0,
@@ -2444,14 +1506,14 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.69919,
+          "effective_matches": 6.699162,
           "weighted_goals_for_per_match": 1.790141,
           "weighted_goals_against_per_match": 1.356314,
           "shrunk_attack_rate": 1.670737,
@@ -2459,16 +1521,16 @@
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.752653,
+          "effective_matches": 6.752625,
           "weighted_goals_for_per_match": 0.652641,
           "weighted_goals_against_per_match": 1.91536,
-          "shrunk_attack_rate": 0.969093,
+          "shrunk_attack_rate": 0.969094,
           "shrunk_defence_rate": 1.728485
         },
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.838516,
+          "home": 1.838515,
           "away": 1.012006
         },
         "league_market_rates": {
@@ -2522,14 +1584,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.69919,
+            "effective_matches": 6.699162,
             "weighted_goals_for_per_match": 0.581858,
             "weighted_goals_against_per_match": 0.642003,
             "shrunk_attack_rate": 0.676336,
@@ -2537,7 +1599,7 @@
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.752653,
+            "effective_matches": 6.752625,
             "weighted_goals_for_per_match": 0.261335,
             "weighted_goals_against_per_match": 0.79164,
             "shrunk_attack_rate": 0.438117,
@@ -2547,7 +1609,7 @@
           "recency_half_life_days": 90.0,
           "expected_goals": {
             "home": 0.697234,
-            "away": 0.4686
+            "away": 0.468601
           },
           "league_market_rates": {
             "1H Over 0.5 goals": 0.744604,
@@ -2766,14 +1828,14 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.659174,
+          "effective_matches": 6.659146,
           "weighted_goals_for_per_match": 1.08987,
           "weighted_goals_against_per_match": 1.285745,
           "shrunk_attack_rate": 1.352301,
@@ -2781,7 +1843,7 @@
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.690085,
+          "effective_matches": 6.690057,
           "weighted_goals_for_per_match": 1.335892,
           "weighted_goals_against_per_match": 1.61919,
           "shrunk_attack_rate": 1.281604,
@@ -2844,14 +1906,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.659174,
+            "effective_matches": 6.659146,
             "weighted_goals_for_per_match": 0.332864,
             "weighted_goals_against_per_match": 0.755289,
             "shrunk_attack_rate": 0.587677,
@@ -2859,7 +1921,7 @@
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.690085,
+            "effective_matches": 6.690057,
             "weighted_goals_for_per_match": 0.842969,
             "weighted_goals_against_per_match": 0.729968,
             "shrunk_attack_rate": 0.646903,
@@ -2869,7 +1931,7 @@
           "recency_half_life_days": 90.0,
           "expected_goals": {
             "home": 0.587933,
-            "away": 0.740392
+            "away": 0.740391
           },
           "league_market_rates": {
             "1H Over 0.5 goals": 0.744604,
@@ -3088,14 +2150,14 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.752721,
+          "effective_matches": 6.752692,
           "weighted_goals_for_per_match": 1.487331,
           "weighted_goals_against_per_match": 1.283801,
           "shrunk_attack_rate": 1.532566,
@@ -3103,16 +2165,16 @@
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.887196,
+          "effective_matches": 6.887167,
           "weighted_goals_for_per_match": 0.622081,
           "weighted_goals_against_per_match": 0.69214,
           "shrunk_attack_rate": 0.952096,
-          "shrunk_defence_rate": 1.164281
+          "shrunk_defence_rate": 1.164282
         },
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.13598,
+          "home": 1.135981,
           "away": 0.968875
         },
         "league_market_rates": {
@@ -3166,14 +2228,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.752721,
+            "effective_matches": 6.752692,
             "weighted_goals_for_per_match": 0.801728,
             "weighted_goals_against_per_match": 0.478656,
             "shrunk_attack_rate": 0.75524,
@@ -3181,11 +2243,11 @@
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.887196,
+            "effective_matches": 6.887167,
             "weighted_goals_for_per_match": 0.217059,
             "weighted_goals_against_per_match": 0.414534,
-            "shrunk_attack_rate": 0.420712,
-            "shrunk_defence_rate": 0.614381
+            "shrunk_attack_rate": 0.420713,
+            "shrunk_defence_rate": 0.614382
           },
           "shrinkage_prior_matches": 12.0,
           "recency_half_life_days": 90.0,
@@ -3410,32 +2472,32 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.652717,
-          "weighted_goals_for_per_match": 1.545241,
-          "weighted_goals_against_per_match": 0.664236,
-          "shrunk_attack_rate": 1.559167,
-          "shrunk_defence_rate": 0.976516
+          "effective_matches": 6.597364,
+          "weighted_goals_for_per_match": 1.185236,
+          "weighted_goals_against_per_match": 1.292843,
+          "shrunk_attack_rate": 1.396513,
+          "shrunk_defence_rate": 1.261803
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.693523,
-          "weighted_goals_for_per_match": 1.17668,
-          "weighted_goals_against_per_match": 1.671986,
-          "shrunk_attack_rate": 1.209089,
-          "shrunk_defence_rate": 1.616866
+          "effective_matches": 6.659671,
+          "weighted_goals_for_per_match": 1.219188,
+          "weighted_goals_against_per_match": 1.210126,
+          "shrunk_attack_rate": 1.228474,
+          "shrunk_defence_rate": 1.406923
         },
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.604945,
-          "away": 0.955096
+          "home": 1.250861,
+          "away": 1.253912
         },
         "league_market_rates": {
           "Home win": 0.428058,
@@ -3472,8 +2534,8 @@
           "Away under 3.5 goals": 0.953237
         }
       },
-      "home_expected_goals": 1.6,
-      "away_expected_goals": 0.96,
+      "home_expected_goals": 1.25,
+      "away_expected_goals": 1.25,
       "threshold": 80.0,
       "sample": {
         "home_home_matches": 11,
@@ -3810,32 +2872,32 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.652448,
-            "weighted_goals_for_per_match": 0.492773,
-            "weighted_goals_against_per_match": 0.830891,
-            "shrunk_attack_rate": 0.644801,
-            "shrunk_defence_rate": 0.6422
+            "effective_matches": 6.597364,
+            "weighted_goals_for_per_match": 0.717169,
+            "weighted_goals_against_per_match": 0.578393,
+            "shrunk_attack_rate": 0.724855,
+            "shrunk_defence_rate": 0.552068
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.659795,
-            "weighted_goals_for_per_match": 0.704002,
-            "weighted_goals_against_per_match": 0.534353,
-            "shrunk_attack_rate": 0.596987,
-            "shrunk_defence_rate": 0.659581
+            "effective_matches": 6.659671,
+            "weighted_goals_for_per_match": 0.568341,
+            "weighted_goals_against_per_match": 0.671966,
+            "shrunk_attack_rate": 0.548569,
+            "shrunk_defence_rate": 0.708696
           },
           "shrinkage_prior_matches": 12.0,
           "recency_half_life_days": 90.0,
           "expected_goals": {
-            "home": 0.583335,
-            "away": 0.713148
+            "home": 0.704589,
+            "away": 0.563337
           },
           "league_market_rates": {
             "1H Over 0.5 goals": 0.744604,
@@ -3845,8 +2907,8 @@
             "1H Away win": 0.280576
           }
         },
-        "home_expected_goals": 0.58,
-        "away_expected_goals": 0.71,
+        "home_expected_goals": 0.7,
+        "away_expected_goals": 0.56,
         "selections": [
           {
             "market": "1H Over 0.5 goals",
@@ -4521,6 +3583,1294 @@
       }
     },
     {
+      "id": 562037,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "West Bromwich Albion FC",
+      "away_team": "Preston North End FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 52.6,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 25.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 22.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 77.5,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 47.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 75.0,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 49.2,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 50.8,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 7.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 92.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 20.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 79.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 38.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 61.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 27.5,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 72.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 52.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 47.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 75.2,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 24.8,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 52.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 47.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 78.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 21.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 92.8,
+          "qualifies": true
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 7.2,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 74.5,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 25.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 92.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 7.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 98.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 1.6,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "feature_snapshot": {
+        "schema_version": "goalscope-features-v1",
+        "feature_family": "full_time_goals",
+        "provider": "football-data.org",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
+        "league_baseline": {
+          "home_goals_per_match": 1.570748,
+          "away_goals_per_match": 1.236205
+        },
+        "home_team": {
+          "home_matches": 11,
+          "effective_matches": 6.65269,
+          "weighted_goals_for_per_match": 1.545241,
+          "weighted_goals_against_per_match": 0.664236,
+          "shrunk_attack_rate": 1.559167,
+          "shrunk_defence_rate": 0.976517
+        },
+        "away_team": {
+          "away_matches": 11,
+          "effective_matches": 6.693495,
+          "weighted_goals_for_per_match": 1.17668,
+          "weighted_goals_against_per_match": 1.671986,
+          "shrunk_attack_rate": 1.209089,
+          "shrunk_defence_rate": 1.616866
+        },
+        "shrinkage_prior_matches": 8.0,
+        "recency_half_life_days": 90.0,
+        "expected_goals": {
+          "home": 1.604945,
+          "away": 0.955097
+        },
+        "league_market_rates": {
+          "Home win": 0.428058,
+          "Draw": 0.28777,
+          "Away win": 0.28777,
+          "Home or draw": 0.71223,
+          "Draw or away": 0.571942,
+          "Home or away": 0.71223,
+          "Both teams to score": 0.600719,
+          "Both teams not to score": 0.399281,
+          "Over 0.5 goals": 0.946043,
+          "Under 0.5 goals": 0.053957,
+          "Home over 0.5 goals": 0.805755,
+          "Home under 0.5 goals": 0.194245,
+          "Away over 0.5 goals": 0.741007,
+          "Away under 0.5 goals": 0.258993,
+          "Over 1.5 goals": 0.769784,
+          "Under 1.5 goals": 0.230216,
+          "Home over 1.5 goals": 0.456835,
+          "Home under 1.5 goals": 0.543165,
+          "Away over 1.5 goals": 0.323741,
+          "Away under 1.5 goals": 0.676259,
+          "Over 2.5 goals": 0.55036,
+          "Under 2.5 goals": 0.44964,
+          "Home over 2.5 goals": 0.215827,
+          "Home under 2.5 goals": 0.784173,
+          "Away over 2.5 goals": 0.125899,
+          "Away under 2.5 goals": 0.874101,
+          "Over 3.5 goals": 0.334532,
+          "Under 3.5 goals": 0.665468,
+          "Home over 3.5 goals": 0.089928,
+          "Home under 3.5 goals": 0.910072,
+          "Away over 3.5 goals": 0.046763,
+          "Away under 3.5 goals": 0.953237
+        }
+      },
+      "home_expected_goals": 1.6,
+      "away_expected_goals": 0.96,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.65,
+        "away_effective_matches": 6.69,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "feature_snapshot": {
+          "schema_version": "goalscope-features-v1",
+          "feature_family": "first_half_goals",
+          "provider": "football-data.org",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
+          "league_baseline": {
+            "home_goals_per_match": 0.72908,
+            "away_goals_per_match": 0.537596
+          },
+          "home_team": {
+            "home_matches": 11,
+            "effective_matches": 6.65269,
+            "weighted_goals_for_per_match": 0.636996,
+            "weighted_goals_against_per_match": 0.375988,
+            "shrunk_attack_rate": 0.696238,
+            "shrunk_defence_rate": 0.479956
+          },
+          "away_team": {
+            "away_matches": 11,
+            "effective_matches": 6.693495,
+            "weighted_goals_for_per_match": 0.62927,
+            "weighted_goals_against_per_match": 0.88627,
+            "shrunk_attack_rate": 0.570421,
+            "shrunk_defence_rate": 0.785365
+          },
+          "shrinkage_prior_matches": 12.0,
+          "recency_half_life_days": 90.0,
+          "expected_goals": {
+            "home": 0.749987,
+            "away": 0.509262
+          },
+          "league_market_rates": {
+            "1H Over 0.5 goals": 0.744604,
+            "1H Over 1.5 goals": 0.359712,
+            "1H Home win": 0.334532,
+            "1H Draw": 0.388489,
+            "1H Away win": 0.280576
+          }
+        },
+        "home_expected_goals": 0.75,
+        "away_expected_goals": 0.51,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.6,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 35.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 37.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 22.4,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562047,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Bristol City FC",
+      "away_team": "Stoke City FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 26.1,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 23.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 50.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 49.3,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 73.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 76.9,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 59.1,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 40.9,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 4.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 29.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 70.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 16.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 83.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 19.4,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 80.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 65.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 34.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 46.2,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 53.8,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 41.6,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 58.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 87.2,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 12.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 73.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 27.0,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 64.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 36.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 96.3,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 3.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 89.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 10.9,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "feature_snapshot": {
+        "schema_version": "goalscope-features-v1",
+        "feature_family": "full_time_goals",
+        "provider": "football-data.org",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
+        "league_baseline": {
+          "home_goals_per_match": 1.570748,
+          "away_goals_per_match": 1.236205
+        },
+        "home_team": {
+          "home_matches": 11,
+          "effective_matches": 6.65242,
+          "weighted_goals_for_per_match": 0.793122,
+          "weighted_goals_against_per_match": 2.284647,
+          "shrunk_attack_rate": 1.217694,
+          "shrunk_defence_rate": 1.712213
+        },
+        "away_team": {
+          "away_matches": 11,
+          "effective_matches": 6.659767,
+          "weighted_goals_for_per_match": 1.377749,
+          "weighted_goals_against_per_match": 1.612069,
+          "shrunk_attack_rate": 1.300507,
+          "shrunk_defence_rate": 1.589519
+        },
+        "shrinkage_prior_matches": 8.0,
+        "recency_half_life_days": 90.0,
+        "expected_goals": {
+          "home": 1.232246,
+          "away": 1.801276
+        },
+        "league_market_rates": {
+          "Home win": 0.428058,
+          "Draw": 0.28777,
+          "Away win": 0.28777,
+          "Home or draw": 0.71223,
+          "Draw or away": 0.571942,
+          "Home or away": 0.71223,
+          "Both teams to score": 0.600719,
+          "Both teams not to score": 0.399281,
+          "Over 0.5 goals": 0.946043,
+          "Under 0.5 goals": 0.053957,
+          "Home over 0.5 goals": 0.805755,
+          "Home under 0.5 goals": 0.194245,
+          "Away over 0.5 goals": 0.741007,
+          "Away under 0.5 goals": 0.258993,
+          "Over 1.5 goals": 0.769784,
+          "Under 1.5 goals": 0.230216,
+          "Home over 1.5 goals": 0.456835,
+          "Home under 1.5 goals": 0.543165,
+          "Away over 1.5 goals": 0.323741,
+          "Away under 1.5 goals": 0.676259,
+          "Over 2.5 goals": 0.55036,
+          "Under 2.5 goals": 0.44964,
+          "Home over 2.5 goals": 0.215827,
+          "Home under 2.5 goals": 0.784173,
+          "Away over 2.5 goals": 0.125899,
+          "Away under 2.5 goals": 0.874101,
+          "Over 3.5 goals": 0.334532,
+          "Under 3.5 goals": 0.665468,
+          "Home over 3.5 goals": 0.089928,
+          "Home under 3.5 goals": 0.910072,
+          "Away over 3.5 goals": 0.046763,
+          "Away under 3.5 goals": 0.953237
+        }
+      },
+      "home_expected_goals": 1.23,
+      "away_expected_goals": 1.8,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.65,
+        "away_effective_matches": 6.66,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "feature_snapshot": {
+          "schema_version": "goalscope-features-v1",
+          "feature_family": "first_half_goals",
+          "provider": "football-data.org",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
+          "league_baseline": {
+            "home_goals_per_match": 0.72908,
+            "away_goals_per_match": 0.537596
+          },
+          "home_team": {
+            "home_matches": 11,
+            "effective_matches": 6.65242,
+            "weighted_goals_for_per_match": 0.492773,
+            "weighted_goals_against_per_match": 0.830891,
+            "shrunk_attack_rate": 0.644801,
+            "shrunk_defence_rate": 0.6422
+          },
+          "away_team": {
+            "away_matches": 11,
+            "effective_matches": 6.659767,
+            "weighted_goals_for_per_match": 0.704002,
+            "weighted_goals_against_per_match": 0.534353,
+            "shrunk_attack_rate": 0.596987,
+            "shrunk_defence_rate": 0.659581
+          },
+          "shrinkage_prior_matches": 12.0,
+          "recency_half_life_days": 90.0,
+          "expected_goals": {
+            "home": 0.583336,
+            "away": 0.713147
+          },
+          "league_market_rates": {
+            "1H Over 0.5 goals": 0.744604,
+            "1H Over 1.5 goals": 0.359712,
+            "1H Home win": 0.334532,
+            "1H Draw": 0.388489,
+            "1H Away win": 0.280576
+          }
+        },
+        "home_expected_goals": 0.58,
+        "away_expected_goals": 0.71,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 72.7,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 37.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 26.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 34.0,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562043,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Burnley FC",
+      "away_team": "Lincoln City FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 43.9,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 24.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 31.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 68.7,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 56.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 75.2,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 56.9,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 43.1,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 5.9,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 21.1,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 78.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 27.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 72.1,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 22.6,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 77.4,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 53.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 46.1,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 63.6,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 36.4,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 46.2,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 53.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 79.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 20.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 86.3,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 13.7,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 68.5,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 31.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 92.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 7.3,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 95.9,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 4.1,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "feature_snapshot": {
+        "schema_version": "goalscope-features-v1",
+        "feature_family": "full_time_goals",
+        "provider": "football-data.org",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
+        "league_baseline": {
+          "home_goals_per_match": 1.570748,
+          "away_goals_per_match": 1.236205
+        },
+        "home_team": {
+          "home_matches": 11,
+          "effective_matches": 6.70798,
+          "weighted_goals_for_per_match": 1.315588,
+          "weighted_goals_against_per_match": 1.693545,
+          "shrunk_attack_rate": 1.454375,
+          "shrunk_defence_rate": 1.444788
+        },
+        "away_team": {
+          "away_matches": 11,
+          "effective_matches": 6.613823,
+          "weighted_goals_for_per_match": 0.915602,
+          "weighted_goals_against_per_match": 1.814546,
+          "shrunk_attack_rate": 1.091109,
+          "shrunk_defence_rate": 1.681084
+        },
+        "shrinkage_prior_matches": 8.0,
+        "recency_half_life_days": 90.0,
+        "expected_goals": {
+          "home": 1.556537,
+          "away": 1.27521
+        },
+        "league_market_rates": {
+          "Home win": 0.428058,
+          "Draw": 0.28777,
+          "Away win": 0.28777,
+          "Home or draw": 0.71223,
+          "Draw or away": 0.571942,
+          "Home or away": 0.71223,
+          "Both teams to score": 0.600719,
+          "Both teams not to score": 0.399281,
+          "Over 0.5 goals": 0.946043,
+          "Under 0.5 goals": 0.053957,
+          "Home over 0.5 goals": 0.805755,
+          "Home under 0.5 goals": 0.194245,
+          "Away over 0.5 goals": 0.741007,
+          "Away under 0.5 goals": 0.258993,
+          "Over 1.5 goals": 0.769784,
+          "Under 1.5 goals": 0.230216,
+          "Home over 1.5 goals": 0.456835,
+          "Home under 1.5 goals": 0.543165,
+          "Away over 1.5 goals": 0.323741,
+          "Away under 1.5 goals": 0.676259,
+          "Over 2.5 goals": 0.55036,
+          "Under 2.5 goals": 0.44964,
+          "Home over 2.5 goals": 0.215827,
+          "Home under 2.5 goals": 0.784173,
+          "Away over 2.5 goals": 0.125899,
+          "Away under 2.5 goals": 0.874101,
+          "Over 3.5 goals": 0.334532,
+          "Under 3.5 goals": 0.665468,
+          "Home over 3.5 goals": 0.089928,
+          "Home under 3.5 goals": 0.910072,
+          "Away over 3.5 goals": 0.046763,
+          "Away under 3.5 goals": 0.953237
+        }
+      },
+      "home_expected_goals": 1.56,
+      "away_expected_goals": 1.28,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.71,
+        "away_effective_matches": 6.61,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "feature_snapshot": {
+          "schema_version": "goalscope-features-v1",
+          "feature_family": "first_half_goals",
+          "provider": "football-data.org",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
+          "league_baseline": {
+            "home_goals_per_match": 0.72908,
+            "away_goals_per_match": 0.537596
+          },
+          "home_team": {
+            "home_matches": 11,
+            "effective_matches": 6.70798,
+            "weighted_goals_for_per_match": 0.474966,
+            "weighted_goals_against_per_match": 0.704455,
+            "shrunk_attack_rate": 0.637965,
+            "shrunk_defence_rate": 0.597425
+          },
+          "away_team": {
+            "away_matches": 11,
+            "effective_matches": 6.613823,
+            "weighted_goals_for_per_match": 0.328449,
+            "weighted_goals_against_per_match": 0.796026,
+            "shrunk_attack_rate": 0.463282,
+            "shrunk_defence_rate": 0.752868
+          },
+          "shrinkage_prior_matches": 12.0,
+          "recency_half_life_days": 90.0,
+          "expected_goals": {
+            "home": 0.658779,
+            "away": 0.514841
+          },
+          "league_market_rates": {
+            "1H Over 0.5 goals": 0.744604,
+            "1H Over 1.5 goals": 0.359712,
+            "1H Home win": 0.334532,
+            "1H Draw": 0.388489,
+            "1H Away win": 0.280576
+          }
+        },
+        "home_expected_goals": 0.66,
+        "away_expected_goals": 0.51,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 69.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 32.8,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 33.4,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 42.3,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 24.2,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 562039,
+      "day": "tomorrow",
+      "competition": "Championship",
+      "country": "England",
+      "home_team": "Swansea City AFC",
+      "away_team": "Queens Park Rangers FC",
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "status": "SCHEDULED",
+      "selections": [
+        {
+          "market": "Home win",
+          "probability": 52.2,
+          "qualifies": false
+        },
+        {
+          "market": "Draw",
+          "probability": 25.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away win",
+          "probability": 22.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home or draw",
+          "probability": 77.7,
+          "qualifies": false
+        },
+        {
+          "market": "Draw or away",
+          "probability": 47.8,
+          "qualifies": false
+        },
+        {
+          "market": "Home or away",
+          "probability": 74.6,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 47.7,
+          "qualifies": false
+        },
+        {
+          "market": "Both teams not to score",
+          "probability": 52.3,
+          "qualifies": false
+        },
+        {
+          "market": "Under 0.5 goals",
+          "probability": 8.3,
+          "qualifies": false
+        },
+        {
+          "market": "Over 0.5 goals",
+          "probability": 91.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 21.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 79.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 39.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 60.3,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 29.0,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 71.0,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 53.7,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 46.3,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 76.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 23.6,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 54.8,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 45.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 79.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 20.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 93.3,
+          "qualifies": true
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 6.7,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 76.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 23.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 92.6,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 7.4,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 3.5 goals",
+          "probability": 98.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 3.5 goals",
+          "probability": 1.5,
+          "qualifies": false
+        }
+      ],
+      "model_status": "experimental_estimate",
+      "model": "poisson-scoreline-v0.4.1-recency-experimental",
+      "experimental": true,
+      "feature_snapshot": {
+        "schema_version": "goalscope-features-v1",
+        "feature_family": "full_time_goals",
+        "provider": "football-data.org",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
+        "league_baseline": {
+          "home_goals_per_match": 1.570748,
+          "away_goals_per_match": 1.236205
+        },
+        "home_team": {
+          "home_matches": 11,
+          "effective_matches": 6.719107,
+          "weighted_goals_for_per_match": 1.702782,
+          "weighted_goals_against_per_match": 0.848323,
+          "shrunk_attack_rate": 1.63102,
+          "shrunk_defence_rate": 1.059141
+        },
+        "away_team": {
+          "away_matches": 11,
+          "effective_matches": 6.650615,
+          "weighted_goals_for_per_match": 0.888856,
+          "weighted_goals_against_per_match": 1.423291,
+          "shrunk_attack_rate": 1.078526,
+          "shrunk_defence_rate": 1.50381
+        },
+        "shrinkage_prior_matches": 8.0,
+        "recency_half_life_days": 90.0,
+        "expected_goals": {
+          "home": 1.561514,
+          "away": 0.924047
+        },
+        "league_market_rates": {
+          "Home win": 0.428058,
+          "Draw": 0.28777,
+          "Away win": 0.28777,
+          "Home or draw": 0.71223,
+          "Draw or away": 0.571942,
+          "Home or away": 0.71223,
+          "Both teams to score": 0.600719,
+          "Both teams not to score": 0.399281,
+          "Over 0.5 goals": 0.946043,
+          "Under 0.5 goals": 0.053957,
+          "Home over 0.5 goals": 0.805755,
+          "Home under 0.5 goals": 0.194245,
+          "Away over 0.5 goals": 0.741007,
+          "Away under 0.5 goals": 0.258993,
+          "Over 1.5 goals": 0.769784,
+          "Under 1.5 goals": 0.230216,
+          "Home over 1.5 goals": 0.456835,
+          "Home under 1.5 goals": 0.543165,
+          "Away over 1.5 goals": 0.323741,
+          "Away under 1.5 goals": 0.676259,
+          "Over 2.5 goals": 0.55036,
+          "Under 2.5 goals": 0.44964,
+          "Home over 2.5 goals": 0.215827,
+          "Home under 2.5 goals": 0.784173,
+          "Away over 2.5 goals": 0.125899,
+          "Away under 2.5 goals": 0.874101,
+          "Over 3.5 goals": 0.334532,
+          "Under 3.5 goals": 0.665468,
+          "Home over 3.5 goals": 0.089928,
+          "Home under 3.5 goals": 0.910072,
+          "Away over 3.5 goals": 0.046763,
+          "Away under 3.5 goals": 0.953237
+        }
+      },
+      "home_expected_goals": 1.56,
+      "away_expected_goals": 0.92,
+      "threshold": 80.0,
+      "sample": {
+        "home_home_matches": 11,
+        "away_away_matches": 11,
+        "home_effective_matches": 6.72,
+        "away_effective_matches": 6.65,
+        "recency_half_life_days": 90.0
+      },
+      "first_half": {
+        "model": "poisson-firsthalf-v0.1-experimental",
+        "feature_snapshot": {
+          "schema_version": "goalscope-features-v1",
+          "feature_family": "first_half_goals",
+          "provider": "football-data.org",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
+          "league_baseline": {
+            "home_goals_per_match": 0.72908,
+            "away_goals_per_match": 0.537596
+          },
+          "home_team": {
+            "home_matches": 11,
+            "effective_matches": 6.719107,
+            "weighted_goals_for_per_match": 1.016052,
+            "weighted_goals_against_per_match": 0.5171,
+            "shrunk_attack_rate": 0.832087,
+            "shrunk_defence_rate": 0.530239
+          },
+          "away_team": {
+            "away_matches": 11,
+            "effective_matches": 6.650615,
+            "weighted_goals_for_per_match": 0.534588,
+            "weighted_goals_against_per_match": 0.426772,
+            "shrunk_attack_rate": 0.536523,
+            "shrunk_defence_rate": 0.62128
+          },
+          "shrinkage_prior_matches": 12.0,
+          "recency_half_life_days": 90.0,
+          "expected_goals": {
+            "home": 0.709057,
+            "away": 0.529181
+          },
+          "league_market_rates": {
+            "1H Over 0.5 goals": 0.744604,
+            "1H Over 1.5 goals": 0.359712,
+            "1H Home win": 0.334532,
+            "1H Draw": 0.388489,
+            "1H Away win": 0.280576
+          }
+        },
+        "home_expected_goals": 0.71,
+        "away_expected_goals": 0.53,
+        "selections": [
+          {
+            "market": "1H Over 0.5 goals",
+            "probability": 71.0,
+            "qualifies": false
+          },
+          {
+            "market": "1H Over 1.5 goals",
+            "probability": 35.1,
+            "qualifies": false
+          },
+          {
+            "market": "1H Home win",
+            "probability": 35.2,
+            "qualifies": false
+          },
+          {
+            "market": "1H Draw",
+            "probability": 40.9,
+            "qualifies": false
+          },
+          {
+            "market": "1H Away win",
+            "probability": 23.9,
+            "qualifies": false
+          }
+        ]
+      }
+    },
+    {
       "id": 562045,
       "day": "tomorrow",
       "competition": "Championship",
@@ -4698,14 +5048,14 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.693228,
+          "effective_matches": 6.6932,
           "weighted_goals_for_per_match": 2.139562,
           "weighted_goals_against_per_match": 1.67071,
           "shrunk_attack_rate": 1.82986,
@@ -4713,7 +5063,7 @@
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.720607,
+          "effective_matches": 6.720578,
           "weighted_goals_for_per_match": 1.215555,
           "weighted_goals_against_per_match": 1.882625,
           "shrunk_attack_rate": 1.226777,
@@ -4722,8 +5072,8 @@
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.995734,
-          "away": 1.423199
+          "home": 1.995733,
+          "away": 1.423198
         },
         "league_market_rates": {
           "Home win": 0.428058,
@@ -4776,14 +5126,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.693228,
+            "effective_matches": 6.6932,
             "weighted_goals_for_per_match": 1.284143,
             "weighted_goals_against_per_match": 0.56701,
             "shrunk_attack_rate": 0.927824,
@@ -4791,16 +5141,16 @@
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.720607,
+            "effective_matches": 6.720578,
             "weighted_goals_for_per_match": 0.41974,
             "weighted_goals_against_per_match": 0.913916,
             "shrunk_attack_rate": 0.495286,
-            "shrunk_defence_rate": 0.795436
+            "shrunk_defence_rate": 0.795435
           },
           "shrinkage_prior_matches": 12.0,
           "recency_half_life_days": 90.0,
           "expected_goals": {
-            "home": 1.012267,
+            "home": 1.012266,
             "away": 0.504989
           },
           "league_market_rates": {
@@ -5020,14 +5370,14 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:03+00:00",
+        "as_of_utc": "2026-12-28T20:19:51+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.570748,
           "away_goals_per_match": 1.236205
         },
         "home_team": {
           "home_matches": 11,
-          "effective_matches": 6.719787,
+          "effective_matches": 6.719759,
           "weighted_goals_for_per_match": 2.372607,
           "weighted_goals_against_per_match": 0.743115,
           "shrunk_attack_rate": 1.936807,
@@ -5035,10 +5385,10 @@
         },
         "away_team": {
           "away_matches": 11,
-          "effective_matches": 6.634638,
+          "effective_matches": 6.63461,
           "weighted_goals_for_per_match": 1.897271,
           "weighted_goals_against_per_match": 1.17648,
-          "shrunk_attack_rate": 1.5359,
+          "shrunk_attack_rate": 1.535899,
           "shrunk_defence_rate": 1.392006
         },
         "shrinkage_prior_matches": 8.0,
@@ -5098,26 +5448,26 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:03+00:00",
+          "as_of_utc": "2026-12-28T20:19:51+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.72908,
             "away_goals_per_match": 0.537596
           },
           "home_team": {
             "home_matches": 11,
-            "effective_matches": 6.719787,
+            "effective_matches": 6.719759,
             "weighted_goals_for_per_match": 0.679077,
             "weighted_goals_against_per_match": 0.252513,
             "shrunk_attack_rate": 0.711131,
-            "shrunk_defence_rate": 0.43526
+            "shrunk_defence_rate": 0.435261
           },
           "away_team": {
             "away_matches": 11,
-            "effective_matches": 6.634638,
+            "effective_matches": 6.63461,
             "weighted_goals_for_per_match": 0.552234,
             "weighted_goals_against_per_match": 0.866077,
             "shrunk_attack_rate": 0.542807,
-            "shrunk_defence_rate": 0.777857
+            "shrunk_defence_rate": 0.777856
           },
           "shrinkage_prior_matches": 12.0,
           "recency_half_life_days": 90.0,
@@ -5173,318 +5523,10 @@
       "away_team": "Manchester City FC",
       "kickoff_utc": "2026-12-29 20:15:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 34.0,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 24.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 41.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 58.8,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 66.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 75.2,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 58.1,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 41.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 5.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 94.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 25.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 74.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 21.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 78.1,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 21.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 78.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 60.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 39.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 55.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 44.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 45.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 54.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 84.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 15.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 80.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 19.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 67.4,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 32.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 95.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 4.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 93.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 6.8,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 8,
-          "effective_matches": 5.118052,
-          "weighted_goals_for_per_match": 1.276815,
-          "weighted_goals_against_per_match": 1.38719,
-          "shrunk_attack_rate": 1.43285,
-          "shrunk_defence_rate": 1.312173
-        },
-        "away_team": {
-          "away_matches": 8,
-          "effective_matches": 5.279596,
-          "weighted_goals_for_per_match": 1.767191,
-          "weighted_goals_against_per_match": 1.334026,
-          "shrunk_attack_rate": 1.464164,
-          "shrunk_defence_rate": 1.453698
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.359017,
-          "away": 1.519748
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.36,
-      "away_expected_goals": 1.52,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 8,
-        "away_away_matches": 8,
-        "home_effective_matches": 5.12,
-        "away_effective_matches": 5.28,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 8,
-            "effective_matches": 5.118052,
-            "weighted_goals_for_per_match": 0.483488,
-            "weighted_goals_against_per_match": 0.512533,
-            "shrunk_attack_rate": 0.628631,
-            "shrunk_defence_rate": 0.541686
-          },
-          "away_team": {
-            "away_matches": 8,
-            "effective_matches": 5.279596,
-            "weighted_goals_for_per_match": 0.756929,
-            "weighted_goals_against_per_match": 0.707829,
-            "shrunk_attack_rate": 0.616087,
-            "shrunk_defence_rate": 0.695819
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.633441,
-            "away": 0.602262
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.63,
-        "away_expected_goals": 0.6,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 70.9,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 35.0,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 30.4,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 41.3,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 28.4,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 567397,
@@ -5664,25 +5706,25 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:18:56+00:00",
+        "as_of_utc": "2026-12-28T20:19:43+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.439342,
           "away_goals_per_match": 1.427082
         },
         "home_team": {
           "home_matches": 7,
-          "effective_matches": 4.080099,
+          "effective_matches": 4.080082,
           "weighted_goals_for_per_match": 2.564124,
           "weighted_goals_against_per_match": 0.811715,
-          "shrunk_attack_rate": 1.819241,
+          "shrunk_attack_rate": 1.81924,
           "shrunk_defence_rate": 1.21924
         },
         "away_team": {
           "away_matches": 7,
-          "effective_matches": 4.02614,
+          "effective_matches": 4.026123,
           "weighted_goals_for_per_match": 2.260223,
           "weighted_goals_against_per_match": 0.80756,
-          "shrunk_attack_rate": 1.706003,
+          "shrunk_attack_rate": 1.706002,
           "shrunk_defence_rate": 1.227833
         },
         "shrinkage_prior_matches": 8.0,
@@ -5742,14 +5784,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:18:56+00:00",
+          "as_of_utc": "2026-12-28T20:19:43+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.562985,
             "away_goals_per_match": 0.584978
           },
           "home_team": {
             "home_matches": 7,
-            "effective_matches": 4.080099,
+            "effective_matches": 4.080082,
             "weighted_goals_for_per_match": 0.840775,
             "weighted_goals_against_per_match": 0.108223,
             "shrunk_attack_rate": 0.63347,
@@ -5757,7 +5799,7 @@
           },
           "away_team": {
             "away_matches": 7,
-            "effective_matches": 4.02614,
+            "effective_matches": 4.026123,
             "weighted_goals_for_per_match": 0.545788,
             "weighted_goals_against_per_match": 0.531431,
             "shrunk_attack_rate": 0.575133,
@@ -5809,328 +5851,6 @@
       }
     },
     {
-      "id": 560717,
-      "day": "day_after_tomorrow",
-      "competition": "Premier League",
-      "country": "England",
-      "home_team": "Manchester United FC",
-      "away_team": "Sunderland AFC",
-      "kickoff_utc": "2026-12-30 19:30:00",
-      "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 41.0,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 24.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 34.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 65.1,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 59.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 76.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 61.1,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 38.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 4.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 95.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 20.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 79.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 23.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 76.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 19.2,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 80.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 52.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 47.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 57.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 42.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 41.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 58.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 78.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 21.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 82.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 18.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 63.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 36.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 92.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 7.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 94.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 6.0,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 8,
-          "effective_matches": 5.290417,
-          "weighted_goals_for_per_match": 1.840153,
-          "weighted_goals_against_per_match": 1.95268,
-          "shrunk_attack_rate": 1.65507,
-          "shrunk_defence_rate": 1.538247
-        },
-        "away_team": {
-          "away_matches": 9,
-          "effective_matches": 5.863204,
-          "weighted_goals_for_per_match": 1.099892,
-          "weighted_goals_against_per_match": 1.397545,
-          "shrunk_attack_rate": 1.194698,
-          "shrunk_defence_rate": 1.475524
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.593355,
-          "away": 1.4537
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.59,
-      "away_expected_goals": 1.45,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 8,
-        "away_away_matches": 9,
-        "home_effective_matches": 5.29,
-        "away_effective_matches": 5.86,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 8,
-            "effective_matches": 5.290417,
-            "weighted_goals_for_per_match": 0.806239,
-            "weighted_goals_against_per_match": 0.861799,
-            "shrunk_attack_rate": 0.725938,
-            "shrunk_defence_rate": 0.648262
-          },
-          "away_team": {
-            "away_matches": 9,
-            "effective_matches": 5.863204,
-            "weighted_goals_for_per_match": 0.673183,
-            "weighted_goals_against_per_match": 0.757554,
-            "shrunk_attack_rate": 0.5932,
-            "shrunk_defence_rate": 0.712533
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.749063,
-            "away": 0.693981
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.75,
-        "away_expected_goals": 0.69,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 76.4,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 42.3,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 32.8,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 37.6,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 29.6,
-            "qualifies": false
-          }
-        ]
-      }
-    },
-    {
       "id": 560713,
       "day": "day_after_tomorrow",
       "competition": "Premier League",
@@ -6139,318 +5859,10 @@
       "away_team": "Brentford FC",
       "kickoff_utc": "2026-12-30 19:30:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 25.3,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 22.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 51.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 48.1,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 74.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 77.2,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 59.5,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 40.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 4.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 95.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 29.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 70.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 15.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 84.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 18.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 81.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 65.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 34.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 44.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 55.1,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 40.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 59.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 87.4,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 12.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 71.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 28.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 63.0,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 37.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 96.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 3.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 88.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 11.7,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 9,
-          "effective_matches": 6.073059,
-          "weighted_goals_for_per_match": 1.480729,
-          "weighted_goals_against_per_match": 2.339069,
-          "shrunk_attack_rate": 1.510258,
-          "shrunk_defence_rate": 1.728036
-        },
-        "away_team": {
-          "away_matches": 8,
-          "effective_matches": 5.32334,
-          "weighted_goals_for_per_match": 1.484357,
-          "weighted_goals_against_per_match": 0.812511,
-          "shrunk_attack_rate": 1.352152,
-          "shrunk_defence_rate": 1.244934
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.226725,
-          "away": 1.848286
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.23,
-      "away_expected_goals": 1.85,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 8,
-        "home_effective_matches": 6.07,
-        "away_effective_matches": 5.32,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 9,
-            "effective_matches": 6.073059,
-            "weighted_goals_for_per_match": 0.68226,
-            "weighted_goals_against_per_match": 0.77596,
-            "shrunk_attack_rate": 0.687755,
-            "shrunk_defence_rate": 0.628665
-          },
-          "away_team": {
-            "away_matches": 8,
-            "effective_matches": 5.32334,
-            "weighted_goals_for_per_match": 0.887897,
-            "weighted_goals_against_per_match": 0.553882,
-            "shrunk_attack_rate": 0.656688,
-            "shrunk_defence_rate": 0.648543
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.645931,
-            "away": 0.74503
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.65,
-        "away_expected_goals": 0.75,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 75.1,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 40.5,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 27.8,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 38.4,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 33.8,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 560715,
@@ -6461,318 +5873,10 @@
       "away_team": "Nottingham Forest FC",
       "kickoff_utc": "2026-12-30 19:30:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 43.9,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 25.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 30.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 69.8,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 56.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 74.1,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 52.8,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 47.2,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 7.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 92.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 23.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 76.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 31.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 68.8,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 26.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 73.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 57.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 42.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 67.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 32.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 51.3,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 48.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 81.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 18.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 88.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 11.3,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 73.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 26.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 94.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 6.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 96.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 3.1,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 9,
-          "effective_matches": 5.872055,
-          "weighted_goals_for_per_match": 1.12876,
-          "weighted_goals_against_per_match": 1.43015,
-          "shrunk_attack_rate": 1.361697,
-          "shrunk_defence_rate": 1.334436
-        },
-        "away_team": {
-          "away_matches": 9,
-          "effective_matches": 6.06676,
-          "weighted_goals_for_per_match": 0.891048,
-          "weighted_goals_against_per_match": 1.784036,
-          "shrunk_attack_rate": 1.103255,
-          "shrunk_defence_rate": 1.641083
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.458012,
-          "away": 1.164567
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.46,
-      "away_expected_goals": 1.16,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 9,
-        "home_effective_matches": 5.87,
-        "away_effective_matches": 6.07,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 9,
-            "effective_matches": 5.872055,
-            "weighted_goals_for_per_match": 0.598941,
-            "weighted_goals_against_per_match": 0.845625,
-            "shrunk_attack_rate": 0.660441,
-            "shrunk_defence_rate": 0.649897
-          },
-          "away_team": {
-            "away_matches": 9,
-            "effective_matches": 6.06676,
-            "weighted_goals_for_per_match": 0.535457,
-            "weighted_goals_against_per_match": 0.913682,
-            "shrunk_attack_rate": 0.547853,
-            "shrunk_defence_rate": 0.765467
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.732107,
-            "away": 0.642547
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.73,
-        "away_expected_goals": 0.64,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 74.7,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 39.9,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 33.4,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 38.7,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 28.0,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 560721,
@@ -6783,318 +5887,10 @@
       "away_team": "AFC Bournemouth",
       "kickoff_utc": "2026-12-30 19:30:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 39.2,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 22.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 37.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 62.1,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 60.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 77.1,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 65.7,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 34.3,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 3.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 96.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 18.7,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 81.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 19.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 80.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 15.5,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 84.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 50.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 50.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 51.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 49.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 35.4,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 64.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 76.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 23.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 77.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 22.9,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 57.5,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 42.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 91.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 9.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 91.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 8.5,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 8,
-          "effective_matches": 5.344792,
-          "weighted_goals_for_per_match": 1.488541,
-          "weighted_goals_against_per_match": 2.049897,
-          "shrunk_attack_rate": 1.514999,
-          "shrunk_defence_rate": 1.578872
-        },
-        "away_team": {
-          "away_matches": 8,
-          "effective_matches": 5.291682,
-          "weighted_goals_for_per_match": 1.402119,
-          "weighted_goals_against_per_match": 1.948595,
-          "shrunk_attack_rate": 1.319097,
-          "shrunk_defence_rate": 1.698261
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.678675,
-          "away": 1.647458
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.68,
-      "away_expected_goals": 1.65,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 8,
-        "away_away_matches": 8,
-        "home_effective_matches": 5.34,
-        "away_effective_matches": 5.29,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 8,
-            "effective_matches": 5.344792,
-            "weighted_goals_for_per_match": 0.45325,
-            "weighted_goals_against_per_match": 0.615647,
-            "shrunk_attack_rate": 0.617416,
-            "shrunk_defence_rate": 0.57308
-          },
-          "away_team": {
-            "away_matches": 8,
-            "effective_matches": 5.291682,
-            "weighted_goals_for_per_match": 0.905119,
-            "weighted_goals_against_per_match": 0.788221,
-            "shrunk_attack_rate": 0.661535,
-            "shrunk_defence_rate": 0.72043
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.644145,
-            "away": 0.684169
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.64,
-        "away_expected_goals": 0.68,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 73.5,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 38.3,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 29.0,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 39.5,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 31.5,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 560712,
@@ -7105,318 +5901,24 @@
       "away_team": "Arsenal FC",
       "kickoff_utc": "2026-12-30 19:30:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 25.9,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 25.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 48.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 51.7,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 74.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 74.2,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 50.3,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 49.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 7.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 92.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 35.5,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 64.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 22.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 78.0,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 27.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 72.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 72.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 27.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 55.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 44.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 53.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 46.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 91.3,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 8.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 80.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 19.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 74.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 25.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 97.9,
-          "qualifies": true
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 2.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 93.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 6.7,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 8,
-          "effective_matches": 5.170379,
-          "weighted_goals_for_per_match": 0.792656,
-          "weighted_goals_against_per_match": 2.091565,
-          "shrunk_attack_rate": 1.242161,
-          "shrunk_defence_rate": 1.588992
-        },
-        "away_team": {
-          "away_matches": 9,
-          "effective_matches": 5.926886,
-          "weighted_goals_for_per_match": 1.1228,
-          "weighted_goals_against_per_match": 0.935104,
-          "shrunk_attack_rate": 1.204013,
-          "shrunk_defence_rate": 1.278366
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.036055,
-          "away": 1.513365
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.04,
-      "away_expected_goals": 1.51,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 8,
-        "away_away_matches": 9,
-        "home_effective_matches": 5.17,
-        "away_effective_matches": 5.93,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 8,
-            "effective_matches": 5.170379,
-            "weighted_goals_for_per_match": 0.498947,
-            "weighted_goals_against_per_match": 0.912641,
-            "shrunk_attack_rate": 0.632844,
-            "shrunk_defence_rate": 0.662079
-          },
-          "away_team": {
-            "away_matches": 9,
-            "effective_matches": 5.926886,
-            "weighted_goals_for_per_match": 0.373514,
-            "weighted_goals_against_per_match": 0.298151,
-            "shrunk_attack_rate": 0.494409,
-            "shrunk_defence_rate": 0.560808
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.513954,
-            "away": 0.590734
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.51,
-        "away_expected_goals": 0.59,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 66.9,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 30.3,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 25.5,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 44.0,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 30.5,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
+    },
+    {
+      "id": 560712,
+      "day": "day_after_tomorrow",
+      "competition": "Premier League",
+      "country": "England",
+      "home_team": "Fulham FC",
+      "away_team": "Arsenal FC",
+      "kickoff_utc": "2026-12-30 19:30:00",
+      "status": "TIMED",
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 567400,
@@ -7579,6 +6081,111 @@
           "qualifies": false
         },
         {
+          "market": "Over 0.5 goals",
+          "probability": 92.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 0.5 goals",
+          "probability": 35.5,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 0.5 goals",
+          "probability": 64.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 0.5 goals",
+          "probability": 22.0,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 0.5 goals",
+          "probability": 78.0,
+          "qualifies": false
+        },
+        {
+          "market": "Under 1.5 goals",
+          "probability": 27.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 72.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 1.5 goals",
+          "probability": 72.2,
+          "qualifies": false
+        },
+        {
+          "market": "Home over 1.5 goals",
+          "probability": 27.8,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 1.5 goals",
+          "probability": 55.3,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 1.5 goals",
+          "probability": 44.7,
+          "qualifies": false
+        },
+        {
+          "market": "Under 2.5 goals",
+          "probability": 53.1,
+          "qualifies": false
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 46.9,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 2.5 goals",
+          "probability": 91.3,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 2.5 goals",
+          "probability": 8.7,
+          "qualifies": false
+        },
+        {
+          "market": "Away under 2.5 goals",
+          "probability": 80.5,
+          "qualifies": false
+        },
+        {
+          "market": "Away over 2.5 goals",
+          "probability": 19.5,
+          "qualifies": false
+        },
+        {
+          "market": "Under 3.5 goals",
+          "probability": 74.7,
+          "qualifies": false
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 25.3,
+          "qualifies": false
+        },
+        {
+          "market": "Home under 3.5 goals",
+          "probability": 97.9,
+          "qualifies": true
+        },
+        {
+          "market": "Home over 3.5 goals",
+          "probability": 2.1,
+          "qualifies": false
+        },
+        {
           "market": "Away under 3.5 goals",
           "probability": 95.4,
           "qualifies": false
@@ -7596,22 +6203,22 @@
         "schema_version": "goalscope-features-v1",
         "feature_family": "full_time_goals",
         "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:18:56+00:00",
+        "as_of_utc": "2026-12-28T20:19:43+00:00",
         "league_baseline": {
           "home_goals_per_match": 1.439342,
           "away_goals_per_match": 1.427082
         },
         "home_team": {
           "home_matches": 7,
-          "effective_matches": 3.929119,
+          "effective_matches": 3.929102,
           "weighted_goals_for_per_match": 0.807722,
           "weighted_goals_against_per_match": 0.977205,
-          "shrunk_attack_rate": 1.231304,
-          "shrunk_defence_rate": 1.278905
+          "shrunk_attack_rate": 1.231305,
+          "shrunk_defence_rate": 1.278906
         },
         "away_team": {
           "away_matches": 7,
-          "effective_matches": 4.033558,
+          "effective_matches": 4.033541,
           "weighted_goals_for_per_match": 1.57995,
           "weighted_goals_against_per_match": 1.489281,
           "shrunk_attack_rate": 1.478322,
@@ -7620,7 +6227,7 @@
         "shrinkage_prior_matches": 8.0,
         "recency_half_life_days": 90.0,
         "expected_goals": {
-          "home": 1.245624,
+          "home": 1.245625,
           "away": 1.324825
         },
         "league_market_rates": {
@@ -7674,14 +6281,14 @@
           "schema_version": "goalscope-features-v1",
           "feature_family": "first_half_goals",
           "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:18:56+00:00",
+          "as_of_utc": "2026-12-28T20:19:43+00:00",
           "league_baseline": {
             "home_goals_per_match": 0.562985,
             "away_goals_per_match": 0.584978
           },
           "home_team": {
             "home_matches": 7,
-            "effective_matches": 3.929119,
+            "effective_matches": 3.929102,
             "weighted_goals_for_per_match": 0.224656,
             "weighted_goals_against_per_match": 0.645125,
             "shrunk_attack_rate": 0.479532,
@@ -7689,7 +6296,7 @@
           },
           "away_team": {
             "away_matches": 7,
-            "effective_matches": 4.033558,
+            "effective_matches": 4.033541,
             "weighted_goals_for_per_match": 0.65923,
             "weighted_goals_against_per_match": 0.838077,
             "shrunk_attack_rate": 0.603657,
@@ -7749,318 +6356,10 @@
       "away_team": "Chelsea FC",
       "kickoff_utc": "2026-12-30 20:15:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 32.6,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 24.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 43.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 56.6,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 67.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 76.0,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 60.4,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 39.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 4.9,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 95.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 25.0,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 75.0,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 19.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 80.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 19.6,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 80.4,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 59.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 40.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 51.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 48.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 41.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 58.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 83.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 16.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 77.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 22.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 64.2,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 35.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 94.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 5.2,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 91.6,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 8.4,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 8,
-          "effective_matches": 5.266587,
-          "weighted_goals_for_per_match": 0.891888,
-          "weighted_goals_against_per_match": 1.506273,
-          "shrunk_attack_rate": 1.278295,
-          "shrunk_defence_rate": 1.360287
-        },
-        "away_team": {
-          "away_matches": 8,
-          "effective_matches": 5.168999,
-          "weighted_goals_for_per_match": 1.914442,
-          "weighted_goals_against_per_match": 1.867518,
-          "shrunk_attack_rate": 1.519417,
-          "shrunk_defence_rate": 1.664105
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.387911,
-          "away": 1.634926
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.39,
-      "away_expected_goals": 1.63,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 8,
-        "away_away_matches": 8,
-        "home_effective_matches": 5.27,
-        "away_effective_matches": 5.17,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 8,
-            "effective_matches": 5.266587,
-            "weighted_goals_for_per_match": 0.33544,
-            "weighted_goals_against_per_match": 1.274222,
-            "shrunk_attack_rate": 0.582226,
-            "shrunk_defence_rate": 0.773763
-          },
-          "away_team": {
-            "away_matches": 8,
-            "effective_matches": 5.168999,
-            "weighted_goals_for_per_match": 0.589922,
-            "weighted_goals_against_per_match": 0.437899,
-            "shrunk_attack_rate": 0.564899,
-            "shrunk_defence_rate": 0.614475
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.518095,
-            "away": 0.788814
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.52,
-        "away_expected_goals": 0.79,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 72.9,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 37.6,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 22.0,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 39.3,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 38.7,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     },
     {
       "id": 560714,
@@ -8071,321 +6370,15 @@
       "away_team": "Liverpool FC",
       "kickoff_utc": "2026-12-30 20:15:00",
       "status": "TIMED",
-      "selections": [
-        {
-          "market": "Home win",
-          "probability": 41.2,
-          "qualifies": false
-        },
-        {
-          "market": "Draw",
-          "probability": 25.8,
-          "qualifies": false
-        },
-        {
-          "market": "Away win",
-          "probability": 33.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home or draw",
-          "probability": 66.9,
-          "qualifies": false
-        },
-        {
-          "market": "Draw or away",
-          "probability": 58.8,
-          "qualifies": false
-        },
-        {
-          "market": "Home or away",
-          "probability": 74.2,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams to score",
-          "probability": 54.4,
-          "qualifies": false
-        },
-        {
-          "market": "Both teams not to score",
-          "probability": 45.6,
-          "qualifies": false
-        },
-        {
-          "market": "Under 0.5 goals",
-          "probability": 6.8,
-          "qualifies": false
-        },
-        {
-          "market": "Over 0.5 goals",
-          "probability": 93.2,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 0.5 goals",
-          "probability": 23.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 0.5 goals",
-          "probability": 76.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 0.5 goals",
-          "probability": 28.5,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 0.5 goals",
-          "probability": 71.5,
-          "qualifies": false
-        },
-        {
-          "market": "Under 1.5 goals",
-          "probability": 25.1,
-          "qualifies": false
-        },
-        {
-          "market": "Over 1.5 goals",
-          "probability": 74.9,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 1.5 goals",
-          "probability": 58.1,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 1.5 goals",
-          "probability": 41.9,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 1.5 goals",
-          "probability": 64.3,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 1.5 goals",
-          "probability": 35.7,
-          "qualifies": false
-        },
-        {
-          "market": "Under 2.5 goals",
-          "probability": 49.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 2.5 goals",
-          "probability": 50.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 2.5 goals",
-          "probability": 82.6,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 2.5 goals",
-          "probability": 17.4,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 2.5 goals",
-          "probability": 86.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 2.5 goals",
-          "probability": 13.3,
-          "qualifies": false
-        },
-        {
-          "market": "Under 3.5 goals",
-          "probability": 71.7,
-          "qualifies": false
-        },
-        {
-          "market": "Over 3.5 goals",
-          "probability": 28.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home under 3.5 goals",
-          "probability": 94.3,
-          "qualifies": false
-        },
-        {
-          "market": "Home over 3.5 goals",
-          "probability": 5.7,
-          "qualifies": false
-        },
-        {
-          "market": "Away under 3.5 goals",
-          "probability": 96.1,
-          "qualifies": false
-        },
-        {
-          "market": "Away over 3.5 goals",
-          "probability": 3.9,
-          "qualifies": false
-        }
-      ],
-      "model_status": "experimental_estimate",
-      "model": "poisson-scoreline-v0.4.1-recency-experimental",
-      "experimental": true,
-      "feature_snapshot": {
-        "schema_version": "goalscope-features-v1",
-        "feature_family": "full_time_goals",
-        "provider": "football-data.org",
-        "as_of_utc": "2026-12-28T20:19:11+00:00",
-        "league_baseline": {
-          "home_goals_per_match": 1.532675,
-          "away_goals_per_match": 1.264181
-        },
-        "home_team": {
-          "home_matches": 9,
-          "effective_matches": 6.012484,
-          "weighted_goals_for_per_match": 1.577178,
-          "weighted_goals_against_per_match": 1.153068,
-          "shrunk_attack_rate": 1.55177,
-          "shrunk_defence_rate": 1.216504
-        },
-        "away_team": {
-          "away_matches": 8,
-          "effective_matches": 5.122414,
-          "weighted_goals_for_per_match": 1.367668,
-          "weighted_goals_against_per_match": 1.228192,
-          "shrunk_attack_rate": 1.304578,
-          "shrunk_defence_rate": 1.413818
-        },
-        "shrinkage_prior_matches": 8.0,
-        "recency_half_life_days": 90.0,
-        "expected_goals": {
-          "home": 1.431433,
-          "away": 1.255378
-        },
-        "league_market_rates": {
-          "Home win": 0.424419,
-          "Draw": 0.296512,
-          "Away win": 0.284884,
-          "Home or draw": 0.715116,
-          "Draw or away": 0.575581,
-          "Home or away": 0.703488,
-          "Both teams to score": 0.517442,
-          "Both teams not to score": 0.482558,
-          "Over 0.5 goals": 0.930233,
-          "Under 0.5 goals": 0.069767,
-          "Home over 0.5 goals": 0.738372,
-          "Home under 0.5 goals": 0.261628,
-          "Away over 0.5 goals": 0.709302,
-          "Away under 0.5 goals": 0.290698,
-          "Over 1.5 goals": 0.802326,
-          "Under 1.5 goals": 0.197674,
-          "Home over 1.5 goals": 0.511628,
-          "Home under 1.5 goals": 0.488372,
-          "Away over 1.5 goals": 0.348837,
-          "Away under 1.5 goals": 0.651163,
-          "Over 2.5 goals": 0.505814,
-          "Under 2.5 goals": 0.494186,
-          "Home over 2.5 goals": 0.19186,
-          "Home under 2.5 goals": 0.80814,
-          "Away over 2.5 goals": 0.133721,
-          "Away under 2.5 goals": 0.866279,
-          "Over 3.5 goals": 0.319767,
-          "Under 3.5 goals": 0.680233,
-          "Home over 3.5 goals": 0.081395,
-          "Home under 3.5 goals": 0.918605,
-          "Away over 3.5 goals": 0.052326,
-          "Away under 3.5 goals": 0.947674
-        }
-      },
-      "home_expected_goals": 1.43,
-      "away_expected_goals": 1.26,
-      "threshold": 80.0,
-      "sample": {
-        "home_home_matches": 9,
-        "away_away_matches": 8,
-        "home_effective_matches": 6.01,
-        "away_effective_matches": 5.12,
-        "recency_half_life_days": 90.0
-      },
-      "first_half": {
-        "model": "poisson-firsthalf-v0.1-experimental",
-        "feature_snapshot": {
-          "schema_version": "goalscope-features-v1",
-          "feature_family": "first_half_goals",
-          "provider": "football-data.org",
-          "as_of_utc": "2026-12-28T20:19:11+00:00",
-          "league_baseline": {
-            "home_goals_per_match": 0.690536,
-            "away_goals_per_match": 0.55412
-          },
-          "home_team": {
-            "home_matches": 9,
-            "effective_matches": 6.012484,
-            "weighted_goals_for_per_match": 0.623988,
-            "weighted_goals_against_per_match": 0.643715,
-            "shrunk_attack_rate": 0.668322,
-            "shrunk_defence_rate": 0.584027
-          },
-          "away_team": {
-            "away_matches": 8,
-            "effective_matches": 5.122414,
-            "weighted_goals_for_per_match": 0.64131,
-            "weighted_goals_against_per_match": 0.504039,
-            "shrunk_attack_rate": 0.580205,
-            "shrunk_defence_rate": 0.634742
-          },
-          "shrinkage_prior_matches": 12.0,
-          "recency_half_life_days": 90.0,
-          "expected_goals": {
-            "home": 0.614324,
-            "away": 0.611518
-          },
-          "league_market_rates": {
-            "1H Over 0.5 goals": 0.72093,
-            "1H Over 1.5 goals": 0.354651,
-            "1H Home win": 0.354651,
-            "1H Draw": 0.383721,
-            "1H Away win": 0.267442
-          }
-        },
-        "home_expected_goals": 0.61,
-        "away_expected_goals": 0.61,
-        "selections": [
-          {
-            "market": "1H Over 0.5 goals",
-            "probability": 70.6,
-            "qualifies": false
-          },
-          {
-            "market": "1H Over 1.5 goals",
-            "probability": 34.7,
-            "qualifies": false
-          },
-          {
-            "market": "1H Home win",
-            "probability": 29.4,
-            "qualifies": false
-          },
-          {
-            "market": "1H Draw",
-            "probability": 41.5,
-            "qualifies": false
-          },
-          {
-            "market": "1H Away win",
-            "probability": 29.2,
-            "qualifies": false
-          }
-        ]
-      }
+      "selections": [],
+      "model_status": "withheld",
+      "model_note": "No usable league standings",
+      "first_half_note": "No half-time score history"
     }
   ],
-  "provider_errors": [],
+  "provider_errors": [
+    "PL: football-data.org HTTP 500: {\"message\":\"This is my fault. Feel free to file a complain to daniel@football-data.org\",\"error\":500}"
+  ],
   "note": "Experimental Poisson estimates from finished current-season match scores in the free football-data.org coverage. Scores may be delayed. Estimates are not calibrated or guaranteed.",
   "history_records_added": 0
 }
