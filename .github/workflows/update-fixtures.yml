@@ -36,6 +36,8 @@ jobs:
         run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/backtest_goals.py
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Validate browser JavaScript
+        run: node --check assets/app.js && node --check sw.js
       - name: Test service worker
         run: node --test tests/sw.test.js
       - name: Fetch fixtures for today and the next two days
