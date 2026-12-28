@@ -664,12 +664,39 @@ function renderResearchCentre() {
       '</div><p class="detail-note">Recency half-life: ' + (snapshot.recency_half_life_days ?? '—') +
       ' days · shrinkage prior: ' + (snapshot.shrinkage_prior_matches ?? '—') + ' matches.</p></section>';
   };
-  host.innerHTML = rows.map(item => '<article class="research-fixture-card"><div class="fixture-league">' +
-    escapeHtml(item.competition || 'Competition unavailable') + '</div><h3>' +
-    escapeHtml(item.home_team || 'Home') + ' <span>vs</span> ' + escapeHtml(item.away_team || 'Away') +
-    '</h3><div class="research-model-grid">' +
-    panel('Full-time goals model', item.feature_snapshot) +
-    panel('First-half goals model', item.first_half?.feature_snapshot) +
-    '</div></article>').join('');
+  const teamMark = (name, logo, side) => {
+    const safeLogo = typeof logo === 'string' && /^https:\/\//i.test(logo) ? logo : '';
+    const initials = String(name || side).trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || side;
+    return safeLogo
+      ? '<span class="research-team-mark"><img src="' + escapeHtml(safeLogo) + '" alt="" loading="lazy"></span>'
+      : '<span class="research-team-mark research-team-initials" aria-hidden="true">' + escapeHtml(initials) + '</span>';
+  };
+  host.innerHTML = rows.map(item => {
+    const kickoff = new Date(String(item.kickoff_utc || '').replace(' ', 'T') + 'Z');
+    const kickoffLabel = Number.isFinite(kickoff.getTime())
+      ? new Intl.DateTimeFormat('en-GH', { timeZone: 'Africa/Accra', dateStyle: 'medium', timeStyle: 'short' }).format(kickoff) + ' GMT'
+      : 'Kickoff pending';
+    const fullSnapshot = item.feature_snapshot;
+    const halfSnapshot = item.first_half?.feature_snapshot;
+    const homeXg = fullSnapshot?.expected_goals?.home ?? item.home_expected_goals;
+    const awayXg = fullSnapshot?.expected_goals?.away ?? item.away_expected_goals;
+    const coverage = (fullSnapshot ? 'Full-time ready' : 'Full-time missing') + ' · ' + (halfSnapshot ? '1H ready' : '1H missing');
+    const homeLogo = item.home_team_logo || item.home_crest || item.home_team_crest;
+    const awayLogo = item.away_team_logo || item.away_crest || item.away_team_crest;
+    return '<article class="research-fixture-card research-fixture-accordion"><details class="research-fixture-details">' +
+      '<summary><div class="research-fixture-summary-top"><span class="fixture-league">' +
+      escapeHtml(item.competition || 'Competition unavailable') + (item.country ? ' · ' + escapeHtml(item.country) : '') +
+      '</span><span class="research-fixture-kickoff">' + escapeHtml(kickoffLabel) + '</span></div>' +
+      '<div class="research-matchup">' + teamMark(item.home_team, homeLogo, 'H') +
+      '<strong>' + escapeHtml(item.home_team || 'Home') + '</strong><span class="research-vs">vs</span>' +
+      '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, awayLogo, 'A') + '</div>' +
+      '<div class="research-fixture-summary-bottom"><span>Expected goals <strong>' + fmt(homeXg) + ' – ' + fmt(awayXg) +
+      '</strong></span><span>' + escapeHtml(coverage) + '</span></div>' +
+      '<span class="research-expand-hint">Tap to view model details</span></summary>' +
+      '<div class="research-fixture-expanded"><div class="research-model-grid">' +
+      panel('Full-time goals model', fullSnapshot) +
+      panel('First-half goals model', halfSnapshot) +
+      '</div></div></details></article>';
+  }).join('');
 }
 
