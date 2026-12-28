@@ -50,6 +50,28 @@ class ParserTests(unittest.TestCase):
         model = uf.football_data_league_model_from_matches({"matches": matches}, as_of=now)
         self.assertEqual(model["home_avg"], 1)
 
+    def test_excludes_finished_results_without_reliable_timestamps(self):
+        now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        matches = [
+            finished({"fullTime": {"home": 1, "away": 0}}, 1, 2, "2026-12-27T12:00:00Z"),
+            finished({"fullTime": {"home": 9, "away": 0}}, 1, 3),
+            finished({"fullTime": {"home": 8, "away": 0}}, 1, 4, "not-a-date"),
+        ]
+        model = uf.football_data_league_model_from_matches({"matches": matches}, as_of=now)
+        self.assertEqual(model["home_avg"], 1)
+        self.assertEqual(model["teams"][1]["home_played"], 1)
+
+    def test_first_half_features_also_exclude_undated_results(self):
+        now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        matches = [
+            finished({"halfTime": {"home": 1, "away": 0}}, 1, 2, "2026-12-27T12:00:00Z"),
+            finished({"halfTime": {"home": 4, "away": 0}}, 1, 3),
+        ]
+        model = uf.football_data_league_model_from_matches(
+            {"matches": matches}, as_of=now, period="half")
+        self.assertEqual(model["home_avg"], 1)
+        self.assertEqual(model["teams"][1]["home_played"], 1)
+
 
 class PipelineTests(unittest.TestCase):
     def test_writes_valid_files_and_records_once(self):
