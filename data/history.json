@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-28T01:47:41+00:00",
-  "record_count": 42,
+  "generated_at": "2026-12-28T02:03:59+00:00",
+  "record_count": 53,
   "settled_count": 0,
-  "pending_count": 21,
+  "pending_count": 32,
   "void_count": 0,
   "records": [
     {
@@ -870,6 +870,54 @@
       ]
     },
     {
+      "fixture_id": 562041,
+      "kickoff_utc": "2026-12-29 20:15:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Southampton FC",
+      "away_team": "West Ham United FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.72,
+      "away_expected_goals": 1.26,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.9,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 79.7,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 57.1,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 34.7,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 58.7,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
       "fixture_id": 560720,
       "kickoff_utc": "2026-12-29 20:15:00",
       "recorded_at": "2026-12-27T02:36:20+00:00",
@@ -966,6 +1014,54 @@
       ]
     },
     {
+      "fixture_id": 562045,
+      "kickoff_utc": "2026-12-29 20:00:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Birmingham City FC",
+      "away_team": "Cardiff City FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 2.0,
+      "away_expected_goals": 1.42,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 96.7,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 85.6,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 66.4,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 44.6,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 65.6,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
       "fixture_id": 562048,
       "kickoff_utc": "2026-12-29 19:45:00",
       "recorded_at": "2026-12-27T02:36:20+00:00",
@@ -1056,6 +1152,390 @@
         {
           "market": "Both teams to score",
           "probability": 40.9,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562047,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Bristol City FC",
+      "away_team": "Stoke City FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.23,
+      "away_expected_goals": 1.8,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.2,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 80.6,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 58.4,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 36.0,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 59.1,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562046,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Middlesbrough FC",
+      "away_team": "Bolton Wanderers FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.86,
+      "away_expected_goals": 1.31,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 95.8,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 82.4,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 61.2,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 38.9,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 61.5,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562043,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Burnley FC",
+      "away_team": "Lincoln City FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.56,
+      "away_expected_goals": 1.28,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.1,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 77.4,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 53.8,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 31.5,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 56.9,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562042,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Norwich City FC",
+      "away_team": "Charlton Athletic FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.84,
+      "away_expected_goals": 1.01,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.2,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 77.7,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 54.3,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 31.9,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 53.5,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562040,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Watford FC",
+      "away_team": "Wolverhampton Wanderers FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.25,
+      "away_expected_goals": 1.25,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 91.8,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 71.3,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 45.7,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 24.3,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 51.0,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562039,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Swansea City AFC",
+      "away_team": "Queens Park Rangers FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.56,
+      "away_expected_goals": 0.92,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 91.7,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 71.0,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 45.2,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 23.9,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 47.6,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562038,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Derby County FC",
+      "away_team": "Sheffield United FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.37,
+      "away_expected_goals": 1.31,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 93.1,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 74.7,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 50.0,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 28.1,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 54.4,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562037,
+      "kickoff_utc": "2026-12-29 19:45:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "West Bromwich Albion FC",
+      "away_team": "Preston North End FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.61,
+      "away_expected_goals": 0.95,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 92.3,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 72.5,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 47.1,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 25.5,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 49.1,
           "qualifies": false,
           "result": null
         }
@@ -1344,6 +1824,54 @@
         {
           "market": "Both teams to score",
           "probability": 56.2,
+          "qualifies": false,
+          "result": null
+        }
+      ]
+    },
+    {
+      "fixture_id": 562044,
+      "kickoff_utc": "2026-12-29 18:00:00",
+      "recorded_at": "2026-12-28T02:03:56+00:00",
+      "competition": "Championship",
+      "home_team": "Wrexham AFC",
+      "away_team": "Blackburn Rovers FC",
+      "model_version": "poisson-home-away-v0.3-recency-experimental-football-data",
+      "experimental": true,
+      "home_expected_goals": 1.84,
+      "away_expected_goals": 1.06,
+      "settlement_status": "pending",
+      "settlement_reason": null,
+      "home_goals": null,
+      "away_goals": null,
+      "selections": [
+        {
+          "market": "Over 0.5 goals",
+          "probability": 94.5,
+          "qualifies": true,
+          "result": null
+        },
+        {
+          "market": "Over 1.5 goals",
+          "probability": 78.5,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 2.5 goals",
+          "probability": 55.4,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Over 3.5 goals",
+          "probability": 33.0,
+          "qualifies": false,
+          "result": null
+        },
+        {
+          "market": "Both teams to score",
+          "probability": 55.0,
           "qualifies": false,
           "result": null
         }
