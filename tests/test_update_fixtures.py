@@ -24,12 +24,12 @@ def finished(score, home_id=1, away_id=2, utc_date=None):
 class ParserTests(unittest.TestCase):
     def test_reads_v4_score_keys(self):
         model = uf.football_data_league_model_from_matches(
-            {"matches": [finished({"fullTime": {"home": 3, "away": 1}})]})
+            {"matches": [finished({"fullTime": {"home": 3, "away": 1}}, utc_date="2026-12-27T12:00:00Z")]})
         self.assertEqual((model["home_avg"], model["away_avg"]), (3, 1))
 
     def test_prefers_90_minute_score(self):
         score = {"fullTime": {"home": 7, "away": 6}, "regularTime": {"home": 1, "away": 1}}
-        model = uf.football_data_league_model_from_matches({"matches": [finished(score)]})
+        model = uf.football_data_league_model_from_matches({"matches": [finished(score, utc_date="2026-12-27T12:00:00Z")]})
         self.assertEqual((model["home_avg"], model["away_avg"]), (1, 1))
 
     def test_recency_weights_recent_results_more_heavily(self):
@@ -76,16 +76,17 @@ class ParserTests(unittest.TestCase):
 class PipelineTests(unittest.TestCase):
     def test_writes_valid_files_and_records_once(self):
         kickoff = (datetime.now(timezone.utc) + timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        recent = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         upcoming = {"matches": [{
             "id": 99, "status": "TIMED", "utcDate": kickoff,
             "competition": {"code": "PL", "type": "LEAGUE", "name": "PL"},
             "season": {"startDate": "2026-08-01"},
             "homeTeam": {"id": 1}, "awayTeam": {"id": 2}}]}
         history_payload = {"matches": [
-            finished({"fullTime": {"home": 2, "away": 1}}, home_id=1, away_id=10+i)
+            finished({"fullTime": {"home": 2, "away": 1}}, home_id=1, away_id=10+i, utc_date=recent)
             for i in range(6)
         ] + [
-            finished({"fullTime": {"home": 1, "away": 2}}, home_id=20+i, away_id=2)
+            finished({"fullTime": {"home": 1, "away": 2}}, home_id=20+i, away_id=2, utc_date=recent)
             for i in range(6)
         ]}
         def fake_get(token, path, params=None):
