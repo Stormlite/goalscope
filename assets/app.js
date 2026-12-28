@@ -65,7 +65,7 @@ function renderFeed() {
         '</div></section>' : '';
     const outcomes = fullTimeSelections.filter(s => ['Home win','Draw','Away win','Home or draw','Draw or away','Home or away'].includes(s.market));
     const goalMarkets = fullTimeSelections.filter(s => /^(Over|Under) /.test(s.market));
-    const teamTotals = fullTimeSelections.filter(s => /^(Home|Away) /.test(s.market));
+    const teamTotals = fullTimeSelections.filter(s => /^(Home|Away) (under|over) /.test(s.market));
     const sample = item.sample || {};
     const sampleDetails = '<section class="detail-market-group"><h5>Model inputs</h5><div class="detail-stat-grid">' +
       '<div><span>Home expected goals</span><strong>' + (item.home_expected_goals == null ? '—' : Number(item.home_expected_goals).toFixed(2)) + '</strong></div>' +
