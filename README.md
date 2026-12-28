@@ -75,3 +75,10 @@ A reconciliation failure no longer blocks publication of a successfully refreshe
 The chronological backtest now compares each model estimate against a Laplace-smoothed league market-frequency baseline calculated strictly from earlier matches and scored on the same fixtures. Lower Brier and log-loss values are better. The baseline is a diagnostic comparator, not a deployable prediction model, and small samples remain inconclusive. Over 0.5 estimates remain archived and evaluated but are not designated as qualifying picks, because that market's near-universal threshold pass does not provide a useful selection filter.
 
 The service worker now requests the network first for pages and assets, then updates the offline cache. It registers cache writes within the fetch event lifetime and falls back to cached content only when the network is unavailable. A Node test covers update delivery and offline fallback.
+
+
+## Expanded scoreline markets (v0.4)
+
+The current Poisson scoreline distribution now publishes experimental probabilities for 1X2, double chance, total goals Over/Under 0.5–3.5, BTTS Yes/No, and home/away team totals Over/Under 0.5–3.5. These are mathematically derived from the same joint home/away goal distribution; they are not independent data-driven models. The chronological backtest and result-settlement outcome map cover the expanded markets, so each can be evaluated against its own earlier-match league-frequency baseline and later settled results.
+
+Markets that need separate event data are deliberately not generated: first-half goals require verified half-time score history; corners and cards require reliable event-statistics coverage. They remain withheld until a suitable no-cost provider is verified. No full-time score is used to invent a first-half, corner or card estimate.
