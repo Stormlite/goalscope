@@ -204,8 +204,11 @@ def estimate_fixture(fixture, league_models):
     home_lambda = max(0.15, min(3.8, home_attack * away_defence / h_avg))
     away_lambda = max(0.15, min(3.8, away_attack * home_defence / a_avg))
     markets = model_markets(home_lambda, away_lambda)
+    base_rates = model.get("base_rates", {})
     selections = [
-        {"market": name, "probability": round(prob, 1), "qualifies": is_pick(name, prob, model.get("base_rates", {}))}
+        {"market": name, "probability": round(prob, 1),
+         "baseline_probability": round(base_rates[name] * 100, 1) if name in base_rates else None,
+         "qualifies": is_pick(name, prob, base_rates)}
         for name, prob in markets.items()
     ]
     feature_snapshot = {
@@ -297,6 +300,7 @@ def estimate_first_half(fixture, half_models):
         "home_expected_goals": round(home_lambda, 2),
         "away_expected_goals": round(away_lambda, 2),
         "selections": [{"market": name, "probability": round(p * 100, 1),
+                        "baseline_probability": round(rates[name] * 100, 1) if name in rates else None,
                         "qualifies": is_pick(name, p * 100, rates)} for name, p in markets.items()],
     }, None
 

@@ -76,6 +76,7 @@ jobs:
           python -m json.tool data/analytics.json > /dev/null
           python -m json.tool data/history.json > /dev/null
           python -c "import json; [json.loads(l) for l in open('data/model-evaluation.jsonl', encoding='utf-8') if l.strip()]"
+          python -c "import json; rows=[json.loads(l) for l in open('data/model-evaluation.jsonl', encoding='utf-8') if l.strip()]; assert all(r.get('baseline_probability') is None or 0 <= r['baseline_probability'] <= 1 for r in rows)"
           python -m json.tool data/backtest.json > /dev/null
       - name: Commit updated fixture feed
         run: |

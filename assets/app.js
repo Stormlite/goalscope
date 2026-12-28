@@ -282,12 +282,12 @@ async function loadLiveScoreboard() {
     });
     const fmt = value => Number.isFinite(value) ? value.toFixed(3) : '—';
     const pct = value => Number.isFinite(value) ? value.toFixed(1) + '%' : '—';
-    const metrics = list => {
+    const metrics = (list, probabilityKey = 'predicted_probability') => {
       const n = list.length;
       if (!n) return { n: 0, accuracy: null, brier: null, logLoss: null };
       let correct = 0, brier = 0, logLoss = 0;
       list.forEach(row => {
-        const p = Math.max(1e-15, Math.min(1 - 1e-15, Number(row.predicted_probability)));
+        const p = Math.max(1e-15, Math.min(1 - 1e-15, Number(row[probabilityKey])));
         const y = row.actual_outcome ? 1 : 0;
         if ((p >= 0.5) === Boolean(y)) correct++;
         brier += (p - y) ** 2;
@@ -305,6 +305,11 @@ async function loadLiveScoreboard() {
       const markets = [...marketGroups.entries()].sort((a,b) => a[0].localeCompare(b[0])).map(([market, group]) => {
         const all = metrics(group);
         const picks = metrics(group.filter(row => row.qualifies === true));
+        const baselineRows = group.filter(row => row.baseline_probability !== null &&
+          row.baseline_probability !== undefined && Number.isFinite(Number(row.baseline_probability)) &&
+          Number(row.baseline_probability) >= 0 && Number(row.baseline_probability) <= 1);
+        const baseline = metrics(baselineRows, 'baseline_probability');
+        const matchedModel = metrics(baselineRows);
         const competitions = new Map();
         group.forEach(row => {
           const name = row.competition || 'Competition unavailable';
@@ -324,6 +329,15 @@ async function loadLiveScoreboard() {
           '<span>Log loss <strong>' + fmt(all.logLoss) + '</strong></span>' +
           '<span>Qualifying picks <strong>' + picks.n + '</strong></span>' +
           '<span>Pick accuracy <strong>' + pct(picks.accuracy) + '</strong></span></div>' +
+          '<div class="scoreboard-baseline"><strong>Same-fixture league baseline</strong>' +
+          (baseline.n ? '<p>Matched estimates: ' + baseline.n + ' / ' + all.n +
+            ' · Accuracy ' + pct(baseline.accuracy) + ' · Brier ' + fmt(baseline.brier) +
+            ' · Log loss ' + fmt(baseline.logLoss) + '</p>' +
+            '<p>Model minus baseline: Brier ' + (matchedModel.brier - baseline.brier).toFixed(3) +
+            ' · Log loss ' + (matchedModel.logLoss - baseline.logLoss).toFixed(3) +
+            ' (negative favours the model). Comparisons use the matched subset only.</p>' :
+            '<p>Not available yet for this market. New predictions will carry a league-rate probability when the provider supplies the underlying match history.</p>') +
+          '</div>' +
           '<div class="scoreboard-progress"><div><span>Evidence progress</span><strong>' + all.n + ' / 300 unique fixtures</strong></div>' +
           '<div class="scoreboard-track"><span style="width:' + progress.toFixed(1) + '%"></span></div>' +
           '<small>Milestones: 50 · 100 · 200 · 300. The 300-fixture checkpoint is a minimum evidence gate, not proof of an edge.</small></div>' +
@@ -345,8 +359,8 @@ async function loadLiveScoreboard() {
       metricCard('Model versions', models.size) + '</div>' +
       '<p class="scoreboard-note">Metrics below are recalculated from the permanent settled-market archive. A fixture can contribute several market estimates, so market rows are not independent fixtures. Over/Under complements and correlated markets must not be added together as separate wins.</p>' +
       (modelBlocks || '<div class="notice">No settled market estimates are available yet.</div>') +
-      '<div class="scoreboard-baseline"><strong>Baseline comparison: not yet available on this live sample.</strong>' +
-      '<p>The settled archive stores model probabilities and outcomes, but not the league-baseline probability for each exact fixture and market. The walk-forward backtest below reports a separate historical baseline comparison; it must not be presented as a same-fixture live comparison. We will add this only when the per-fixture baseline predictions are archived.</p></div>';
+      '<div class="scoreboard-baseline"><strong>How to read the live comparison</strong>' +
+      '<p>Baseline scores are calculated only for settled market rows that contain a stored pre-match league-rate probability. Older archive rows and provider paths without historical match outcomes remain excluded. Negative model-minus-baseline Brier or log-loss differences favour the model. This is descriptive evidence, not proof of a betting edge.</p></div>';
   } catch (error) {
     host.innerHTML = '<div class="notice">The settled-fixture scoreboard could not be loaded. The existing performance and walk-forward reports remain available.</div>';
   }

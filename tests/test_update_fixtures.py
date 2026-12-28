@@ -136,6 +136,19 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(snapshot["home_team"]["effective_matches"], 7.5)
         self.assertIn("expected_goals", snapshot)
         self.assertEqual(snapshot["league_market_rates"]["Under 2.5 goals"], 0.52)
+        selection = next(x for x in estimate["selections"] if x["market"] == "Under 2.5 goals")
+        self.assertEqual(selection["baseline_probability"], 52.0)
+    def test_first_half_estimate_captures_market_baseline_probability(self):
+        fixture = {"league_id": "T", "season": "2026", "home_id": 1, "away_id": 2}
+        team = {"home_played": 8, "home_weight": 7.5, "home_for_weighted": 8.0,
+                "home_against_weighted": 5.0, "away_played": 8, "away_weight": 7.5,
+                "away_for_weighted": 6.0, "away_against_weighted": 7.0}
+        model = {"teams": {1: team, 2: team}, "home_avg": 0.8, "away_avg": 0.6,
+                 "base_rates": {"1H Over 0.5 goals": 0.71}}
+        estimate, reason = uf.estimate_first_half(fixture, {("T", "2026"): model})
+        self.assertIsNone(reason)
+        selection = next(x for x in estimate["selections"] if x["market"] == "1H Over 0.5 goals")
+        self.assertEqual(selection["baseline_probability"], 71.0)
     def test_corrupt_history_fails_loudly(self):
         old = os.getcwd()
         with tempfile.TemporaryDirectory() as tmp:
