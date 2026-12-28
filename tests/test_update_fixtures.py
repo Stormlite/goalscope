@@ -30,6 +30,18 @@ class ParserTests(unittest.TestCase):
         self.assertIsNone(uf.safe_crest_url("https://example.com/assets/404.PNG"))
         self.assertIsNone(uf.safe_crest_url(None))
 
+    def test_team_crest_prefers_crest_field(self):
+        team = {"crest": "https://crests.example/crest.png", "logo": "https://crests.example/logo.png"}
+        self.assertEqual(uf.team_crest_url(team), "https://crests.example/crest.png")
+
+    def test_team_crest_falls_back_to_valid_logo(self):
+        team = {"crest": "https://crests.football-data.org/404.png", "logo": "https://crests.example/logo.png"}
+        self.assertEqual(uf.team_crest_url(team), "https://crests.example/logo.png")
+
+    def test_team_crest_returns_none_when_both_fields_invalid(self):
+        team = {"crest": "http://crests.example/crest.png", "logo": "https://crests.football-data.org/404.png"}
+        self.assertIsNone(uf.team_crest_url(team))
+
     def test_reads_v4_score_keys(self):
         model = uf.football_data_league_model_from_matches(
             {"matches": [finished({"fullTime": {"home": 3, "away": 1}}, utc_date="2026-12-27T12:00:00Z")]})
