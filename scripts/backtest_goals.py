@@ -33,13 +33,25 @@ def matches_before(matches, cutoff):
 
 def market_outcomes(home, away):
     total = home + away
-    return {
-        "Over 0.5 goals": total > 0,
-        "Over 1.5 goals": total > 1,
-        "Over 2.5 goals": total > 2,
-        "Over 3.5 goals": total > 3,
+    outcomes = {
+        "Home win": home > away,
+        "Draw": home == away,
+        "Away win": away > home,
+        "Home or draw": home >= away,
+        "Draw or away": away >= home,
+        "Home or away": home != away,
         "Both teams to score": home > 0 and away > 0,
+        "Both teams not to score": home == 0 or away == 0,
     }
+    for line in (0, 1, 2, 3):
+        threshold = line + 1
+        outcomes[f"Over {line + 0.5:g} goals"] = total >= threshold
+        outcomes[f"Under {line + 0.5:g} goals"] = total < threshold
+        outcomes[f"Home over {line + 0.5:g} goals"] = home >= threshold
+        outcomes[f"Home under {line + 0.5:g} goals"] = home < threshold
+        outcomes[f"Away over {line + 0.5:g} goals"] = away >= threshold
+        outcomes[f"Away under {line + 0.5:g} goals"] = away < threshold
+    return outcomes
 
 def score_90(match):
     score = match.get("score") or {}
