@@ -303,12 +303,34 @@ async function loadPredictionHistory() {
   let rows = [];
   let visibleHistoryCount = 20;
   try {
-    const response = await fetch('./data/history.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('History is not published yet');
-    const data = await response.json();
+    const cacheKey = 'goalscope-history-cache-v1';
+    const cacheTtlMs = 6 * 60 * 60 * 1000;
+    let cached = null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+      if (saved && saved.data && Array.isArray(saved.data.records)) cached = saved;
+    } catch (_) {}
+    let data;
+    let cacheLabel = '';
+    if (cached && Date.now() - cached.saved_at < cacheTtlMs) {
+      data = cached.data;
+      cacheLabel = ' · saved on this device';
+    } else {
+      try {
+        const response = await fetch('./data/history.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('History is not published yet');
+        data = await response.json();
+        try { localStorage.setItem(cacheKey, JSON.stringify({ saved_at: Date.now(), data })); } catch (_) {}
+      } catch (networkError) {
+        if (!cached) throw networkError;
+        data = cached.data;
+        cacheLabel = ' · offline copy from this device';
+      }
+    }
     rows = Array.isArray(data.records) ? data.records : [];
-    count.textContent = rows.length + ' archived model records · ' +
-      (data.settled_count || 0) + ' settled · ' + (data.pending_count || 0) + ' pending';
+    count.textContent = 'Last ' + (data.window_days || 7) + ' days · ' + rows.length +
+      ' matches · ' + (data.settled_count || 0) + ' settled · ' +
+      (data.pending_count || 0) + ' pending' + cacheLabel;
     const markets = [...new Set(rows.flatMap(row => (row.selections || []).map(item => item.market)))].sort();
     market.innerHTML = '<option value="all">All markets</option>' +
       markets.map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>').join('');
