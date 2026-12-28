@@ -25,7 +25,7 @@ MAX_STANDINGS_REQUESTS = 45
 API_FOOTBALL_MIN_REQUEST_INTERVAL = 6.5
 SELECTION_THRESHOLD = 80.0
 PRIOR_MATCHES = 8.0
-MODEL_VERSION = "poisson-home-away-v0.3-recency-experimental"
+MODEL_VERSION = "poisson-scoreline-v0.4-recency-experimental"
 RECENCY_HALF_LIFE_DAYS = 90.0
 UPCOMING_STATUSES = {"NS", "TBD"}
 
@@ -56,25 +56,36 @@ def poisson_probs(lam, max_goals=12):
     return probs
 
 def model_markets(home_lambda, away_lambda):
+    """Derive scoreline-based goal, team-total and 1X2 probabilities from one joint score matrix."""
     hp = poisson_probs(home_lambda)
     ap = poisson_probs(away_lambda)
-    total = [0.0] * (len(hp) + len(ap) - 1)
-    for h, ph in enumerate(hp):
-        for a, pa in enumerate(ap):
-            total[h + a] += ph * pa
-    under = [sum(total[:line + 1]) for line in range(len(total))]
-    p_over_05 = 1.0 - under[0]
-    p_over_15 = 1.0 - under[1]
-    p_over_25 = 1.0 - under[2]
-    p_over_35 = 1.0 - under[3]
-    p_btts = (1.0 - hp[0]) * (1.0 - ap[0])
-    return {
-        "Over 0.5 goals": p_over_05 * 100,
-        "Over 1.5 goals": p_over_15 * 100,
-        "Over 2.5 goals": p_over_25 * 100,
-        "Over 3.5 goals": p_over_35 * 100,
-        "Both teams to score": p_btts * 100,
+    matrix = [[ph * pa for pa in ap] for ph in hp]
+    home_win = sum(matrix[h][a] for h in range(len(hp)) for a in range(len(ap)) if h > a)
+    draw = sum(matrix[h][a] for h in range(len(hp)) for a in range(len(ap)) if h == a)
+    away_win = sum(matrix[h][a] for h in range(len(hp)) for a in range(len(ap)) if h < a)
+    markets = {
+        "Home win": home_win,
+        "Draw": draw,
+        "Away win": away_win,
+        "Home or draw": home_win + draw,
+        "Draw or away": draw + away_win,
+        "Home or away": home_win + away_win,
+        "Both teams to score": (1.0 - hp[0]) * (1.0 - ap[0]),
+        "Both teams not to score": 1.0 - (1.0 - hp[0]) * (1.0 - ap[0]),
     }
+    total = [sum(matrix[h][a] for h in range(len(hp)) for a in range(len(ap)) if h + a == goals)
+             for goals in range(len(hp) + len(ap) - 1)]
+    for line in (0, 1, 2, 3):
+        under_total = sum(total[:line + 1])
+        markets[f"Under {line + 0.5:g} goals"] = under_total
+        markets[f"Over {line + 0.5:g} goals"] = 1.0 - under_total
+        home_under = sum(hp[:line + 1])
+        away_under = sum(ap[:line + 1])
+        markets[f"Home under {line + 0.5:g} goals"] = home_under
+        markets[f"Home over {line + 0.5:g} goals"] = 1.0 - home_under
+        markets[f"Away under {line + 0.5:g} goals"] = away_under
+        markets[f"Away over {line + 0.5:g} goals"] = 1.0 - away_under
+    return {name: probability * 100 for name, probability in markets.items()}
 
 def number(value):
     try:
@@ -152,7 +163,7 @@ def estimate_fixture(fixture, league_models):
     away_lambda = max(0.15, min(3.8, away_attack * home_defence / a_avg))
     markets = model_markets(home_lambda, away_lambda)
     selections = [
-        {"market": name, "probability": round(prob, 1), "qualifies": name != "Over 0.5 goals" and prob >= SELECTION_THRESHOLD}
+        {"market": name, "probability": round(prob, 1), "qualifies": name not in {"Over 0.5 goals", "Home over 0.5 goals", "Away over 0.5 goals"} and prob >= SELECTION_THRESHOLD}
         for name, prob in markets.items()
     ]
     return {
