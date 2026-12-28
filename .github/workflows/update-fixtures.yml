@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate Python syntax
-        run: python -m py_compile scripts/update_fixtures.py
+        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Fetch fixtures for today and the next two days
