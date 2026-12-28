@@ -326,17 +326,19 @@ def football_data_league_model_from_matches(payload, as_of=None, half_life_days=
     for match in payload.get("matches") or []:
         if match.get("status") != "FINISHED":
             continue
-        match_date = None
-        if match.get("utcDate"):
-            try:
-                match_date = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00"))
-                if match_date.tzinfo is None:
-                    match_date = match_date.replace(tzinfo=timezone.utc)
-            except (TypeError, ValueError):
-                continue
-        if match_date and match_date > as_of:
+        # A finished score without a parseable UTC timestamp cannot be proven
+        # to predate the prediction. Exclude it to prevent temporal leakage.
+        if not match.get("utcDate"):
             continue
-        age_days = max(0.0, (as_of - match_date).total_seconds() / 86400) if match_date else 0.0
+        try:
+            match_date = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00"))
+            if match_date.tzinfo is None:
+                match_date = match_date.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        if match_date > as_of:
+            continue
+        age_days = max(0.0, (as_of - match_date).total_seconds() / 86400)
         weight = 0.5 ** (age_days / half_life_days) if half_life_days > 0 else 1.0
         score_node = match.get("score") or {}
         if period == "half":
