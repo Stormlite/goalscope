@@ -1,4 +1,4 @@
-const CACHE_NAME = 'goalscope-shell-v2';
+const CACHE_NAME = 'goalscope-shell-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/styles.css', './assets/app.js', './assets/icon-180.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -10,11 +10,18 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   const url = new URL(request.url);
-  if (url.pathname.endsWith('/data/predictions.json')) {
+  if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(fetch(request).then(response => {
-      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+      if (response.ok) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)));
+      }
       return response;
-    }).catch(() => caches.match(request)));
+    }).catch(() => caches.match(request).then(cached =>
+      cached || new Response('{"error":"data temporarily unavailable"}', {
+        status: 503, headers: {'Content-Type': 'application/json'}
+      })
+    )));
     return;
   }
   if (request.mode === 'navigate') {
