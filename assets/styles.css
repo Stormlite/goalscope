@@ -147,3 +147,21 @@ button,input,select{font:inherit}
  .analytics-version>summary,.backtest-version>summary{align-items:flex-start}
  .analytics-version>summary span,.backtest-version>summary span{white-space:normal;text-align:right}
 }
+
+
+/* Model Research Centre */
+.research-coverage-note{margin:12px 0 18px;color:var(--muted);font-size:12px;line-height:1.6}
+.research-fixtures{display:flex;flex-direction:column;gap:14px}
+.research-fixture-card{padding:17px;border:1px solid #293e57;border-radius:14px;background:#142238}
+.research-fixture-card h3{margin:7px 0 15px;font-size:17px}
+.research-fixture-card h3 span{color:var(--muted);font-weight:500}
+.research-model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.research-model-panel{min-width:0;padding:14px;border:1px solid #2b4058;border-radius:11px;background:#101d30}
+.research-model-panel h4{margin:0 0 7px;font-size:13px}
+.research-provenance{margin:0 0 12px;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.research-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.research-feature-grid>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px;border-radius:8px;background:#17283d}
+.research-feature-grid span{color:var(--muted);font-size:10px;line-height:1.35}
+.research-feature-grid strong{font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.research-model-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.research-fixture-card{padding:12px}.research-model-panel{padding:10px}.research-feature-grid{gap:5px}.research-feature-grid>div{padding:8px}}
