@@ -159,6 +159,7 @@ fetch('./data/predictions.json', { cache: 'no-store' })
         (data.model_version ? ' · ' + escapeHtml(data.model_version) : '');
     }
     renderFeed();
+    renderResearchCentre();
     const dashboardStatus = document.getElementById('dashboard-status');
     if (dashboardStatus) dashboardStatus.innerHTML = '<span class="status-dot"></span> ' + (data.fixture_count ?? (data.fixtures || []).length) + ' fixtures in the current feed · ' + (data.modeled_fixture_count ?? 0) + ' modelled · ' + (data.qualified_market_count ?? 0) + ' qualifying markets';
   })
@@ -166,12 +167,13 @@ fetch('./data/predictions.json', { cache: 'no-store' })
     if (meta) meta.textContent = 'Data feed unavailable';
     if (pipelineStatus) pipelineStatus.textContent = 'Live data feed unavailable';
     if (feed) feed.innerHTML = '<div class="empty-state">The fixture data file could not be loaded. Please check again later.</div>';
+    renderResearchCentre();
     if (marketFeed) marketFeed.innerHTML = '<div class="empty-state">Market data is unavailable.</div>';
   });
 
 
 // Focused app views: navigation behaves like separate pages while remaining GitHub Pages-friendly.
-const validViews = ['dashboard', 'predictions', 'markets', 'history', 'performance'];
+const validViews = ['dashboard', 'predictions', 'markets', 'history', 'performance', 'research'];
 function showView(view, updateHash = true) {
   activeView = validViews.includes(view) ? view : 'dashboard';
   document.querySelectorAll('[data-view]').forEach(section => {
@@ -398,3 +400,63 @@ async function loadPredictionHistory() {
   render();
 }
 loadPredictionHistory();
+
+
+function renderResearchCentre() {
+  const summary = document.getElementById('research-summary');
+  const host = document.getElementById('research-fixtures');
+  if (!summary || !host) return;
+  const fixtures = predictionData.fixtures || [];
+  const modeled = fixtures.filter(item => item.model_status === 'experimental_estimate');
+  const fullTime = modeled.filter(item => item.feature_snapshot);
+  const firstHalf = modeled.filter(item => item.first_half?.feature_snapshot);
+  const missingFull = modeled.length - fullTime.length;
+  const missingHalf = modeled.length - firstHalf.length;
+  summary.innerHTML = '<div class="metric-grid">' +
+    metricCard('Upcoming fixtures', fixtures.length) +
+    metricCard('Modelled fixtures', modeled.length) +
+    metricCard('Full-time snapshots', fullTime.length + ' / ' + modeled.length) +
+    metricCard('First-half snapshots', firstHalf.length + ' / ' + modeled.length) +
+    '</div><p class="research-coverage-note">Missing snapshots: ' + missingFull +
+    ' full-time · ' + missingHalf + ' first-half. Coverage is calculated from the current upcoming feed, not the permanent archive.</p>';
+  const rows = modeled.filter(item => item.feature_snapshot || item.first_half?.feature_snapshot);
+  if (!rows.length) {
+    host.innerHTML = '<div class="notice">No feature snapshots are available in the current feed.</div>';
+    return;
+  }
+  const fmt = value => value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(2);
+  const panel = (label, snapshot) => {
+    if (!snapshot) return '<section class="research-model-panel"><h4>' + label + '</h4><p class="detail-note">Snapshot unavailable for this model.</p></section>';
+    const home = snapshot.home_team || {};
+    const away = snapshot.away_team || {};
+    const baseline = snapshot.league_baseline || {};
+    const expected = snapshot.expected_goals || {};
+    return '<section class="research-model-panel"><h4>' + label + '</h4>' +
+      '<p class="research-provenance">' + escapeHtml(snapshot.provider || 'Provider unavailable') +
+      ' · captured ' + escapeHtml(snapshot.as_of_utc || 'time unavailable') +
+      ' · ' + escapeHtml(snapshot.schema_version || 'schema unavailable') + '</p>' +
+      '<div class="research-feature-grid">' +
+      '<div><span>Home historical matches</span><strong>' + (home.home_matches ?? '—') + '</strong></div>' +
+      '<div><span>Away historical matches</span><strong>' + (away.away_matches ?? '—') + '</strong></div>' +
+      '<div><span>Home effective sample</span><strong>' + fmt(home.effective_matches) + '</strong></div>' +
+      '<div><span>Away effective sample</span><strong>' + fmt(away.effective_matches) + '</strong></div>' +
+      '<div><span>Home shrunk attack rate</span><strong>' + fmt(home.shrunk_attack_rate) + '</strong></div>' +
+      '<div><span>Away shrunk attack rate</span><strong>' + fmt(away.shrunk_attack_rate) + '</strong></div>' +
+      '<div><span>Home shrunk defence rate</span><strong>' + fmt(home.shrunk_defence_rate) + '</strong></div>' +
+      '<div><span>Away shrunk defence rate</span><strong>' + fmt(away.shrunk_defence_rate) + '</strong></div>' +
+      '<div><span>League home goals / match</span><strong>' + fmt(baseline.home_goals_per_match) + '</strong></div>' +
+      '<div><span>League away goals / match</span><strong>' + fmt(baseline.away_goals_per_match) + '</strong></div>' +
+      '<div><span>Expected home goals</span><strong>' + fmt(expected.home) + '</strong></div>' +
+      '<div><span>Expected away goals</span><strong>' + fmt(expected.away) + '</strong></div>' +
+      '</div><p class="detail-note">Recency half-life: ' + (snapshot.recency_half_life_days ?? '—') +
+      ' days · shrinkage prior: ' + (snapshot.shrinkage_prior_matches ?? '—') + ' matches.</p></section>';
+  };
+  host.innerHTML = rows.map(item => '<article class="research-fixture-card"><div class="fixture-league">' +
+    escapeHtml(item.competition || 'Competition unavailable') + '</div><h3>' +
+    escapeHtml(item.home_team || 'Home') + ' <span>vs</span> ' + escapeHtml(item.away_team || 'Away') +
+    '</h3><div class="research-model-grid">' +
+    panel('Full-time goals model', item.feature_snapshot) +
+    panel('First-half goals model', item.first_half?.feature_snapshot) +
+    '</div></article>').join('');
+}
+
