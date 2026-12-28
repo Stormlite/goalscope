@@ -23,6 +23,7 @@
       <a href="#markets" data-view-link="markets">Markets</a>
       <a href="#history" data-view-link="history">History</a>
       <a href="#performance" data-view-link="performance">Performance</a>
+      <a href="#research" data-view-link="research">Research</a>
     </nav>
   </header>
   <main>
@@ -39,6 +40,7 @@
         <a class="dashboard-tile" href="#markets" data-view-link="markets"><span class="tile-icon">▥</span><strong>Market explorer</strong><small>Browse probabilities by market family</small><span class="tile-arrow">→</span></a>
         <a class="dashboard-tile" href="#history" data-view-link="history"><span class="tile-icon">◷</span><strong>Prediction history</strong><small>Search archived and settled predictions</small><span class="tile-arrow">→</span></a>
         <a class="dashboard-tile" href="#performance" data-view-link="performance"><span class="tile-icon">↗</span><strong>Model performance</strong><small>Calibration, backtests and baselines</small><span class="tile-arrow">→</span></a>
+        <a class="dashboard-tile" href="#research" data-view-link="research"><span class="tile-icon">⌕</span><strong>Model research</strong><small>Inspect pre-match inputs and feature coverage</small><span class="tile-arrow">→</span></a>
       </div>
       <div class="dashboard-status" id="dashboard-status"><span class="status-dot"></span> Loading today's summary…</div>
     </section>
@@ -69,6 +71,13 @@
       <div class="feed-meta" id="market-feed-meta">Loading upcoming market data…</div>
       <div id="market-feed" class="fixture-feed" aria-live="polite"><div class="empty-state">Loading market probabilities…</div></div>
       <div class="market-roadmap-note"><strong>Not yet available:</strong> Cards and corners remain off the prediction feed until a reliable, permitted free data source is established.</div>
+    </section>
+    <section class="section app-view" id="research" data-view="research">
+      <p class="eyebrow">MODEL TRANSPARENCY</p><h2>Model Research Centre</h2>
+      <p class="section-description">Inspect the information captured at prediction time. These are input snapshots, not evidence that a model has an edge.</p>
+      <div id="research-summary" class="analytics-summary"><div class="notice">Loading feature snapshot coverage…</div></div>
+      <div id="research-fixtures" class="research-fixtures"><div class="notice">Loading model inputs…</div></div>
+      <p class="analytics-footnote">Only features recorded by the model at prediction time are shown. Missing snapshots are reported as missing; historical inputs are never reconstructed from current data. Upcoming fixtures are not included in settled-performance metrics.</p>
     </section>
     <section class="section app-view" id="performance" data-view="performance"><p class="eyebrow">ACCOUNTABILITY</p><h2>Performance, not promises</h2><div id="analytics-summary" class="analytics-summary"><div class="notice">Loading settled results and model metrics…</div></div><div id="analytics-models" class="analytics-models"></div><div id="backtest-panel" class="backtest-panel"><div class="notice">Loading chronological backtest…</div></div><p class="analytics-footnote">Calibration includes all archived probabilities, not just picks above 80%. Published-pick performance is reported separately. Brier score and log loss use 0–1 probabilities. No ROI is shown until pre-match odds are captured. Small samples are descriptive, not proof of predictive skill.</p></section>
   </main>
