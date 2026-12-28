@@ -57,3 +57,10 @@ The refresh workflow runs `scripts/reconcile_results.py` after publishing the la
 The refresh workflow builds `data/history.json` from the immutable JSONL prediction archive and separate settlement records. The History section on the website supports searching by team/competition/model, filtering by settlement status and market, and distinguishes won, lost, pending, void and manual-review states. All archived probabilities are retained in the history view, including estimates below the publication threshold; only qualifying selections are marked as 80%+ picks. Different model versions are displayed separately.
 
 The workflow commits all changed files under `data/`, including settlements and analytics even when the fixture feed itself has not changed. This prevents result-only updates from being left unpublished.
+
+
+## Chronological walk-forward model comparison
+
+Every successful fixture refresh also builds `data/backtest.json` from the same free-tier competition match-history responses; this adds no extra provider requests. For each completed fixture, both the equal-weight v0.2 baseline and 90-day recency-weighted v0.3 model are reconstructed using only timestamped, finished results strictly before that fixture's kickoff. Matches without a reliable kickoff timestamp are excluded from training. Both versions are evaluated on the same available fixture sample.
+
+The report includes sample sizes, accuracy, Brier score, log loss and separate 80%+ pick metrics for Over 0.5/1.5/2.5/3.5 and BTTS. It is a retrospective current-season test over only the competitions available through the configured free provider; it is not global coverage, not a fully independent season holdout, and not proof of future performance. Fixtures with fewer than six prior home/away split matches are withheld. The model remains experimental until it has broader historical validation and substantially larger samples. Do not select a model based on small differences in this initial report.
