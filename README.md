@@ -7,7 +7,7 @@ The site now has a live fixture feed, Today/Tomorrow controls, experimental goal
 To publish, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if needed. Then inspect the **Actions** tab for the Pages deployment.
 
 
-## Experimental goals baseline (v0.2)
+## Experimental goals baseline (v0.3)
 
 The fixture refresh job now:
 - Fetches upcoming fixtures for today, tomorrow and the day after tomorrow in UTC.
@@ -29,7 +29,7 @@ These are upper bounds, not targets. Actual calls depend on the number of compet
 
 ## Current-season data source option
 
-The API-Football free plan is limited to 100 requests/day and 10 requests/minute, and currently restricts access to some current-season data (the 2026 standings request returned a provider restriction in our test). The refresh script now supports football-data.org as an alternate current-season source when the `FOOTBALL_DATA_API_KEY` Actions secret is configured. Its free tier covers 12 competitions, current-season fixtures/results and league tables, with delayed scores and a 10-requests-per-minute limit. The model derives home/away scoring splits from finished match records, using v4 `score.regularTime.home/away` when present and otherwise `score.fullTime.home/away`, and only estimates when each side meets the minimum sample requirement. The corrected score-field parser is versioned as v0.2; earlier v0.1 history rows are retained but must not be mixed into v0.2 evaluation. Other competitions remain unavailable on this source and are not assigned fabricated estimates.
+The API-Football free plan is limited to 100 requests/day and 10 requests/minute, and currently restricts access to some current-season data (the 2026 standings request returned a provider restriction in our test). The refresh script now supports football-data.org as an alternate current-season source when the `FOOTBALL_DATA_API_KEY` Actions secret is configured. Its free tier covers 12 competitions, current-season fixtures/results and league tables, with delayed scores and a 10-requests-per-minute limit. The model derives home/away scoring splits from finished match records, using v4 `score.regularTime.home/away` when present and otherwise `score.fullTime.home/away`, and only estimates when each side meets the minimum sample requirement. The current model version is v0.3: it applies a 90-day half-life recency weight to finished current-season home/away scoring records and uses the weighted effective sample size for shrinkage toward league scoring averages. The earlier v0.2 and v0.1 history rows are retained and must be evaluated separately. Recency weighting is a modelling hypothesis, not evidence of improved accuracy; it remains experimental until tested with a chronological out-of-sample backtest and sufficient settled predictions. Other competitions remain unavailable on this source and are not assigned fabricated estimates.
 
 To enable it, create a free token at https://www.football-data.org/client/register and save it in GitHub Actions secrets as `FOOTBALL_DATA_API_KEY`. Keep it secret; do not put it in website code. If the secret is absent, the workflow falls back to the API-Football fixture and standings feed. The free plan's season restrictions may prevent current-season estimates; in that case the model withholds them rather than substituting old-season data.
 
