@@ -167,6 +167,19 @@ button,input,select{font:inherit}
 @media(max-width:420px){.research-fixture-card{padding:12px}.research-model-panel{padding:10px}.research-feature-grid{gap:5px}.research-feature-grid>div{padding:8px}}
 
 
+/* Baseline evidence readiness */
+.baseline-readiness{margin:16px 0 22px;padding:15px;border:1px solid #35465b;border-radius:12px;background:#111e30}
+.research-baseline-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.research-baseline-heading h3{margin:3px 0 0;font-size:17px}
+.research-baseline-heading>span{color:var(--muted);font-size:10px;text-align:right}
+.research-baseline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.research-baseline-grid>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px;border-radius:8px;background:#17283d}
+.research-baseline-grid span{color:var(--muted);font-size:10px;line-height:1.4}
+.research-baseline-grid strong{font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.research-baseline-note{margin:11px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:520px){.baseline-readiness{padding:12px}.research-baseline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-baseline-heading{align-items:flex-start;flex-direction:column}.research-baseline-heading>span{text-align:left}}
+
+
 /* Settled-fixture performance scoreboard */
 .live-scoreboard{margin:22px 0}
 .scoreboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:18px 0 12px}
