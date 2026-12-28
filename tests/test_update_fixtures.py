@@ -13,9 +13,12 @@ uf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(uf)
 
 
-def finished(score, home_id=1, away_id=2):
-    return {"status": "FINISHED", "score": score,
-            "homeTeam": {"id": home_id}, "awayTeam": {"id": away_id}}
+def finished(score, home_id=1, away_id=2, utc_date=None):
+    row = {"status": "FINISHED", "score": score,
+           "homeTeam": {"id": home_id}, "awayTeam": {"id": away_id}}
+    if utc_date:
+        row["utcDate"] = utc_date
+    return row
 
 
 class ParserTests(unittest.TestCase):
@@ -28,6 +31,24 @@ class ParserTests(unittest.TestCase):
         score = {"fullTime": {"home": 7, "away": 6}, "regularTime": {"home": 1, "away": 1}}
         model = uf.football_data_league_model_from_matches({"matches": [finished(score)]})
         self.assertEqual((model["home_avg"], model["away_avg"]), (1, 1))
+
+    def test_recency_weights_recent_results_more_heavily(self):
+        now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        matches = [
+            finished({"fullTime": {"home": 0, "away": 0}}, 1, 2, "2026-06-01T12:00:00Z"),
+            finished({"fullTime": {"home": 3, "away": 0}}, 1, 3, "2026-12-27T12:00:00Z"),
+        ]
+        model = uf.football_data_league_model_from_matches({"matches": matches}, as_of=now)
+        self.assertGreater(model["home_avg"], 2.5)
+
+    def test_excludes_results_after_as_of_date(self):
+        now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        matches = [
+            finished({"fullTime": {"home": 1, "away": 0}}, 1, 2, "2026-12-27T12:00:00Z"),
+            finished({"fullTime": {"home": 5, "away": 0}}, 1, 3, "2026-12-29T12:00:00Z"),
+        ]
+        model = uf.football_data_league_model_from_matches({"matches": matches}, as_of=now)
+        self.assertEqual(model["home_avg"], 1)
 
 
 class PipelineTests(unittest.TestCase):
