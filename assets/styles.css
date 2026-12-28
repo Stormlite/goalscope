@@ -256,3 +256,11 @@ button,input,select{font:inherit}
  .research-fixture-summary-top{align-items:flex-start;flex-direction:column}
  .research-fixture-expanded{padding:9px}
 }
+
+
+/* Compact qualifying-pick summary */
+.research-fixture-pick-summary{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-top:10px}
+.research-pick-summary-label{color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:4px}
+.research-pick-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #376b58;background:#15382f;color:#b9f0d2;border-radius:999px;padding:4px 8px;font-size:10px;line-height:1.35}
+.research-pick-chip strong{color:#e2ffed;font-variant-numeric:tabular-nums}
+.research-no-picks{color:var(--muted);font-size:10px;line-height:1.5;padding-top:3px}
