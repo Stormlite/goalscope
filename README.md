@@ -95,3 +95,13 @@ Uses `score.halfTime` only, with stronger shrinkage than the full-time model. Pu
 ## Promotion rule (set before seeing results)
 
 Promote a challenger for a market only with at least 300 settled fixtures, lower Brier score and log loss than both the current model and the baseline on the same fixtures, and a 95% bootstrap interval for the improvement that stays above zero.
+
+## Seven-day history and permanent evaluation archive
+
+The browser History page is intentionally limited to the most recent seven UTC calendar days. This is a display window only: it does not delete or age out source predictions, settlements, or model evidence. The page caches its small seven-day JSON response on the current device for six hours and can show that saved copy when offline. This cache is local to that browser/device and is not the model's shared database.
+
+The canonical prediction archive remains append-only in `data/prediction-history.jsonl`; settlement outcomes remain separate in `data/prediction-settlements.json`. The refresh job generates `data/model-evaluation.jsonl`, a compact one-row-per-settled-market dataset containing the model version, league, fixture, market, predicted probability, actual outcome, selection rule, and available expected-goal inputs. Analytics and walk-forward evaluation continue to use the full archive, not the seven-day browser window.
+
+Important distinction: GitHub Pages is static hosting. The browser downloads published JSON files; it does not call the football data provider for each market or selection. Provider requests run in scheduled GitHub Actions jobs (twice daily), and their results are committed as static data. The local browser cache reduces repeat downloads and supports offline viewing; it does not reduce provider API calls. Do not use browser-local data as the only model dataset because it is device-specific and unavailable to scheduled model jobs.
+
+The compact evaluation dataset is suitable for ongoing statistical evaluation and calibration. It is not, by itself, a complete feature-training dataset: richer training requires preserving the pre-match input features available at prediction time (for example, team form, effective sample sizes, league rates and rest days) alongside the prediction. No historical feature should be reconstructed using information that became available after kickoff.
