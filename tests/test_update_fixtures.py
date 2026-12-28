@@ -110,3 +110,31 @@ class PipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import update_fixtures as uf
+
+class ScorelineMarketTests(unittest.TestCase):
+    def test_1x2_and_double_chance_probabilities_sum_consistently(self):
+        probs=uf.model_markets(1.6,1.1)
+        self.assertAlmostEqual(probs["Home win"]+probs["Draw"]+probs["Away win"],100,places=6)
+        self.assertAlmostEqual(probs["Home or draw"],probs["Home win"]+probs["Draw"],places=6)
+        self.assertAlmostEqual(probs["Home or away"],100-probs["Draw"],places=6)
+
+    def test_over_under_and_team_total_complements(self):
+        probs=uf.model_markets(1.6,1.1)
+        for line in (0.5,1.5,2.5,3.5):
+            self.assertAlmostEqual(probs[f"Over {line} goals"]+probs[f"Under {line} goals"],100,places=6)
+            self.assertAlmostEqual(probs[f"Home over {line} goals"]+probs[f"Home under {line} goals"],100,places=6)
+            self.assertAlmostEqual(probs[f"Away over {line} goals"]+probs[f"Away under {line} goals"],100,places=6)
+
+    def test_btts_yes_and_no_are_complements(self):
+        probs=uf.model_markets(1.6,1.1)
+        self.assertAlmostEqual(probs["Both teams to score"]+probs["Both teams not to score"],100,places=6)
+
+if __name__ == "__main__":
+    unittest.main()
