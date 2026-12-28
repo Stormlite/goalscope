@@ -25,7 +25,8 @@ MAX_STANDINGS_REQUESTS = 45
 API_FOOTBALL_MIN_REQUEST_INTERVAL = 6.5
 SELECTION_THRESHOLD = 80.0
 PRIOR_MATCHES = 8.0
-MODEL_VERSION = "poisson-home-away-v0.2-experimental"
+MODEL_VERSION = "poisson-home-away-v0.3-recency-experimental"
+RECENCY_HALF_LIFE_DAYS = 90.0
 UPCOMING_STATUSES = {"NS", "TBD"}
 
 def api_get(api_key, endpoint, params):
@@ -116,9 +117,9 @@ def build_league_model(standings_response):
         "away_avg": away_goals / away_played,
     }
 
-def shrink(rate, matches, prior):
+def shrink(rate, effective_matches, prior):
     # Empirical-Bayes style shrinkage toward the league average.
-    return (rate * matches + prior * PRIOR_MATCHES) / (matches + PRIOR_MATCHES)
+    return (rate * effective_matches + prior * PRIOR_MATCHES) / (effective_matches + PRIOR_MATCHES)
 
 def estimate_fixture(fixture, league_models):
     league_id = fixture.get("league_id")
@@ -136,10 +137,13 @@ def estimate_fixture(fixture, league_models):
     h_avg, a_avg = model["home_avg"], model["away_avg"]
     if h_avg <= 0 or a_avg <= 0:
         return None, "Invalid league scoring baseline"
-    home_attack = shrink(home["home_for"] / home["home_played"], home["home_played"], h_avg)
-    away_defence = shrink(away["away_against"] / away["away_played"], away["away_played"], h_avg)
-    away_attack = shrink(away["away_for"] / away["away_played"], away["away_played"], a_avg)
-    home_defence = shrink(home["home_against"] / home["home_played"], home["home_played"], a_avg)
+    # Recency-weighted rates use effective sample size for prior shrinkage.
+    home_weight = home.get("home_weight", home["home_played"])
+    away_weight = away.get("away_weight", away["away_played"])
+    home_attack = shrink(home["home_for_weighted"] / home_weight, home_weight, h_avg)
+    away_defence = shrink(away["away_against_weighted"] / away_weight, away_weight, h_avg)
+    away_attack = shrink(away["away_for_weighted"] / away_weight, away_weight, a_avg)
+    home_defence = shrink(home["home_against_weighted"] / home_weight, home_weight, a_avg)
     home_lambda = max(0.15, min(3.8, home_attack * away_defence / h_avg))
     away_lambda = max(0.15, min(3.8, away_attack * home_defence / a_avg))
     markets = model_markets(home_lambda, away_lambda)
@@ -157,6 +161,9 @@ def estimate_fixture(fixture, league_models):
         "sample": {
             "home_home_matches": int(home["home_played"]),
             "away_away_matches": int(away["away_played"]),
+            "home_effective_matches": round(home_weight, 2),
+            "away_effective_matches": round(away_weight, 2),
+            "recency_half_life_days": RECENCY_HALF_LIFE_DAYS,
         },
     }, None
 
@@ -176,46 +183,57 @@ def football_data_get(token, path, params=None):
         detail = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
 
-def football_data_league_model_from_matches(payload):
-    # Build genuine home/away splits from finished current-season match scores.
-    # This avoids assuming the provider's standings response includes split tables.
+def football_data_league_model_from_matches(payload, as_of=None, half_life_days=RECENCY_HALF_LIFE_DAYS):
+    """Build recency-weighted home/away scoring rates from finished league matches."""
+    as_of = as_of or datetime.now(timezone.utc)
+    if as_of.tzinfo is None:
+        as_of = as_of.replace(tzinfo=timezone.utc)
     teams = {}
-    home_played = away_played = home_goals = away_goals = 0.0
+    home_weight_total = away_weight_total = home_goals = away_goals = 0.0
     for match in payload.get("matches") or []:
         if match.get("status") != "FINISHED":
             continue
-        # v4 uses "home"/"away". Prefer the 90-minute score when extra
-        # time or penalties are present; fullTime may include extra goals.
+        match_date = None
+        if match.get("utcDate"):
+            try:
+                match_date = datetime.fromisoformat(match["utcDate"].replace("Z", "+00:00"))
+                if match_date.tzinfo is None:
+                    match_date = match_date.replace(tzinfo=timezone.utc)
+            except (TypeError, ValueError):
+                continue
+        if match_date and match_date > as_of:
+            continue
+        age_days = max(0.0, (as_of - match_date).total_seconds() / 86400) if match_date else 0.0
+        weight = 0.5 ** (age_days / half_life_days) if half_life_days > 0 else 1.0
         score_node = match.get("score") or {}
         score = score_node.get("regularTime") or score_node.get("fullTime") or {}
-        home_goals_scored = score.get("home")
-        away_goals_scored = score.get("away")
-        home_team = match.get("homeTeam") or {}
-        away_team = match.get("awayTeam") or {}
-        home_id, away_id = home_team.get("id"), away_team.get("id")
-        if (home_id is None or away_id is None or
-                home_goals_scored is None or away_goals_scored is None):
+        hg, ag = score.get("home"), score.get("away")
+        home_id = (match.get("homeTeam") or {}).get("id")
+        away_id = (match.get("awayTeam") or {}).get("id")
+        if home_id is None or away_id is None or hg is None or ag is None:
             continue
-        home_goals_scored = number(home_goals_scored)
-        away_goals_scored = number(away_goals_scored)
+        hg, ag = number(hg), number(ag)
         home = teams.setdefault(home_id, {})
         away = teams.setdefault(away_id, {})
         home["home_played"] = home.get("home_played", 0.0) + 1
-        home["home_for"] = home.get("home_for", 0.0) + home_goals_scored
-        home["home_against"] = home.get("home_against", 0.0) + away_goals_scored
+        home["home_weight"] = home.get("home_weight", 0.0) + weight
+        home["home_for_weighted"] = home.get("home_for_weighted", 0.0) + hg * weight
+        home["home_against_weighted"] = home.get("home_against_weighted", 0.0) + ag * weight
         away["away_played"] = away.get("away_played", 0.0) + 1
-        away["away_for"] = away.get("away_for", 0.0) + away_goals_scored
-        away["away_against"] = away.get("away_against", 0.0) + home_goals_scored
-        home_played += 1
-        away_played += 1
-        home_goals += home_goals_scored
-        away_goals += away_goals_scored
-    if home_played <= 0 or away_played <= 0:
+        away["away_weight"] = away.get("away_weight", 0.0) + weight
+        away["away_for_weighted"] = away.get("away_for_weighted", 0.0) + ag * weight
+        away["away_against_weighted"] = away.get("away_against_weighted", 0.0) + hg * weight
+        home_weight_total += weight
+        away_weight_total += weight
+        home_goals += hg * weight
+        away_goals += ag * weight
+    if home_weight_total <= 0 or away_weight_total <= 0:
         return None
     return {
         "teams": teams,
-        "home_avg": home_goals / home_played,
-        "away_avg": away_goals / away_played,
+        "home_avg": home_goals / home_weight_total,
+        "away_avg": away_goals / away_weight_total,
+        "recency_half_life_days": half_life_days,
     }
 
 def main_football_data(token):
