@@ -39,10 +39,16 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/update_fixtures.py
+      - name: Reconcile completed predictions and calculate analytics
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: python scripts/reconcile_results.py
       - name: Validate generated data
         run: |
           python -m json.tool data/predictions.json > /dev/null
           python -c "import json; [json.loads(l) for l in open('data/prediction-history.jsonl', encoding='utf-8') if l.strip()]"
+          python -m json.tool data/prediction-settlements.json > /dev/null
+          python -m json.tool data/analytics.json > /dev/null
       - name: Commit updated fixture feed
         run: |
           if git diff --quiet -- data/predictions.json data/prediction-history.jsonl; then

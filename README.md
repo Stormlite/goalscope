@@ -43,3 +43,10 @@ To enable it, create a free token at https://www.football-data.org/client/regist
 - Today/Tomorrow are calculated at page-view time in the Africa/Accra timezone, and only upcoming fixtures are shown.
 - Only selections meeting the 80% publication threshold are shown as picks; below-threshold probabilities are not displayed as published selections.
 - The feed covers three UTC dates so the Tomorrow view does not remain empty after midnight.
+
+
+## Prediction reconciliation and analytics
+
+The refresh workflow runs `scripts/reconcile_results.py` after publishing the latest fixture feed. It matches immutable archived predictions to football-data.org fixture IDs, settles only `FINISHED` fixtures using `score.regularTime` when available or `score.fullTime` otherwise, voids `CANCELLED`, keeps `POSTPONED` / `SUSPENDED` pending for up to 14 days, and flags `AWARDED` or invalid scores for manual review. Settlements are stored separately in `data/prediction-settlements.json`; original probability records are never rewritten. If a provider later corrects a finished score, the settlement is updated and the correction is counted.
+
+`data/analytics.json` reports accuracy, Brier score, log loss and probability calibration bands for all archived estimates, plus separate performance for selections that qualified at 80% or above. Results are separated by model version and market. ROI is intentionally omitted until odds are captured before kickoff. These metrics are descriptive and require substantial samples before drawing conclusions.

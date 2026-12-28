@@ -92,3 +92,51 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+
+async function loadAnalytics() {
+  const summary = document.getElementById('analytics-summary');
+  const modelsNode = document.getElementById('analytics-models');
+  if (!summary || !modelsNode) return;
+  try {
+    const response = await fetch('./data/analytics.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Analytics not published yet');
+    const data = await response.json();
+    summary.innerHTML = '<div class="metric-grid">' +
+      metricCard('Archived predictions', data.history_records) +
+      metricCard('Settled fixtures', data.settled_fixtures) +
+      metricCard('Pending review', data.pending_fixtures) +
+      metricCard('Voided fixtures', data.void_fixtures) + '</div>';
+    const versions = Object.entries(data.models || {});
+    if (!versions.length) {
+      modelsNode.innerHTML = '<div class="notice">No completed archived fixtures have been reconciled yet. Metrics will populate automatically as results arrive.</div>';
+      return;
+    }
+    modelsNode.innerHTML = versions.map(([version, markets]) =>
+      '<article class="analytics-version"><h3>' + escapeHtml(version) + '</h3>' +
+      Object.entries(markets).map(([market, metric]) => {
+        const all = metric.all_predictions || {};
+        const picks = metric.qualifying_picks || {};
+        return '<div class="analytics-market"><div class="analytics-market-title">' + escapeHtml(market) + '</div>' +
+          '<div class="analytics-stats"><span>All estimates <strong>' + all.sample_size + '</strong></span><span>Accuracy <strong>' + fmtMetric(all.accuracy_percent, '%') + '</strong></span><span>Brier <strong>' + fmtMetric(all.brier_score) + '</strong></span><span>Log loss <strong>' + fmtMetric(all.log_loss) + '</strong></span></div>' +
+          '<div class="analytics-picks">80%+ picks: ' + picks.sample_size + ' · Accuracy: ' + fmtMetric(picks.accuracy_percent, '%') + '</div>' +
+          '<div class="calibration"><span>Calibration bands (sample · average predicted % · accuracy)</span>' +
+          '<div class="calibration-grid">' + (metric.calibration_bands || []).map(b =>
+            '<div><small>' + escapeHtml(b.band) + '</small><strong>' + b.sample_size + '</strong><em>' +
+            (b.mean_predicted_percent == null ? '—' : b.mean_predicted_percent.toFixed(1) + '%') + ' / ' +
+            (b.accuracy_percent == null ? '—' : b.accuracy_percent.toFixed(1) + '%') + '</em></div>'
+          ).join('') + '</div></div></div>';
+      }).join('') + '</article>'
+    ).join('');
+  } catch (error) {
+    summary.innerHTML = '<div class="notice">Analytics are waiting for the first successful results reconciliation.</div>';
+    modelsNode.innerHTML = '';
+  }
+}
+function metricCard(label, value) {
+  return '<div class="metric-card"><span>' + escapeHtml(label) + '</span><strong>' + Number(value || 0) + '</strong></div>';
+}
+function fmtMetric(value, suffix='') {
+  return value == null ? '—' : Number(value).toFixed(2) + suffix;
+}
+loadAnalytics();
