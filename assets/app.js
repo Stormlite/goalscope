@@ -39,7 +39,7 @@ function renderFeed() {
       Number(selection.probability).toFixed(1) + '%</strong></div>'
     ).join('');
     const noQualifiedMarkets = item.model_status === 'experimental_estimate' && !markets
-      ? '<p class="model-caption">No market meets the 80% publication threshold for this fixture.</p>'
+      ? '<p class="model-caption">No eligible market is published as an 80%+ pick for this fixture.</p>'
       : '';
     const estimate = item.model_status === 'experimental_estimate'
       ? '<p class="model-caption">Experimental Poisson estimate · λ ' + Number(item.home_expected_goals).toFixed(2) + ' – ' + Number(item.away_expected_goals).toFixed(2) + '</p>'
