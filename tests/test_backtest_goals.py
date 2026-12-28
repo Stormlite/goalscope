@@ -39,5 +39,23 @@ class WalkForwardTests(unittest.TestCase):
         # All qualifying and non-qualifying scored predictions are computed from prior rows.
         self.assertGreater(out["poisson-home-away-v0.3-recency-backtest"]["evaluated_fixtures"],0)
 
+class BaselineTests(unittest.TestCase):
+    def test_base_rates_are_laplace_smoothed(self):
+        rows=[match(i,"2026-08-01T12:00:00Z",1,2,1,1) for i in range(8)]
+        rates=bt.base_rates(rows)
+        self.assertAlmostEqual(rates["Over 1.5 goals"],9/10)
+        self.assertAlmostEqual(rates["Over 2.5 goals"],1/10)
+
+    def test_baseline_and_model_score_same_fixtures(self):
+        rows=[]
+        for i in range(8):
+            rows.append(match(i+1,f"2026-08-{i+1:02d}T12:00:00Z",1,10+i,2,0))
+            rows.append(match(i+20,f"2026-08-{i+1:02d}T14:00:00Z",20+i,2,0,1))
+        rows.append(match(99,"2026-08-20T12:00:00Z",1,2,2,1))
+        report=bt.build_backtest([{"code":"T","season":"2026","matches":rows}])
+        for version in report["versions"].values():
+            for stats in version["markets"].values():
+                self.assertEqual(stats["baseline"]["sample_size"],stats["all_predictions"]["sample_size"])
+
 if __name__ == "__main__":
     unittest.main()
