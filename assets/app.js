@@ -256,6 +256,103 @@ function fmtMetric(value, suffix='') {
 }
 loadAnalytics();
 
+
+async function loadLiveScoreboard() {
+  const host = document.getElementById('live-scoreboard');
+  if (!host) return;
+  try {
+    const [evaluationResponse, analyticsResponse] = await Promise.all([
+      fetch('./data/model-evaluation.jsonl', { cache: 'no-store' }),
+      fetch('./data/analytics.json', { cache: 'no-store' })
+    ]);
+    if (!evaluationResponse.ok) throw new Error('Settled evaluation archive unavailable');
+    const raw = await evaluationResponse.text();
+    const analytics = analyticsResponse.ok ? await analyticsResponse.json() : {};
+    const rows = raw.split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line))
+      .filter(row => Number.isFinite(Number(row.predicted_probability)) &&
+        Number(row.predicted_probability) >= 0 && Number(row.predicted_probability) <= 1 &&
+        typeof row.actual_outcome === 'boolean' && row.fixture_id != null);
+    const unique = new Map();
+    rows.forEach(row => unique.set([row.fixture_id, row.model_version, row.market].join('|'), row));
+    const cleanRows = [...unique.values()];
+    const models = new Map();
+    cleanRows.forEach(row => {
+      if (!models.has(row.model_version)) models.set(row.model_version, []);
+      models.get(row.model_version).push(row);
+    });
+    const fmt = value => Number.isFinite(value) ? value.toFixed(3) : '—';
+    const pct = value => Number.isFinite(value) ? value.toFixed(1) + '%' : '—';
+    const metrics = list => {
+      const n = list.length;
+      if (!n) return { n: 0, accuracy: null, brier: null, logLoss: null };
+      let correct = 0, brier = 0, logLoss = 0;
+      list.forEach(row => {
+        const p = Math.max(1e-15, Math.min(1 - 1e-15, Number(row.predicted_probability)));
+        const y = row.actual_outcome ? 1 : 0;
+        if ((p >= 0.5) === Boolean(y)) correct++;
+        brier += (p - y) ** 2;
+        logLoss += -(y * Math.log(p) + (1 - y) * Math.log(1 - p));
+      });
+      return { n, accuracy: correct / n * 100, brier: brier / n, logLoss: logLoss / n };
+    };
+    const modelBlocks = [...models.entries()].sort((a,b) => a[0].localeCompare(b[0])).map(([version, modelRows]) => {
+      const fixtureCount = new Set(modelRows.map(row => String(row.fixture_id))).size;
+      const marketGroups = new Map();
+      modelRows.forEach(row => {
+        if (!marketGroups.has(row.market)) marketGroups.set(row.market, []);
+        marketGroups.get(row.market).push(row);
+      });
+      const markets = [...marketGroups.entries()].sort((a,b) => a[0].localeCompare(b[0])).map(([market, group]) => {
+        const all = metrics(group);
+        const picks = metrics(group.filter(row => row.qualifies === true));
+        const competitions = new Map();
+        group.forEach(row => {
+          const name = row.competition || 'Competition unavailable';
+          if (!competitions.has(name)) competitions.set(name, []);
+          competitions.get(name).push(row);
+        });
+        const competitionRows = [...competitions.entries()].sort((a,b) => a[0].localeCompare(b[0])).map(([name, list]) => {
+          const m = metrics(list);
+          return '<tr><td>' + escapeHtml(name) + '</td><td>' + m.n + '</td><td>' + pct(m.accuracy) + '</td><td>' + fmt(m.brier) + '</td><td>' + fmt(m.logLoss) + '</td></tr>';
+        }).join('');
+        const progress = Math.min(100, all.n / 300 * 100);
+        return '<details class="scoreboard-market"><summary><strong>' + escapeHtml(market) +
+          '</strong><span>n=' + all.n + ' · accuracy ' + pct(all.accuracy) + '</span></summary>' +
+          '<div class="scoreboard-metrics"><span>Unique fixtures <strong>' + all.n + '</strong></span>' +
+          '<span>Accuracy <strong>' + pct(all.accuracy) + '</strong></span>' +
+          '<span>Brier score <strong>' + fmt(all.brier) + '</strong></span>' +
+          '<span>Log loss <strong>' + fmt(all.logLoss) + '</strong></span>' +
+          '<span>Qualifying picks <strong>' + picks.n + '</strong></span>' +
+          '<span>Pick accuracy <strong>' + pct(picks.accuracy) + '</strong></span></div>' +
+          '<div class="scoreboard-progress"><div><span>Evidence progress</span><strong>' + all.n + ' / 300 unique fixtures</strong></div>' +
+          '<div class="scoreboard-track"><span style="width:' + progress.toFixed(1) + '%"></span></div>' +
+          '<small>Milestones: 50 · 100 · 200 · 300. The 300-fixture checkpoint is a minimum evidence gate, not proof of an edge.</small></div>' +
+          '<div class="scoreboard-competition"><strong>Competition breakdown</strong><div class="scoreboard-table-wrap"><table><thead><tr><th>Competition</th><th>n</th><th>Accuracy</th><th>Brier</th><th>Log loss</th></tr></thead><tbody>' +
+          competitionRows + '</tbody></table></div></div></details>';
+      }).join('');
+      return '<details class="scoreboard-model"><summary><strong>' + escapeHtml(version) +
+        '</strong><span>' + fixtureCount + ' unique settled fixtures · ' + marketGroups.size + ' markets</span></summary>' +
+        '<p class="scoreboard-model-note">Fixture count is deduplicated within this model version. Each market below has its own sample size.</p>' +
+        markets + '</details>';
+    }).join('');
+    const settled = Number(analytics.settled_fixtures || 0);
+    const pending = Number(analytics.pending_fixtures || 0);
+    const voided = Number(analytics.void_fixtures || 0);
+    host.innerHTML = '<div class="scoreboard-heading"><div><p class="eyebrow">LIVE SETTLED EVIDENCE</p><h3>Performance scoreboard</h3></div>' +
+      '<span>' + cleanRows.length + ' market estimates</span></div>' +
+      '<div class="metric-grid">' + metricCard('Unique settled fixtures', settled) +
+      metricCard('Unsettled fixtures', pending) + metricCard('Voided fixtures', voided) +
+      metricCard('Model versions', models.size) + '</div>' +
+      '<p class="scoreboard-note">Metrics below are recalculated from the permanent settled-market archive. A fixture can contribute several market estimates, so market rows are not independent fixtures. Over/Under complements and correlated markets must not be added together as separate wins.</p>' +
+      (modelBlocks || '<div class="notice">No settled market estimates are available yet.</div>') +
+      '<div class="scoreboard-baseline"><strong>Baseline comparison: not yet available on this live sample.</strong>' +
+      '<p>The settled archive stores model probabilities and outcomes, but not the league-baseline probability for each exact fixture and market. The walk-forward backtest below reports a separate historical baseline comparison; it must not be presented as a same-fixture live comparison. We will add this only when the per-fixture baseline predictions are archived.</p></div>';
+  } catch (error) {
+    host.innerHTML = '<div class="notice">The settled-fixture scoreboard could not be loaded. The existing performance and walk-forward reports remain available.</div>';
+  }
+}
+loadLiveScoreboard();
+
 async function loadBacktest() {
   const host = document.getElementById('backtest-panel');
   if (!host) return;
