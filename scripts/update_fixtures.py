@@ -341,7 +341,7 @@ def main_football_data(token):
         backtest = build_backtest(backtest_competitions)
         backtest_path = Path("data/backtest.json")
         backtest_path.parent.mkdir(parents=True, exist_ok=True)
-        backtest_path.write_text(json.dumps(backtest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        backtest_path.write_text(json.dumps(backtest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("Walk-forward backtest competitions:", len(backtest_competitions))
         for version, result in backtest["versions"].items():
             print(version, "evaluated:", result["evaluated_fixtures"], "withheld:", result["withheld_fixtures"])
