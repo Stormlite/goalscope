@@ -81,7 +81,10 @@ def reconcile(records, matches, previous=None, now=None):
             entry.update({"settlement_status":"manual_review","reason":"Awarded result excluded pending manual review"})
         elif status in {"POSTPONED","SUSPENDED"}:
             kickoff=record.get("kickoff_utc","")
-            try:\n                kickoff_dt=datetime.fromisoformat(kickoff.replace(" ","T").replace("Z","+00:00"))\n                if kickoff_dt.tzinfo is None: kickoff_dt=kickoff_dt.replace(tzinfo=timezone.utc)\n                age=(now-kickoff_dt).days
+            try:
+                kickoff_dt=datetime.fromisoformat(kickoff.replace(" ","T").replace("Z","+00:00"))
+                if kickoff_dt.tzinfo is None: kickoff_dt=kickoff_dt.replace(tzinfo=timezone.utc)
+                age=(now-kickoff_dt).days
             except ValueError: age=0
             if age>=RETENTION_DAYS:
                 entry.update({"settlement_status":"void","reason":f"Postponed/suspended for at least {RETENTION_DAYS} days"})
