@@ -24,6 +24,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate JavaScript and service worker
+        run: node --check assets/app.js && node --check sw.js
+      - name: Run service-worker tests
+        run: node --test tests/sw.test.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
