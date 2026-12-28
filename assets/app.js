@@ -632,12 +632,13 @@ function renderResearchCentre() {
     '</div><p class="research-coverage-note">Missing snapshots: ' + missingFull +
     ' full-time · ' + missingHalf + ' first-half. Coverage is calculated from the current upcoming feed, not the permanent archive.</p>';
   loadBaselineReadiness();
-  const rows = modeled.filter(item => item.feature_snapshot || item.first_half?.feature_snapshot);
+  const rows = modeled;
   if (!rows.length) {
-    host.innerHTML = '<div class="notice">No feature snapshots are available in the current feed.</div>';
+    host.innerHTML = '<div class="notice">No modelled fixtures are available in the current feed.</div>';
     return;
   }
   const fmt = value => value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(2);
+  const pct = value => value == null || !Number.isFinite(Number(value)) ? '—' : Number(value).toFixed(1) + '%';
   const panel = (label, snapshot) => {
     if (!snapshot) return '<section class="research-model-panel"><h4>' + label + '</h4><p class="detail-note">Snapshot unavailable for this model.</p></section>';
     const home = snapshot.home_team || {};
@@ -671,6 +672,33 @@ function renderResearchCentre() {
       ? '<span class="research-team-mark"><img src="' + escapeHtml(safeLogo) + '" alt="" loading="lazy"></span>'
       : '<span class="research-team-mark research-team-initials" aria-hidden="true">' + escapeHtml(initials) + '</span>';
   };
+  const marketSection = (label, selections) => {
+    const valid = (Array.isArray(selections) ? selections : []).filter(selection =>
+      selection && typeof selection.market === 'string' && Number.isFinite(Number(selection.probability)) &&
+      Number(selection.probability) >= 0 && Number(selection.probability) <= 100);
+    if (!valid.length) return '<details class="match-centre-market"><summary>' + label + '<span>No market estimates available</span></summary></details>';
+    const body = valid.map(selection => {
+      const probability = Number(selection.probability);
+      const baselineValid = Number.isFinite(Number(selection.baseline_probability)) &&
+        selection.baseline_probability !== null && Number(selection.baseline_probability) >= 0 &&
+        Number(selection.baseline_probability) <= 100;
+      const baseline = baselineValid ? Number(selection.baseline_probability) : null;
+      const lift = baselineValid ? probability - baseline : null;
+      const liftLabel = lift == null ? '—' : (lift > 0 ? '+' : '') + lift.toFixed(1) + 'pp';
+      const qualifies = selection.qualifies === true;
+      return '<div class="match-centre-market-row' + (qualifies ? ' is-qualified' : '') + '">' +
+        '<div class="match-centre-market-name"><span>' + escapeHtml(selection.market) + '</span>' +
+        (qualifies ? '<b>QUALIFIES</b>' : '') + '</div>' +
+        '<div class="match-centre-probability"><strong>' + probability.toFixed(1) + '%</strong>' +
+        '<span class="match-centre-track"><i style="width:' + probability + '%"></i></span></div>' +
+        '<span class="match-centre-baseline">' + (baseline == null ? '—' : baseline.toFixed(1) + '%') + '</span>' +
+        '<span class="match-centre-lift' + (lift != null && lift >= 5 ? ' is-positive' : '') + '">' + liftLabel + '</span>' +
+        '</div>';
+    }).join('');
+    return '<details class="match-centre-market"><summary>' + label + '<span>' + valid.length + ' estimates</span></summary>' +
+      '<div class="match-centre-market-table"><div class="match-centre-market-head"><span>Market</span><span>Model</span><span>League</span><span>Lift</span></div>' +
+      body + '</div></details>';
+  };
   host.innerHTML = rows.map(item => {
     const kickoff = new Date(String(item.kickoff_utc || '').replace(' ', 'T') + 'Z');
     const kickoffLabel = Number.isFinite(kickoff.getTime())
@@ -680,18 +708,21 @@ function renderResearchCentre() {
     const halfSnapshot = item.first_half?.feature_snapshot;
     const homeXg = fullSnapshot?.expected_goals?.home ?? item.home_expected_goals;
     const awayXg = fullSnapshot?.expected_goals?.away ?? item.away_expected_goals;
-    const coverage = (fullSnapshot ? 'Full-time ready' : 'Full-time missing') + ' · ' + (halfSnapshot ? '1H ready' : '1H missing');
     const qualifying = [
-      ...(Array.isArray(item.selections) ? item.selections.filter(selection => selection.qualifies) : []),
-      ...(Array.isArray(item.first_half?.selections) ? item.first_half.selections.filter(selection => selection.qualifies) : [])
+      ...(Array.isArray(item.selections) ? item.selections.filter(selection => selection.qualifies).map(selection => ({...selection, period:'Full-time'})) : []),
+      ...(Array.isArray(item.first_half?.selections) ? item.first_half.selections.filter(selection => selection.qualifies).map(selection => ({...selection, period:'First half'})) : [])
     ].sort((a, b) => Number(b.probability || 0) - Number(a.probability || 0));
-    const pickSummary = qualifying.length
-      ? qualifying.slice(0, 2).map(selection =>
-          '<span class="research-pick-chip">' + escapeHtml(selection.market) + ' <strong>' +
-          fmt(selection.probability) + '%</strong></span>').join('')
-      : '<span class="research-no-picks">No qualifying picks · requires 80% probability + 5pp lift</span>';
+    const picks = qualifying.length
+      ? qualifying.slice(0, 3).map(selection => '<div class="match-centre-pick"><span>' +
+          escapeHtml(selection.period) + '</span><strong>' + escapeHtml(selection.market) +
+          '</strong><b>' + pct(selection.probability) + '</b></div>').join('')
+      : '<p class="research-no-picks">No selections meet both qualification requirements: at least 80% model probability and at least 5 percentage points above the league baseline.</p>';
     const homeLogo = item.home_team_logo || item.home_crest || item.home_team_crest;
     const awayLogo = item.away_team_logo || item.away_crest || item.away_team_crest;
+    const status = String(item.status || 'SCHEDULED').replace(/_/g, ' ');
+    const markets = '<div class="match-centre-market-groups">' +
+      marketSection('Full-time markets', item.selections) +
+      marketSection('First-half markets', item.first_half?.selections) + '</div>';
     return '<article class="research-fixture-card research-fixture-accordion"><details class="research-fixture-details">' +
       '<summary><div class="research-fixture-summary-top"><span class="fixture-league">' +
       escapeHtml(item.competition || 'Competition unavailable') + (item.country ? ' · ' + escapeHtml(item.country) : '') +
@@ -700,13 +731,26 @@ function renderResearchCentre() {
       '<strong>' + escapeHtml(item.home_team || 'Home') + '</strong><span class="research-vs">vs</span>' +
       '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, awayLogo, 'A') + '</div>' +
       '<div class="research-fixture-summary-bottom"><span>Expected goals <strong>' + fmt(homeXg) + ' – ' + fmt(awayXg) +
-      '</strong></span><span>' + escapeHtml(coverage) + '</span></div>' +
-      '<div class="research-fixture-pick-summary"><span class="research-pick-summary-label">Model picks</span>' + pickSummary + '</div>' +
-      '<span class="research-expand-hint">Tap to view model details</span></summary>' +
-      '<div class="research-fixture-expanded"><div class="research-model-grid">' +
-      panel('Full-time goals model', fullSnapshot) +
-      panel('First-half goals model', halfSnapshot) +
-      '</div></div></details></article>';
+      '</strong></span><span>' + escapeHtml(status) + '</span></div>' +
+      '<div class="research-fixture-pick-summary"><span class="research-pick-summary-label">Model picks</span>' +
+      (qualifying.length ? qualifying.slice(0, 2).map(selection => '<span class="research-pick-chip">' +
+        escapeHtml(selection.market) + ' <strong>' + pct(selection.probability) + '</strong></span>').join('') :
+        '<span class="research-no-picks">No qualifying picks</span>') + '</div>' +
+      '<span class="research-expand-hint">Open match centre · markets, picks and evidence</span></summary>' +
+      '<div class="research-fixture-expanded"><section class="match-centre-overview">' +
+      '<div class="match-centre-overview-head"><div><span class="eyebrow">MATCH CENTRE</span><h3>' +
+      escapeHtml(item.home_team || 'Home') + ' vs ' + escapeHtml(item.away_team || 'Away') + '</h3>' +
+      '<p>' + escapeHtml(item.competition || 'Competition unavailable') + ' · ' + escapeHtml(kickoffLabel) + '</p></div>' +
+      '<span class="match-centre-status">' + escapeHtml(status) + '</span></div>' +
+      '<div class="match-centre-xg"><div><span>' + escapeHtml(item.home_team || 'Home') + '</span><strong>' + fmt(homeXg) +
+      '</strong><small>Expected goals</small></div><span class="match-centre-xg-divider">—</span><div><span>' +
+      escapeHtml(item.away_team || 'Away') + '</span><strong>' + fmt(awayXg) + '</strong><small>Expected goals</small></div></div>' +
+      '<div class="match-centre-picks"><h4>Qualifying selections</h4>' + picks + '</div>' +
+      '<p class="match-centre-disclaimer">Percentages are model estimates, not guarantees or calibrated confidence scores. League baseline is the comparison rate; lift is the difference in percentage points.</p>' +
+      '</section><section class="match-centre-markets"><div class="match-centre-section-heading"><h3>Market probabilities</h3><p>All available estimates, including selections that do not qualify.</p></div>' +
+      '<div class="match-centre-market-legend"><span>Model probability</span><span>League baseline</span><span>Lift (pp)</span></div>' +
+      markets + '</section><details class="match-centre-evidence"><summary>Model evidence and input snapshots <span>View technical details</span></summary>' +
+      '<div class="research-model-grid">' + panel('Full-time goals model', fullSnapshot) +
+      panel('First-half goals model', halfSnapshot) + '</div></details></div></details></article>';
   }).join('');
 }
-
