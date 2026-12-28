@@ -39,6 +39,16 @@ class WalkForwardTests(unittest.TestCase):
         # All qualifying and non-qualifying scored predictions are computed from prior rows.
         self.assertGreater(out["poisson-home-away-v0.3-recency-backtest"]["evaluated_fixtures"],0)
 
+class ExpandedMarketTests(unittest.TestCase):
+    def test_market_outcomes_cover_new_markets(self):
+        result=bt.market_outcomes(2,1)
+        self.assertTrue(result["Home win"])
+        self.assertTrue(result["Home or draw"])
+        self.assertFalse(result["Draw"])
+        self.assertTrue(result["Over 2.5 goals"])
+        self.assertTrue(result["Home over 1.5 goals"])
+        self.assertFalse(result["Away over 1.5 goals"])
+
 class BaselineTests(unittest.TestCase):
     def test_base_rates_are_laplace_smoothed(self):
         rows=[match(i,"2026-08-01T12:00:00Z",1,2,1,1) for i in range(8)]
