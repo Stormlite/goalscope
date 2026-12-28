@@ -140,3 +140,83 @@ function fmtMetric(value, suffix='') {
   return value == null ? '—' : Number(value).toFixed(2) + suffix;
 }
 loadAnalytics();
+
+
+async function loadPredictionHistory() {
+  const host = document.getElementById('history-feed');
+  const count = document.getElementById('history-count');
+  const search = document.getElementById('history-search');
+  const status = document.getElementById('history-status');
+  const market = document.getElementById('history-market');
+  if (!host || !count || !search || !status || !market) return;
+  let rows = [];
+  try {
+    const response = await fetch('./data/history.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('History is not published yet');
+    const data = await response.json();
+    rows = Array.isArray(data.records) ? data.records : [];
+    count.textContent = rows.length + ' archived model records · ' +
+      (data.settled_count || 0) + ' settled · ' + (data.pending_count || 0) + ' pending';
+    const markets = [...new Set(rows.flatMap(row => (row.selections || []).map(item => item.market)))].sort();
+    market.innerHTML = '<option value="all">All markets</option>' +
+      markets.map(value => '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>').join('');
+  } catch (error) {
+    count.textContent = 'History unavailable';
+    host.innerHTML = '<div class="empty-state">The prediction history will appear after the next successful archive build.</div>';
+    return;
+  }
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const selectedStatus = status.value;
+    const selectedMarket = market.value;
+    const filtered = rows.filter(row => {
+      const haystack = [row.home_team, row.away_team, row.competition, row.model_version].join(' ').toLowerCase();
+      if (query && !haystack.includes(query)) return false;
+      const state = row.settlement_status || 'pending';
+      if (selectedStatus === 'pending' && !['pending', 'unknown'].includes(state)) return false;
+      if (selectedStatus === 'settled' && state !== 'settled') return false;
+      if (selectedStatus === 'void' && state !== 'void') return false;
+      if (selectedStatus === 'review' && !['pending_review', 'manual_review'].includes(state)) return false;
+      if (selectedMarket !== 'all' && !(row.selections || []).some(item => item.market === selectedMarket)) return false;
+      return true;
+    });
+    if (!filtered.length) {
+      host.innerHTML = '<div class="empty-state">No archived predictions match these filters.</div>';
+      return;
+    }
+    host.innerHTML = filtered.map(row => {
+      const state = row.settlement_status || 'pending';
+      const stateLabel = state === 'settled' ? 'Settled' : state === 'void' ? 'Void' :
+        state === 'pending_review' || state === 'manual_review' ? 'Needs review' : 'Pending';
+      const stateClass = state === 'settled' ? 'settled' : state === 'void' ? 'void' :
+        state === 'pending_review' || state === 'manual_review' ? 'review' : 'pending';
+      const kickoff = row.kickoff_utc ? new Date(String(row.kickoff_utc).replace(' ', 'T') + 'Z') : null;
+      const dateLabel = kickoff && Number.isFinite(kickoff.getTime())
+        ? new Intl.DateTimeFormat('en-GH', {timeZone:'Africa/Accra',dateStyle:'medium',timeStyle:'short'}).format(kickoff) + ' GMT'
+        : 'Kickoff unavailable';
+      const score = state === 'settled' && row.home_goals != null && row.away_goals != null
+        ? '<span class="history-score">Final: ' + row.home_goals + '–' + row.away_goals + '</span>' : '';
+      const selections = (row.selections || []).filter(item => selectedMarket === 'all' || item.market === selectedMarket)
+        .map(item => {
+          const result = item.result;
+          const resultLabel = result === 'won' ? 'Won' : result === 'lost' ? 'Lost' : 'Unsettled';
+          const resultClass = result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'unsettled';
+          return '<div class="history-selection"><span>' + escapeHtml(item.market) +
+            (item.qualifies ? ' <em>80%+ pick</em>' : '') + '</span><strong>' +
+            Number(item.probability).toFixed(1) + '%</strong><small class="' + resultClass + '">' + resultLabel + '</small></div>';
+        }).join('');
+      return '<article class="history-card"><div class="history-card-top"><span class="fixture-league">' +
+        escapeHtml(row.competition || 'Competition unavailable') + '</span><span class="history-status ' +
+        stateClass + '">' + stateLabel + '</span></div><h3>' + escapeHtml(row.home_team || 'Home') +
+        ' <span>vs</span> ' + escapeHtml(row.away_team || 'Away') + '</h3><div class="history-meta">' +
+        escapeHtml(dateLabel) + ' · ' + escapeHtml(row.model_version || 'Model unavailable') + ' ' + score +
+        '</div>' + (selections ? '<div class="history-selections">' + selections + '</div>' : '') +
+        (row.settlement_reason && state !== 'settled' ? '<p class="history-reason">' + escapeHtml(row.settlement_reason) + '</p>' : '') +
+        '</article>';
+    }).join('');
+  }
+  [search, status, market].forEach(control => control.addEventListener('input', render));
+  render();
+}
+loadPredictionHistory();
