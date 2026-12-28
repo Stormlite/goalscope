@@ -44,8 +44,8 @@ class HistoryBuildTests(unittest.TestCase):
 
     def test_seven_day_window_excludes_older_and_future_fixtures(self):
         records = [
-            {"fixture_id": 1, "kickoff_utc": "2026-12-22 12:00:00", "selections": []},
-            {"fixture_id": 2, "kickoff_utc": "2026-12-23 12:00:00", "selections": []},
+            {"fixture_id": 1, "kickoff_utc": "2026-12-21 12:00:00", "selections": []},
+            {"fixture_id": 2, "kickoff_utc": "2026-12-22 12:00:00", "selections": []},
             {"fixture_id": 3, "kickoff_utc": "2026-12-29 12:00:00", "selections": []},
         ]
         result = bh.build_history(records, {"fixtures": {}}, "now", as_of=date(2026, 12, 28))
