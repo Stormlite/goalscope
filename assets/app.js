@@ -54,7 +54,37 @@ function renderFeed() {
           escapeHtml(s.market.replace('1H ', '')) + ' ' + Number(s.probability).toFixed(1) + '%').join(' · ') + '</p>'
       : '';
     const modelVersion = item.model || predictionData.model_version || 'Model version unavailable';
-    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + firstHalf + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + '</article>';
+    const fullTimeSelections = item.selections || [];
+    const firstHalfSelections = item.first_half?.selections || [];
+    const marketGroup = (heading, selections) => selections.length
+      ? '<section class="detail-market-group"><h5>' + heading + '</h5><div class="detail-market-grid">' +
+        selections.map(selection => '<div class="detail-market' + (selection.qualifies ? ' is-qualified' : '') + '">' +
+          '<span>' + escapeHtml(selection.market.replace(/^1H /, '')) + '</span><strong>' +
+          Number(selection.probability).toFixed(1) + '%</strong>' +
+          (selection.qualifies ? '<em>Qualifying pick</em>' : '') + '</div>').join('') +
+        '</div></section>' : '';
+    const outcomes = fullTimeSelections.filter(s => ['Home win','Draw','Away win','Home or draw','Draw or away','Home or away'].includes(s.market));
+    const goalMarkets = fullTimeSelections.filter(s => /^(Over|Under) /.test(s.market));
+    const teamTotals = fullTimeSelections.filter(s => /^(Home|Away) /.test(s.market));
+    const sample = item.sample || {};
+    const sampleDetails = '<section class="detail-market-group"><h5>Model inputs</h5><div class="detail-stat-grid">' +
+      '<div><span>Home expected goals</span><strong>' + (item.home_expected_goals == null ? '—' : Number(item.home_expected_goals).toFixed(2)) + '</strong></div>' +
+      '<div><span>Away expected goals</span><strong>' + (item.away_expected_goals == null ? '—' : Number(item.away_expected_goals).toFixed(2)) + '</strong></div>' +
+      '<div><span>Home home-match sample</span><strong>' + (sample.home_home_matches ?? '—') + '</strong></div>' +
+      '<div><span>Away away-match sample</span><strong>' + (sample.away_away_matches ?? '—') + '</strong></div>' +
+      '<div><span>Home effective sample</span><strong>' + (sample.home_effective_matches ?? '—') + '</strong></div>' +
+      '<div><span>Away effective sample</span><strong>' + (sample.away_effective_matches ?? '—') + '</strong></div>' +
+      '</div><p class="detail-note">Probabilities are model estimates from available league results. Sample sizes describe the historical home/away matches used; they are not a guarantee of accuracy.</p></section>';
+    const firstHalfPanel = firstHalfSelections.length
+      ? marketGroup('First-half probabilities · experimental', firstHalfSelections)
+      : '<section class="detail-market-group"><h5>First-half probabilities</h5><p class="detail-note">' + escapeHtml(item.first_half_note || 'No usable half-time score history; estimates withheld.') + '</p></section>';
+    const detailPanel = '<details class="fixture-details"><summary>View all predictions and match statistics</summary><div class="fixture-detail-content">' +
+      sampleDetails + marketGroup('Full-time result', outcomes) +
+      marketGroup('Full-time total goals', goalMarkets) +
+      marketGroup('Home and away team totals', teamTotals) +
+      firstHalfPanel + '<p class="detail-note">Qualifying picks meet the current selection rule. Markets are related and their probabilities should not be treated as independent.</p>' +
+      '</div></details>';
+    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + firstHalf + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + detailPanel + '</article>';
   }).join('');
 }
 document.querySelectorAll('.tab').forEach(button => {
