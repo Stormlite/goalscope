@@ -107,6 +107,13 @@ def safe_crest_url(value):
     return cleaned
 
 
+def team_crest_url(team):
+    """Prefer the provider crest, falling back to its legacy logo field."""
+    if not isinstance(team, dict):
+        return None
+    return safe_crest_url(team.get("crest")) or safe_crest_url(team.get("logo"))
+
+
 def number(value):
     try:
         return float(value)
@@ -441,8 +448,8 @@ def main_football_data(token):
             "away_id": away.get("id"),
             "home_team": home.get("name") or "Home team",
             "away_team": away.get("name") or "Away team",
-            "home_team_logo": safe_crest_url(home.get("crest")) or safe_crest_url(home.get("logo")),
-            "away_team_logo": safe_crest_url(away.get("crest")) or safe_crest_url(away.get("logo")),
+            "home_team_logo": team_crest_url(home),
+            "away_team_logo": team_crest_url(away),
             "kickoff_utc": kickoff.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
             "status": status,
             "selections": [],
