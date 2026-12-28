@@ -268,7 +268,7 @@ async function loadLiveScoreboard() {
     if (!evaluationResponse.ok) throw new Error('Settled evaluation archive unavailable');
     const raw = await evaluationResponse.text();
     const analytics = analyticsResponse.ok ? await analyticsResponse.json() : {};
-    const rows = raw.split(/\\r?\\n/).filter(Boolean).map(line => JSON.parse(line))
+    const rows = raw.split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line))
       .filter(row => Number.isFinite(Number(row.predicted_probability)) &&
         Number(row.predicted_probability) >= 0 && Number(row.predicted_probability) <= 1 &&
         typeof row.actual_outcome === 'boolean' && row.fixture_id != null);
