@@ -27,6 +27,12 @@ SELECTION_THRESHOLD = 80.0
 PRIOR_MATCHES = 8.0
 MODEL_VERSION = "poisson-scoreline-v0.4.1-recency-experimental"
 RECENCY_HALF_LIFE_DAYS = 90.0
+# The pick rule is versioned apart from the probability model.
+SELECTION_RULE = "p80-lift5-v1"
+MIN_LIFT_POINTS = 5.0
+NEVER_PICK = {"Over 0.5 goals", "Home over 0.5 goals", "Away over 0.5 goals"}
+FIRST_HALF_VERSION = "poisson-firsthalf-v0.1-experimental"
+FIRST_HALF_PRIOR_MATCHES = 12.0  # half-time scores are sparser, so shrink harder
 UPCOMING_STATUSES = {"NS", "TBD"}
 
 def api_get(api_key, endpoint, params):
@@ -130,9 +136,45 @@ def build_league_model(standings_response):
         "away_avg": away_goals / away_played,
     }
 
-def shrink(rate, effective_matches, prior):
+def shrink(rate, effective_matches, prior, prior_matches=PRIOR_MATCHES):
     # Empirical-Bayes style shrinkage toward the league average.
-    return (rate * effective_matches + prior * PRIOR_MATCHES) / (effective_matches + PRIOR_MATCHES)
+    return (rate * effective_matches + prior * prior_matches) / (effective_matches + prior_matches)
+
+def market_outcomes(home, away):
+    """Which full-time scoreline markets a final score satisfies."""
+    total = home + away
+    outcomes = {
+        "Home win": home > away, "Draw": home == away, "Away win": away > home,
+        "Home or draw": home >= away, "Draw or away": away >= home, "Home or away": home != away,
+        "Both teams to score": home > 0 and away > 0,
+        "Both teams not to score": home == 0 or away == 0,
+    }
+    for threshold in (1, 2, 3, 4):
+        line = f"{threshold - 0.5:g}"
+        for prefix, goals in (("", total), ("Home ", home), ("Away ", away)):
+            over, under = ("Over", "Under") if not prefix else ("over", "under")
+            outcomes[f"{prefix}{over} {line} goals"] = goals >= threshold
+            outcomes[f"{prefix}{under} {line} goals"] = goals < threshold
+    return outcomes
+
+def first_half_outcomes(home, away):
+    total = home + away
+    return {"1H Over 0.5 goals": total >= 1, "1H Over 1.5 goals": total >= 2,
+            "1H Home win": home > away, "1H Draw": home == away, "1H Away win": away > home}
+
+def base_rates(scores, outcome_function):
+    """Laplace-smoothed share of earlier league matches in which each market happened."""
+    results = [outcome_function(int(h), int(a)) for h, a in scores]
+    if not results:
+        return {}
+    return {name: (sum(row[name] for row in results) + 1) / (len(results) + 2) for name in results[0]}
+
+def is_pick(name, probability, rates):
+    """probability is 0-100; a pick must also beat the league's usual rate by a margin."""
+    if name in NEVER_PICK or name not in rates:
+        return False
+    return (probability >= SELECTION_THRESHOLD
+            and probability - rates[name] * 100 >= MIN_LIFT_POINTS)
 
 def estimate_fixture(fixture, league_models):
     league_id = fixture.get("league_id")
@@ -163,7 +205,7 @@ def estimate_fixture(fixture, league_models):
     away_lambda = max(0.15, min(3.8, away_attack * home_defence / a_avg))
     markets = model_markets(home_lambda, away_lambda)
     selections = [
-        {"market": name, "probability": round(prob, 1), "qualifies": name not in {"Over 0.5 goals", "Home over 0.5 goals", "Away over 0.5 goals"} and prob >= SELECTION_THRESHOLD}
+        {"market": name, "probability": round(prob, 1), "qualifies": is_pick(name, prob, model.get("base_rates", {}))}
         for name, prob in markets.items()
     ]
     return {
@@ -183,6 +225,46 @@ def estimate_fixture(fixture, league_models):
     }, None
 
 
+def estimate_first_half(fixture, half_models):
+    """Poisson estimate from half-time scores only; never derived from full-time scores."""
+    key = (fixture.get("league_id"), fixture.get("season"))
+    model = half_models.get(key)
+    if not model:
+        return None, "No half-time score history"
+    home = model["teams"].get(fixture.get("home_id"))
+    away = model["teams"].get(fixture.get("away_id"))
+    if (not home or not away or
+            min(home.get("home_played", 0), away.get("away_played", 0)) < MIN_SPLIT_MATCHES):
+        return None, f"Insufficient half-time sample (minimum {MIN_SPLIT_MATCHES} each)"
+    h_avg, a_avg = model["home_avg"], model["away_avg"]
+    if h_avg <= 0 or a_avg <= 0:
+        return None, "Invalid half-time scoring baseline"
+    hw, aw = home["home_weight"], away["away_weight"]
+    prior = FIRST_HALF_PRIOR_MATCHES
+    home_attack = shrink(home["home_for_weighted"] / hw, hw, h_avg, prior)
+    away_defence = shrink(away["away_against_weighted"] / aw, aw, h_avg, prior)
+    away_attack = shrink(away["away_for_weighted"] / aw, aw, a_avg, prior)
+    home_defence = shrink(home["home_against_weighted"] / hw, hw, a_avg, prior)
+    home_lambda = max(0.05, min(2.5, home_attack * away_defence / h_avg))
+    away_lambda = max(0.05, min(2.5, away_attack * home_defence / a_avg))
+    hp, ap = poisson_probs(home_lambda), poisson_probs(away_lambda)
+    cells = [(h, a, ph * pa) for h, ph in enumerate(hp) for a, pa in enumerate(ap)]
+    markets = {
+        "1H Over 0.5 goals": sum(p for h, a, p in cells if h + a >= 1),
+        "1H Over 1.5 goals": sum(p for h, a, p in cells if h + a >= 2),
+        "1H Home win": sum(p for h, a, p in cells if h > a),
+        "1H Draw": sum(p for h, a, p in cells if h == a),
+        "1H Away win": sum(p for h, a, p in cells if h < a),
+    }
+    rates = model.get("base_rates", {})
+    return {
+        "model": FIRST_HALF_VERSION,
+        "home_expected_goals": round(home_lambda, 2),
+        "away_expected_goals": round(away_lambda, 2),
+        "selections": [{"market": name, "probability": round(p * 100, 1),
+                        "qualifies": is_pick(name, p * 100, rates)} for name, p in markets.items()],
+    }, None
+
 def football_data_get(token, path, params=None):
     query = urllib.parse.urlencode(params or {})
     url = "https://api.football-data.org/v4/" + path.lstrip("/")
@@ -198,12 +280,13 @@ def football_data_get(token, path, params=None):
         detail = exc.read().decode("utf-8", errors="replace")[:400]
         raise RuntimeError(f"football-data.org HTTP {exc.code}: {detail}") from exc
 
-def football_data_league_model_from_matches(payload, as_of=None, half_life_days=RECENCY_HALF_LIFE_DAYS):
+def football_data_league_model_from_matches(payload, as_of=None, half_life_days=RECENCY_HALF_LIFE_DAYS, period="full"):
     """Build recency-weighted home/away scoring rates from finished league matches."""
     as_of = as_of or datetime.now(timezone.utc)
     if as_of.tzinfo is None:
         as_of = as_of.replace(tzinfo=timezone.utc)
     teams = {}
+    scores = []
     home_weight_total = away_weight_total = home_goals = away_goals = 0.0
     for match in payload.get("matches") or []:
         if match.get("status") != "FINISHED":
@@ -221,13 +304,17 @@ def football_data_league_model_from_matches(payload, as_of=None, half_life_days=
         age_days = max(0.0, (as_of - match_date).total_seconds() / 86400) if match_date else 0.0
         weight = 0.5 ** (age_days / half_life_days) if half_life_days > 0 else 1.0
         score_node = match.get("score") or {}
-        score = score_node.get("regularTime") or score_node.get("fullTime") or {}
+        if period == "half":
+            score = score_node.get("halfTime") or {}
+        else:
+            score = score_node.get("regularTime") or score_node.get("fullTime") or {}
         hg, ag = score.get("home"), score.get("away")
         home_id = (match.get("homeTeam") or {}).get("id")
         away_id = (match.get("awayTeam") or {}).get("id")
         if home_id is None or away_id is None or hg is None or ag is None:
             continue
         hg, ag = number(hg), number(ag)
+        scores.append((hg, ag))
         home = teams.setdefault(home_id, {})
         away = teams.setdefault(away_id, {})
         home["home_played"] = home.get("home_played", 0.0) + 1
@@ -249,6 +336,7 @@ def football_data_league_model_from_matches(payload, as_of=None, half_life_days=
         "home_avg": home_goals / home_weight_total,
         "away_avg": away_goals / away_weight_total,
         "recency_half_life_days": half_life_days,
+        "base_rates": base_rates(scores, first_half_outcomes if period == "half" else market_outcomes),
     }
 
 def main_football_data(token):
@@ -303,6 +391,7 @@ def main_football_data(token):
             competition_keys.append(key)
 
     league_models, errors = {}, []
+    half_models = {}
     backtest_competitions = []
     league_history_requests = 0
     for code, season_key in competition_keys:
@@ -320,6 +409,9 @@ def main_football_data(token):
                 "name": next((f["competition"] for f in fixtures if f.get("league_id") == code), code),
                 "matches": history_payload.get("matches", []),
             })
+            half_model = football_data_league_model_from_matches(history_payload, period="half")
+            if half_model:
+                half_models[(code, season_key)] = half_model
             model = football_data_league_model_from_matches(history_payload)
             if model:
                 league_models[(code, season_key)] = model
@@ -340,6 +432,12 @@ def main_football_data(token):
             fixture["model_status"] = "withheld"
             fixture["model_note"] = reason
             fixture["selections"] = []
+        first_half, half_reason = estimate_first_half(fixture, half_models)
+        if first_half:
+            fixture["first_half"] = first_half
+            qualified += sum(1 for x in first_half["selections"] if x["qualifies"])
+        else:
+            fixture["first_half_note"] = half_reason
 
     for fixture in fixtures:
         for key in ("league_id", "season", "home_id", "away_id"):
@@ -367,6 +465,7 @@ def main_football_data(token):
         "status": "experimental_model",
         "model_version": MODEL_VERSION + "-football-data",
         "selection_threshold_percent": SELECTION_THRESHOLD,
+        "selection_rule": SELECTION_RULE,
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
@@ -387,24 +486,28 @@ def main_football_data(token):
                 raise RuntimeError(f"Corrupt line in {HISTORY}; repair it before appending") from exc
     new_records = []
     for fixture in fixtures:
-        if fixture.get("model_status") != "experimental_estimate":
-            continue
-        key = (fixture.get("id"), MODEL_VERSION + "-football-data")
-        if key in existing:
-            continue
-        new_records.append({
-            "fixture_id": fixture.get("id"),
-            "kickoff_utc": fixture.get("kickoff_utc"),
-            "competition": fixture.get("competition"),
-            "home_team": fixture.get("home_team"),
-            "away_team": fixture.get("away_team"),
-            "recorded_at": generated,
-            "model_version": MODEL_VERSION + "-football-data",
-            "experimental": True,
-            "home_expected_goals": fixture.get("home_expected_goals"),
-            "away_expected_goals": fixture.get("away_expected_goals"),
-            "selections": fixture.get("selections", []),
-        })
+        estimates = []
+        if fixture.get("model_status") == "experimental_estimate":
+            estimates.append((MODEL_VERSION + "-football-data", fixture))
+        if fixture.get("first_half"):
+            estimates.append((FIRST_HALF_VERSION + "-football-data", fixture["first_half"]))
+        for version, estimate in estimates:
+            if (fixture.get("id"), version) in existing:
+                continue
+            new_records.append({
+                "fixture_id": fixture.get("id"),
+                "kickoff_utc": fixture.get("kickoff_utc"),
+                "competition": fixture.get("competition"),
+                "home_team": fixture.get("home_team"),
+                "away_team": fixture.get("away_team"),
+                "recorded_at": generated,
+                "model_version": version,
+                "selection_rule": SELECTION_RULE,
+                "experimental": True,
+                "home_expected_goals": estimate.get("home_expected_goals"),
+                "away_expected_goals": estimate.get("away_expected_goals"),
+                "selections": estimate.get("selections", []),
+            })
     if new_records:
         with HISTORY.open("a", encoding="utf-8") as handle:
             for record in new_records:
@@ -513,6 +616,7 @@ def main():
         "status": "experimental_model",
         "model_version": MODEL_VERSION,
         "selection_threshold_percent": SELECTION_THRESHOLD,
+        "selection_rule": SELECTION_RULE,
         "fixture_count": len(fixtures),
         "modeled_fixture_count": modeled,
         "qualified_market_count": qualified,
@@ -546,6 +650,7 @@ def main():
             "away_team": fixture.get("away_team"),
             "recorded_at": data["generated_at"],
             "model_version": MODEL_VERSION,
+            "selection_rule": SELECTION_RULE,
             "experimental": True,
             "home_expected_goals": fixture.get("home_expected_goals"),
             "away_expected_goals": fixture.get("away_expected_goals"),

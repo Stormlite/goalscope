@@ -13,6 +13,8 @@ VERSIONS = {
     "poisson-scoreline-v0.4.1-recency-backtest": uf.RECENCY_HALF_LIFE_DAYS,
 }
 
+FIRST_HALF_BACKTEST = "poisson-firsthalf-v0.1-backtest"
+
 def parse_date(value):
     if not value:
         return None
@@ -31,27 +33,7 @@ def matches_before(matches, cutoff):
             eligible.append(match)
     return eligible
 
-def market_outcomes(home, away):
-    total = home + away
-    outcomes = {
-        "Home win": home > away,
-        "Draw": home == away,
-        "Away win": away > home,
-        "Home or draw": home >= away,
-        "Draw or away": away >= home,
-        "Home or away": home != away,
-        "Both teams to score": home > 0 and away > 0,
-        "Both teams not to score": home == 0 or away == 0,
-    }
-    for line in (0, 1, 2, 3):
-        threshold = line + 1
-        outcomes[f"Over {line + 0.5:g} goals"] = total >= threshold
-        outcomes[f"Under {line + 0.5:g} goals"] = total < threshold
-        outcomes[f"Home over {line + 0.5:g} goals"] = home >= threshold
-        outcomes[f"Home under {line + 0.5:g} goals"] = home < threshold
-        outcomes[f"Away over {line + 0.5:g} goals"] = away >= threshold
-        outcomes[f"Away under {line + 0.5:g} goals"] = away < threshold
-    return outcomes
+market_outcomes = uf.market_outcomes
 
 def score_90(match):
     score = match.get("score") or {}
@@ -72,14 +54,20 @@ def metric(rows):
     return {"sample_size": n, "accuracy_percent": round(hits/n*100,2),
             "brier_score": round(brier,5), "log_loss": round(logloss,5)}
 
-def base_rates(prior_matches):
-    """Laplace-smoothed league frequencies using only matches before the target kickoff."""
-    results = [market_outcomes(*score_90(match)) for match in prior_matches
-               if score_90(match) is not None]
-    if not results:
-        return {}
-    return {name: (sum(row[name] for row in results) + 1) / (len(results) + 2)
-            for name in results[0]}
+def half_score(match):
+    node = (match.get("score") or {}).get("halfTime") or {}
+    h, a = node.get("home"), node.get("away")
+    if not isinstance(h, int) or not isinstance(a, int) or h < 0 or a < 0:
+        return None
+    return h, a
+
+def base_rates(prior_matches, score_function=score_90, outcome_function=uf.market_outcomes):
+    """League frequencies using only matches before the target kickoff."""
+    scores = [score_function(match) for match in prior_matches]
+    return uf.base_rates([s for s in scores if s is not None], outcome_function)
+
+def all_versions():
+    return [*VERSIONS.items(), (FIRST_HALF_BACKTEST, uf.RECENCY_HALF_LIFE_DAYS)]
 
 def evaluate_competition(code, season, matches):
     finished = []
@@ -94,26 +82,30 @@ def evaluate_competition(code, season, matches):
         finished.append((kickoff, match, home_id, away_id))
     finished.sort(key=lambda item: item[0])
     output = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0, "_rows": {}}
-              for version in VERSIONS}
+              for version, _ in all_versions()}
     for kickoff, target, home_id, away_id in finished:
         # Strictly earlier than kickoff: the target match cannot enter its own training sample.
         cutoff = kickoff - timedelta(microseconds=1)
-        for version, half_life in VERSIONS.items():
+        for version, half_life in all_versions():
+            first_half = version == FIRST_HALF_BACKTEST
             prior_matches = matches_before(matches, cutoff)
             model = uf.football_data_league_model_from_matches(
-                {"matches": prior_matches}, as_of=cutoff, half_life_days=half_life
+                {"matches": prior_matches}, as_of=cutoff, half_life_days=half_life,
+                period="half" if first_half else "full"
             )
             fixture = {"league_id": code, "season": season,
                        "home_id": home_id, "away_id": away_id}
-            estimate, _reason = uf.estimate_fixture(fixture, {(code, season): model} if model else {})
-            if not estimate:
+            estimator = uf.estimate_first_half if first_half else uf.estimate_fixture
+            estimate, _reason = estimator(fixture, {(code, season): model} if model else {})
+            goals = half_score(target) if first_half else score_90(target)
+            if not estimate or goals is None:
                 output[version]["withheld_fixtures"] += 1
                 continue
             output[version]["evaluated_fixtures"] += 1
-            goals = score_90(target)
-            actual = market_outcomes(*goals)
+            outcome_function = uf.first_half_outcomes if first_half else uf.market_outcomes
+            actual = outcome_function(*goals)
             block = output[version]["markets"]
-            baseline = base_rates(prior_matches)
+            baseline = base_rates(prior_matches, half_score if first_half else score_90, outcome_function)
             for selection in estimate["selections"]:
                 name = selection["market"]
                 item = block.setdefault(name, {"all": [], "qualifying": [], "baseline": []})
@@ -143,7 +135,7 @@ def evaluate_competition(code, season, matches):
 
 def build_backtest(competitions, generated_at=None):
     aggregate = {version: {"markets": {}, "evaluated_fixtures": 0, "withheld_fixtures": 0, "_rows": {}}
-                 for version in VERSIONS}
+                 for version, _ in all_versions()}
     comp_results = []
     for comp in competitions:
         code, season = comp.get("code"), comp.get("season")

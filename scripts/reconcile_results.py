@@ -8,6 +8,7 @@ HISTORY = Path("data/prediction-history.jsonl")
 SETTLEMENTS = Path("data/prediction-settlements.json")
 ANALYTICS = Path("data/analytics.json")
 RETENTION_DAYS = 14
+SELECTION_RULE = "p80-lift5-v1"  # must match update_fixtures.py
 MAX_WINDOW_DAYS = 10
 RECHECK_DAYS = 3
 MAX_ID_LOOKUPS = 5
@@ -122,6 +123,15 @@ def outcomes(home,away):
         outcomes[f"Away under {line + 0.5:g} goals"] = away < threshold
     return outcomes
 
+def half_time_outcomes(match):
+    node=(match.get("score") or {}).get("halfTime") or {}
+    home,away=node.get("home"),node.get("away")
+    if not isinstance(home,int) or not isinstance(away,int) or home<0 or away<0:
+        return {}
+    total=home+away
+    return {"1H Over 0.5 goals":total>=1,"1H Over 1.5 goals":total>=2,
+            "1H Home win":home>away,"1H Draw":home==away,"1H Away win":away>home}
+
 def reconcile(records,matches,previous=None,now=None):
     now=now or datetime.now(timezone.utc)
     previous=previous or {}
@@ -143,7 +153,7 @@ def reconcile(records,matches,previous=None,now=None):
             else:
                 home,away=result
                 entry.update({"settlement_status":"settled","home_goals":home,"away_goals":away,
-                    "outcomes":outcomes(home,away),"settled_at":old.get("settled_at") or now.isoformat(timespec="seconds"),
+                    "outcomes":{**outcomes(home,away),**half_time_outcomes(match)},"settled_at":old.get("settled_at") or now.isoformat(timespec="seconds"),
                     "correction_count":old.get("correction_count",0)+(1 if old.get("home_goals") is not None and (old.get("home_goals"),old.get("away_goals"))!=(home,away) else 0)})
         elif status=="CANCELLED":
             entry.update({"settlement_status":"void","reason":"Fixture cancelled"})
@@ -183,7 +193,7 @@ def build_analytics(records,settlements,generated_at=None):
             try: p=float(selection["probability"])/100
             except (TypeError,ValueError,KeyError): continue
             if not 0<=p<=1: continue
-            groups.setdefault((version,market),[]).append((p,bool(outcomes_map[market]),bool(selection.get("qualifies"))))
+            groups.setdefault((version,market),[]).append((p,bool(outcomes_map[market]),bool(selection.get("qualifies")) and rec.get("selection_rule")==SELECTION_RULE))
     models={}
     for (version,market),rows in sorted(groups.items()):
         all_rows=[(p,y) for p,y,q in rows]
@@ -204,7 +214,7 @@ def build_analytics(records,settlements,generated_at=None):
         "history_records":len(records),"settled_fixtures":len(settled_ids),
         "pending_fixtures":len(fixture_ids-settled_ids-void_ids),
         "void_fixtures":sum(1 for v in settlements.values() if v.get("settlement_status")=="void"),
-        "models":models,"limitations":["No ROI is calculated because pre-match odds were not archived.",
+        "selection_rule":SELECTION_RULE,"models":models,"limitations":["Pick results count only predictions recorded under the current selection rule.","No ROI is calculated because pre-match odds were not archived.",
         "Small samples are descriptive, not proof of predictive skill.","Model versions are kept separate."]}
 
 def main():

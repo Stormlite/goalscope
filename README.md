@@ -81,4 +81,17 @@ The service worker now requests the network first for pages and assets, then upd
 
 The current Poisson scoreline distribution now publishes experimental probabilities for 1X2, double chance, total goals Over/Under 0.5–3.5, BTTS Yes/No, and home/away team totals Over/Under 0.5–3.5. These are mathematically derived from the same joint home/away goal distribution; they are not independent data-driven models. The chronological backtest and result-settlement outcome map cover the expanded markets, so each can be evaluated against its own earlier-match league-frequency baseline and later settled results.
 
-Markets that need separate event data are deliberately not generated: first-half goals require verified half-time score history; corners and cards require reliable event-statistics coverage. They remain withheld until a suitable no-cost provider is verified. No full-time score is used to invent a first-half, corner or card estimate.
+Markets that need separate event data are not generated: corners and cards require reliable event-statistics coverage. They remain withheld until a suitable no-cost provider is verified. No full-time score is used to invent a first-half, corner or card estimate.
+
+
+## Pick rule p80-lift5-v1
+
+A qualifying pick needs a probability of at least 80% and at least 5 points above that league's earlier rate for the market. The 5-point margin is a chosen starting value. Keep it fixed while collecting evidence. Over 0.5 markets are never picks. Without a league rate (API-Football fallback), nothing qualifies.
+
+## First-half model v0.1
+
+Uses `score.halfTime` only, with stronger shrinkage than the full-time model. Publishes over 0.5, over 1.5 and the half-time result. It is withheld when a team has fewer than six usable matches in its home or away split.
+
+## Promotion rule (set before seeing results)
+
+Promote a challenger for a market only with at least 300 settled fixtures, lower Brier score and log loss than both the current model and the baseline on the same fixtures, and a 95% bootstrap interval for the improvement that stays above zero.

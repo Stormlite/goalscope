@@ -32,10 +32,10 @@ function renderFeed() {
     return;
   }
   feed.innerHTML = rows.map(item => {
-    const qualifyingSelections = (item.selections || []).filter(selection => selection.qualifies === true);
+    const qualifyingSelections = [...(item.selections || []), ...(item.first_half?.selections || [])].filter(selection => selection.qualifies === true);
     const markets = qualifyingSelections.map(selection =>
       '<div class="selection"><span>' + escapeHtml(selection.market) +
-      ' <em class="qualifies">≥80% qualifying</em></span><strong>' +
+      ' <em class="qualifies">qualifying pick</em></span><strong>' +
       Number(selection.probability).toFixed(1) + '%</strong></div>'
     ).join('');
     const noQualifiedMarkets = item.model_status === 'experimental_estimate' && !markets
@@ -48,8 +48,13 @@ function renderFeed() {
     const accraTime = Number.isFinite(kickoff.getTime())
       ? new Intl.DateTimeFormat('en-GH', { timeZone: 'Africa/Accra', dateStyle: 'medium', timeStyle: 'short' }).format(kickoff) + ' GMT'
       : 'Kickoff time pending';
+    const half = item.first_half?.selections || [];
+    const firstHalf = half.length
+      ? '<p class="model-caption">First half (experimental): ' + half.map(s =>
+          escapeHtml(s.market.replace('1H ', '')) + ' ' + Number(s.probability).toFixed(1) + '%').join(' · ') + '</p>'
+      : '';
     const modelVersion = item.model || predictionData.model_version || 'Model version unavailable';
-    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + '</article>';
+    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + firstHalf + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + '</article>';
   }).join('');
 }
 document.querySelectorAll('.tab').forEach(button => {
@@ -154,7 +159,8 @@ async function loadBacktest() {
     const versions = Object.entries(data.versions || {});
     const names = {
       'poisson-home-away-v0.2-equal-weight-backtest': 'v0.2 · Equal-weight baseline',
-      'poisson-home-away-v0.3-recency-backtest': 'v0.3 · 90-day recency'
+      'poisson-firsthalf-v0.1-backtest': 'First half v0.1',
+      'poisson-scoreline-v0.4.1-recency-backtest': 'v0.4.1 · 90-day recency'
     };
     host.innerHTML = '<div class="backtest-heading"><div><p class="eyebrow">MODEL VALIDATION</p><h3>Chronological walk-forward backtest</h3></div><span>' +
       (data.competitions || []).length + ' competitions</span></div>' +

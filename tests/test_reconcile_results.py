@@ -48,6 +48,7 @@ class SettlementTests(unittest.TestCase):
         self.assertEqual(data["pending_fixtures"],2)
     def test_metrics_all_and_qualifying_separate(self):
         rows=[record(selections=[{"market":"Over 1.5 goals","probability":80,"qualifies":True}])]
+        rows[0]["selection_rule"]=rr.SELECTION_RULE
         settlement={"1":{"settlement_status":"settled","outcomes":{"Over 1.5 goals":True}}}
         block=rr.build_analytics(rows,settlement)["models"]["v-test"]["Over 1.5 goals"]
         self.assertEqual(block["all_predictions"]["sample_size"],1)
@@ -82,5 +83,21 @@ class FetchWindowTests(unittest.TestCase):
             out=rr.fetch_results("x",[record(1,"2026-12-27 12:00:00")],{},self.today)
         self.assertEqual(paths,["matches?dateFrom=2026-12-27&dateTo=2026-12-28","matches/1"])
         self.assertEqual(out[0]["status"],"POSTPONED")
+
+class FirstHalfAndRuleTests(unittest.TestCase):
+    def test_half_time_markets_settle_only_with_a_half_time_score(self):
+        now=datetime(2026,12,28,tzinfo=timezone.utc)
+        full={"fullTime":{"home":2,"away":1}}
+        without=rr.reconcile([record()],[match("FINISHED",full)],now=now)["1"]["outcomes"]
+        self.assertNotIn("1H Draw",without)
+        score={**full,"halfTime":{"home":0,"away":0}}
+        out=rr.reconcile([record()],[match("FINISHED",score)],now=now)["1"]["outcomes"]
+        self.assertTrue(out["1H Draw"]); self.assertFalse(out["1H Over 0.5 goals"])
+
+    def test_picks_from_an_older_rule_are_not_counted(self):
+        settlement={"1":{"settlement_status":"settled","outcomes":{"Over 1.5 goals":True}}}
+        block=rr.build_analytics([record()],settlement)["models"]["v-test"]["Over 1.5 goals"]
+        self.assertEqual(block["all_predictions"]["sample_size"],1)
+        self.assertEqual(block["qualifying_picks"]["sample_size"],0)
 
 if __name__=="__main__": unittest.main()
