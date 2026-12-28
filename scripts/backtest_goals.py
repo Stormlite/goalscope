@@ -60,6 +60,15 @@ def metric(rows):
     return {"sample_size": n, "accuracy_percent": round(hits/n*100,2),
             "brier_score": round(brier,5), "log_loss": round(logloss,5)}
 
+def base_rates(prior_matches):
+    """Laplace-smoothed league frequencies using only matches before the target kickoff."""
+    results = [market_outcomes(*score_90(match)) for match in prior_matches
+               if score_90(match) is not None]
+    if not results:
+        return {}
+    return {name: (sum(row[name] for row in results) + 1) / (len(results) + 2)
+            for name in results[0]}
+
 def evaluate_competition(code, season, matches):
     finished = []
     for match in matches:
@@ -92,18 +101,21 @@ def evaluate_competition(code, season, matches):
             goals = score_90(target)
             actual = market_outcomes(*goals)
             block = output[version]["markets"]
+            baseline = base_rates(prior_matches)
             for selection in estimate["selections"]:
                 name = selection["market"]
-                item = block.setdefault(name, {"all": [], "qualifying": []})
+                item = block.setdefault(name, {"all": [], "qualifying": [], "baseline": []})
                 row = {"p": selection["probability"] / 100.0, "y": actual[name]}
                 item["all"].append(row)
                 if selection["qualifies"]:
                     item["qualifying"].append(row)
+                if name in baseline:
+                    item["baseline"].append({"p": baseline[name], "y": actual[name]})
     for version, result in output.items():
         result["_rows"] = {
             market: {
                 group: [(row["p"], row["y"]) for row in block[group]]
-                for group in ("all", "qualifying")
+                for group in ("all", "qualifying", "baseline")
             }
             for market, block in result["markets"].items()
         }
@@ -111,6 +123,7 @@ def evaluate_competition(code, season, matches):
             market: {
                 "all_predictions": metric([(x["p"],x["y"]) for x in block["all"]]),
                 "qualifying_picks": metric([(x["p"],x["y"]) for x in block["qualifying"]]),
+                "baseline": metric([(x["p"],x["y"]) for x in block["baseline"]]),
             }
             for market, block in sorted(result["markets"].items())
         }
@@ -135,14 +148,16 @@ def build_backtest(competitions, generated_at=None):
             dest["evaluated_fixtures"] += values["evaluated_fixtures"]
             dest["withheld_fixtures"] += values["withheld_fixtures"]
             for market, groups in values["_rows"].items():
-                target = dest["_rows"].setdefault(market, {"all": [], "qualifying": []})
+                target = dest["_rows"].setdefault(market, {"all": [], "qualifying": [], "baseline": []})
                 target["all"].extend(groups["all"])
                 target["qualifying"].extend(groups["qualifying"])
+                target["baseline"].extend(groups["baseline"])
     for version, values in aggregate.items():
         values["markets"] = {
             market: {
                 "all_predictions": metric(groups["all"]),
                 "qualifying_picks": metric(groups["qualifying"]),
+                "baseline": metric(groups["baseline"]),
             }
             for market, groups in sorted(values["_rows"].items())
         }
@@ -159,6 +174,7 @@ def build_backtest(competitions, generated_at=None):
             "No lineups, injuries, suspensions, odds, schedule congestion or opponent-strength features are included.",
             "Historical coverage and competition availability are limited by the free data provider.",
             "Model versions are compared on the same available fixture sample; insufficient pre-match samples are withheld.",
+            "Baseline: each league's prior market frequency, evaluated on the same fixtures as the model.",
             "A small sample cannot establish predictive skill; report sample sizes and uncertainty."
         ]
     }
