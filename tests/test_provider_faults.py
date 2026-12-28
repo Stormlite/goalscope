@@ -19,6 +19,10 @@ def server_error():
 
 
 class ProviderFaultTests(unittest.TestCase):
+    def test_provider_errors_are_reduced_to_safe_codes(self):
+        self.assertEqual(uf.short_error_code(RuntimeError("raw token or provider response")), "PROVIDER_REQUEST_FAILED")
+        self.assertEqual(uf.short_error_code(server_error()), "HTTP_500")
+
     def test_server_error_is_retried(self):
         responses = [server_error(), io.BytesIO(b'{"ok": 1}')]
         with mock.patch.object(uf.urllib.request, "urlopen", side_effect=responses), \
