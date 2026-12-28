@@ -756,7 +756,6 @@ function renderResearchCentre() {
       '<div class="research-model-grid">' + panel('Full-time goals model', fullSnapshot) +
       panel('First-half goals model', halfSnapshot) + '</div></details></div></details></article>';
   }).join('');
-  }).join('');
   const search = document.getElementById('research-search');
   const pickFilter = document.getElementById('research-pick-filter');
   const count = document.getElementById('research-result-count');
@@ -784,4 +783,4 @@ function renderResearchCentre() {
     pickFilter.dataset.bound = 'true';
   }
   filterResearchFixtures();
-}}
+}
