@@ -94,6 +94,24 @@ class PipelineTests(unittest.TestCase):
         over05=next(x for x in estimate["selections"] if x["market"]=="Over 0.5 goals")
         self.assertFalse(over05["qualifies"])
 
+    def test_full_time_estimate_captures_exact_pre_match_features(self):
+        fixture = {"league_id": "T", "season": "2026", "home_id": 1, "away_id": 2}
+        team = {"home_played": 8, "home_weight": 7.5, "home_for_weighted": 12.0,
+                "home_against_weighted": 6.0, "away_played": 8, "away_weight": 7.5,
+                "away_for_weighted": 9.0, "away_against_weighted": 7.5}
+        model = {"teams": {1: team, 2: team}, "home_avg": 1.5, "away_avg": 1.2,
+                 "base_rates": {"Under 2.5 goals": 0.52}, "provider": "test-provider",
+                 "as_of_utc": "2026-12-28T12:00:00+00:00"}
+        estimate, reason = uf.estimate_fixture(fixture, {("T", "2026"): model})
+        self.assertIsNone(reason)
+        snapshot = estimate["feature_snapshot"]
+        self.assertEqual(snapshot["schema_version"], "goalscope-features-v1")
+        self.assertEqual(snapshot["provider"], "test-provider")
+        self.assertEqual(snapshot["as_of_utc"], "2026-12-28T12:00:00+00:00")
+        self.assertEqual(snapshot["home_team"]["home_matches"], 8)
+        self.assertEqual(snapshot["home_team"]["effective_matches"], 7.5)
+        self.assertIn("expected_goals", snapshot)
+        self.assertEqual(snapshot["league_market_rates"]["Under 2.5 goals"], 0.52)
     def test_corrupt_history_fails_loudly(self):
         old = os.getcwd()
         with tempfile.TemporaryDirectory() as tmp:
