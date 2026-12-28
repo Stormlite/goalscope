@@ -152,7 +152,7 @@ def estimate_fixture(fixture, league_models):
     away_lambda = max(0.15, min(3.8, away_attack * home_defence / a_avg))
     markets = model_markets(home_lambda, away_lambda)
     selections = [
-        {"market": name, "probability": round(prob, 1), "qualifies": prob >= SELECTION_THRESHOLD}
+        {"market": name, "probability": round(prob, 1), "qualifies": name != "Over 0.5 goals" and prob >= SELECTION_THRESHOLD}
         for name, prob in markets.items()
     ]
     return {
