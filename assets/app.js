@@ -309,6 +309,7 @@ async function loadLiveScoreboard() {
           row.baseline_probability !== undefined && Number.isFinite(Number(row.baseline_probability)) &&
           Number(row.baseline_probability) >= 0 && Number(row.baseline_probability) <= 1);
         const baseline = metrics(baselineRows, 'baseline_probability');
+        const matchedModel = metrics(baselineRows);
         const competitions = new Map();
         group.forEach(row => {
           const name = row.competition || 'Competition unavailable';
@@ -332,8 +333,8 @@ async function loadLiveScoreboard() {
           (baseline.n ? '<p>Matched estimates: ' + baseline.n + ' / ' + all.n +
             ' · Accuracy ' + pct(baseline.accuracy) + ' · Brier ' + fmt(baseline.brier) +
             ' · Log loss ' + fmt(baseline.logLoss) + '</p>' +
-            '<p>Model minus baseline: Brier ' + (all.brier - metrics(baselineRows).brier).toFixed(3) +
-            ' · Log loss ' + (all.logLoss - baseline.logLoss).toFixed(3) +
+            '<p>Model minus baseline: Brier ' + (matchedModel.brier - baseline.brier).toFixed(3) +
+            ' · Log loss ' + (matchedModel.logLoss - baseline.logLoss).toFixed(3) +
             ' (negative favours the model). Comparisons use the matched subset only.</p>' :
             '<p>Not available yet for this market. New predictions will carry a league-rate probability when the provider supplies the underlying match history.</p>') +
           '</div>' +
