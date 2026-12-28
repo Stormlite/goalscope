@@ -48,7 +48,14 @@ function renderFeed() {
   }
   if (activeView === 'markets' && marketFeedMeta) marketFeedMeta.textContent = rows.length + ' upcoming fixtures · ' + (marketFilter === 'all' ? 'all available markets' : marketFilter + ' markets');
   host.innerHTML = rows.map(item => {
-    const qualifyingSelections = [...(item.selections || []), ...(item.first_half?.selections || [])].filter(selection => selection.qualifies === true);
+    const qualifyingSelections = [...(item.selections || []), ...(item.first_half?.selections || [])].filter(selection => {
+      if (selection.qualifies !== true || activeView !== 'markets' || marketFilter === 'all') return selection.qualifies === true;
+      if (marketFilter === 'goals') return /^(Over|Under) |^(Home|Away) (under|over) /.test(selection.market);
+      if (marketFilter === 'btts') return /Both teams/.test(selection.market);
+      if (marketFilter === 'outcomes') return ['Home win','Draw','Away win','Home or draw','Draw or away','Home or away'].includes(selection.market);
+      if (marketFilter === 'firsthalf') return selection.market.startsWith('1H ');
+      return true;
+    });
     const markets = qualifyingSelections.map(selection =>
       '<div class="selection"><span>' + escapeHtml(selection.market) +
       ' <em class="qualifies">qualifying pick</em></span><strong>' +
@@ -187,6 +194,7 @@ document.querySelectorAll('[data-view-link]').forEach(link => link.addEventListe
   showView(link.dataset.viewLink);
 }));
 window.addEventListener('hashchange', () => showView(location.hash.replace('#', ''), false));
+window.addEventListener('popstate', () => showView(location.hash.replace('#', ''), false));
 showView(activeView, false);
 
 // Enable the installable iPhone home-screen experience.
