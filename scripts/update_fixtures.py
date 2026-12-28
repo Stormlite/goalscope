@@ -94,13 +94,17 @@ def model_markets(home_lambda, away_lambda):
     return {name: probability * 100 for name, probability in markets.items()}
 
 def safe_crest_url(value):
-    """Accept only absolute HTTPS team-crest URLs from the configured provider."""
+    """Accept real absolute HTTPS team-crest URLs, excluding provider placeholders."""
     if not isinstance(value, str):
         return None
-    parsed = urllib.parse.urlsplit(value.strip())
+    cleaned = value.strip()
+    parsed = urllib.parse.urlsplit(cleaned)
     if parsed.scheme != "https" or not parsed.netloc:
         return None
-    return value.strip()
+    # football-data.org uses this generic image when a team's crest is missing.
+    if parsed.path.rsplit("/", 1)[-1].lower() == "404.png":
+        return None
+    return cleaned
 
 
 def number(value):

@@ -26,6 +26,8 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(uf.safe_crest_url("https://crests.example/team.png"), "https://crests.example/team.png")
         self.assertIsNone(uf.safe_crest_url("http://crests.example/team.png"))
         self.assertIsNone(uf.safe_crest_url("javascript:alert(1)"))
+        self.assertIsNone(uf.safe_crest_url("https://crests.football-data.org/404.png"))
+        self.assertIsNone(uf.safe_crest_url("https://example.com/assets/404.PNG"))
         self.assertIsNone(uf.safe_crest_url(None))
 
     def test_reads_v4_score_keys(self):
