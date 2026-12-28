@@ -273,7 +273,7 @@ async function loadLiveScoreboard() {
         Number(row.predicted_probability) >= 0 && Number(row.predicted_probability) <= 1 &&
         typeof row.actual_outcome === 'boolean' && row.fixture_id != null);
     const unique = new Map();
-    rows.forEach(row => unique.set([row.fixture_id, row.model_version, row.market].join('|'), row));
+    rows.forEach(row => { const key = [row.fixture_id, row.model_version, row.market].join('|'); if (!unique.has(key)) unique.set(key, row); });
     const cleanRows = [...unique.values()];
     const models = new Map();
     cleanRows.forEach(row => {
