@@ -36,15 +36,31 @@ jobs:
         run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/backtest_goals.py
       - name: Run tests
         run: python -m unittest discover -s tests -v
+      - name: Test service worker
+        run: node --test tests/sw.test.js
       - name: Fetch fixtures for today and the next two days
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/update_fixtures.py
       - name: Reconcile completed predictions and calculate analytics
+        id: reconcile
+        continue-on-error: true
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/reconcile_results.py
+      - name: Record reconciliation warning without blocking fixture publication
+        if: steps.reconcile.outcome == 'failure'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/predictions.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          warnings = data.setdefault("pipeline_warnings", [])
+          warnings.append("Result reconciliation failed during this refresh. Fixture predictions were still published; settlement and analytics data may be stale.")
+          path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+          PY
       - name: Build browser-friendly prediction history
         run: python scripts/build_history.py
       - name: Validate generated data
