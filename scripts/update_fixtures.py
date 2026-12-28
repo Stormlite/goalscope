@@ -103,7 +103,9 @@ def build_league_model(standings_response):
             continue
         teams[team_id] = {
             "home_played": hgp, "home_for": hgf, "home_against": hga,
+            "home_weight": hgp, "home_for_weighted": hgf, "home_against_weighted": hga,
             "away_played": agp, "away_for": agf, "away_against": aga,
+            "away_weight": agp, "away_for_weighted": agf, "away_against_weighted": aga,
         }
         home_played += hgp
         away_played += agp
