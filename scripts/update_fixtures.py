@@ -697,6 +697,9 @@ def main():
     modeled = 0
     qualified = 0
     for fixture in fixtures:
+        if fixture.get("status") not in UPCOMING_STATUSES or datetime.strptime(fixture["kickoff_utc"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) <= now:
+            fixture["model_status"] = "not_applicable_live_or_finished"
+            continue
         estimate, reason = estimate_fixture(fixture, league_models)
         if estimate:
             fixture.update(estimate)
