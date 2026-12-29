@@ -363,3 +363,32 @@ button,input,select{font:inherit}
 .top-picks-disclaimer,.top-picks-empty{font-size:10px;line-height:1.5;color:var(--muted);margin:11px 0 0}
 .top-picks-empty{padding:13px;border:1px dashed #34465d;border-radius:10px}
 @media(max-width:480px){.fixture-matchup{gap:6px}.fixture-team-mark{width:30px;height:30px;flex-basis:30px}.fixture-matchup h3{font-size:13px}.top-picks{padding:13px}.top-pick-teams{gap:5px}.top-pick-teams strong{font-size:10px}.top-pick-teams .fixture-team-mark{width:24px;height:24px;flex-basis:24px}}
+
+/* Yesterday results and compact prediction history */
+.daily-result-card{padding:15px;border:1px solid #293e57;border-radius:13px;background:linear-gradient(145deg,#142238,#101a2a)}
+.daily-result-matchup{display:grid;grid-template-columns:38px minmax(0,1fr) auto minmax(0,1fr) 38px;align-items:center;gap:9px;margin:13px 0 8px}
+.daily-result-matchup>strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.daily-result-matchup>strong:nth-of-type(2){text-align:right}
+.daily-result-score{font:700 20px 'Space Grotesk';white-space:nowrap}
+.daily-result-status{font-size:11px;text-align:center;max-width:76px}
+.daily-result-meta{color:var(--muted);font-size:11px}
+.daily-final{color:#83e6b5}.daily-not-final{color:#e8bd68}
+.history-all-markets{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.history-all-markets>summary{cursor:pointer;color:var(--muted);font-size:11px;font-weight:650;list-style:none}
+.history-all-markets>summary::-webkit-details-marker{display:none}
+.history-all-markets>summary:after{content:"＋";float:right;color:var(--green)}
+.history-all-markets[open]>summary:after{content:"−"}
+.history-all-markets .history-selections{margin-top:9px}
+@media(max-width:420px){.daily-result-matchup{grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr) 30px;gap:6px}.daily-result-matchup>strong{font-size:11px}.daily-result-score{font-size:17px}.daily-result-card{padding:12px}}
+
+.daily-picks{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.daily-picks-heading{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:7px}
+.daily-pick-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;font-size:12px}
+.daily-pick-row>span{min-width:0;overflow-wrap:anywhere}
+.daily-pick-row>strong{font-variant-numeric:tabular-nums}
+.daily-pick-row>em{font-style:normal;font-size:11px;font-weight:650}
+.daily-no-pick{font-size:11px;color:var(--muted);margin:10px 0 0}
+
+.daily-live{color:#62dca3;font-weight:750}
+.daily-pending{color:#e9bd68;font-weight:650}
+.daily-status-separator{color:var(--muted);padding:0 2px}
