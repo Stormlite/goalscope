@@ -95,6 +95,8 @@ function renderDayOverview(host, offset) {
       competition: previous.competition || record.competition,
       home_team: previous.home_team || record.home_team,
       away_team: previous.away_team || record.away_team,
+      home_goals: previous.home_goals ?? record.home_goals,
+      away_goals: previous.away_goals ?? record.away_goals,
       predictionRecord: record
     });
   });
@@ -121,7 +123,7 @@ function renderDayOverview(host, offset) {
       const time = Number.isFinite(kickoff.getTime()) ? new Intl.DateTimeFormat('en-GH',{timeZone:'Africa/Accra',timeStyle:'short'}).format(kickoff) + ' GMT' : 'Kickoff unavailable';
       const picks = (record?.selections || []).filter(selection => selection.qualifies === true);
       const pickHtml = picks.length ? '<div class="daily-picks"><div class="daily-picks-heading">GoalScope qualifying picks</div>' + picks.map(selection => {
-        const result = selection.result === 'won' ? 'Won' : selection.result === 'lost' ? 'Lost' : selection.result === 'void' ? 'Void' : 'Pending settlement';
+        const result = voided ? 'Void' : selection.result === 'won' ? 'Won' : selection.result === 'lost' ? 'Lost' : 'Pending settlement';
         const resultClass = selection.result === 'won' ? 'won' : selection.result === 'lost' ? 'lost' : 'unsettled';
         return '<div class="daily-pick-row"><span>' + escapeHtml(selection.market) + '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong><em class="' + resultClass + '">' + result + '</em></div>';
       }).join('') + '</div>' : (record ? '<p class="daily-no-pick">No selection met the publication rule for this fixture.</p>' : '<p class="daily-no-pick">No archived GoalScope prediction for this fixture.</p>');
