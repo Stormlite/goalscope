@@ -114,11 +114,18 @@ function renderDayOverview(host, offset) {
   host.innerHTML = '<div class="feed-meta">' + rows.length + ' fixtures · ' + escapeHtml(dateKey) + ' · ' + title + '</div>' +
     rows.map(item => {
       const record = item.predictionRecord || predictions.get(String(item.id));
-      const status = record?.settlement_status || (item.is_final ? 'pending' : (item.status_code && item.status_code !== 'NS' ? item.status_code : 'pending'));
-      const settled = status === 'settled';
-      const voided = status === 'void';
+      const settlementStatus = record?.settlement_status || (item.is_final ? 'pending' : 'pending');
+      const settled = settlementStatus === 'settled';
+      const voided = settlementStatus === 'void';
+      const matchStatus = item.match_status || (item.is_final ? 'finished' : item.status_code === 'NS' || item.status === 'SCHEDULED' || item.status === 'TIMED' ? 'scheduled' : 'live');
+      const liveMinute = Number.isFinite(Number(item.elapsed_minute)) && item.elapsed_minute != null ? Math.max(0, Number(item.elapsed_minute)) : null;
+      const matchLabel = matchStatus === 'live' ? (liveMinute == null ? 'Started' : 'Live · ' + liveMinute + "'") :
+        matchStatus === 'finished' ? 'Match finished' :
+        matchStatus === 'scheduled' ? 'Not started' : String(matchStatus).replaceAll('_',' ');
       const hasScore = item.home_goals != null && item.away_goals != null;
-      const score = hasScore ? '<strong class="daily-result-score">' + item.home_goals + '–' + item.away_goals + '</strong>' : '<strong class="daily-result-status">' + (settled ? 'Settled' : voided ? 'Void' : 'Pending') + '</strong>';
+      const score = hasScore ? '<strong class="daily-result-score">' + item.home_goals + '–' + item.away_goals + '</strong>' : '<strong class="daily-result-status">' + (matchStatus === 'live' ? (liveMinute == null ? 'Started' : liveMinute + "'") : matchStatus === 'finished' ? 'FT' : '—') + '</strong>';
+      const settlementLabel = settled ? 'Settled' : voided ? 'Void' : record ? 'Pending settlement' : 'No published pick';
+      const settlementClass = settled ? 'daily-final' : voided ? 'daily-not-final' : 'daily-pending';
       const kickoff = new Date(String(item.kickoff || item.kickoff_utc || '').replace(' ', 'T') + (String(item.kickoff || '').includes('+') || String(item.kickoff || '').endsWith('Z') ? '' : 'Z'));
       const time = Number.isFinite(kickoff.getTime()) ? new Intl.DateTimeFormat('en-GH',{timeZone:'Africa/Accra',timeStyle:'short'}).format(kickoff) + ' GMT' : 'Kickoff unavailable';
       const picks = (record?.selections || []).filter(selection => selection.qualifies === true);
@@ -127,11 +134,11 @@ function renderDayOverview(host, offset) {
         const resultClass = selection.result === 'won' ? 'won' : selection.result === 'lost' ? 'lost' : 'unsettled';
         return '<div class="daily-pick-row"><span>' + escapeHtml(selection.market) + '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong><em class="' + resultClass + '">' + result + '</em></div>';
       }).join('') + '</div>' : (record ? '<p class="daily-no-pick">No selection met the publication rule for this fixture.</p>' : '<p class="daily-no-pick">No archived GoalScope prediction for this fixture.</p>');
-      const resultLabel = settled ? 'Settled' : voided ? 'Void' : record ? 'Pending settlement' : (item.status || 'Scheduled');
+      const resultLabel = settlementLabel;
       return '<article class="daily-result-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition unavailable') + ' · ' + escapeHtml(item.country || '') + '</div><div class="daily-result-matchup">' +
         teamMark(item.home_team, item.home_logo, 'H') + '<strong>' + escapeHtml(item.home_team || 'Home') + '</strong>' + score +
         '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, item.away_logo, 'A') +
-        '</div><div class="daily-result-meta">' + escapeHtml(time) + ' · <span class="' + (settled ? 'daily-final' : 'daily-not-final') + '">' + resultLabel + '</span></div>' + pickHtml + '</article>';
+        '</div><div class="daily-result-meta">' + escapeHtml(time) + ' · <span class="' + (matchStatus === 'finished' ? 'daily-final' : matchStatus === 'live' ? 'daily-live' : 'daily-not-final') + '">' + escapeHtml(matchLabel) + '</span><span class="daily-status-separator"> · </span><span class="' + settlementClass + '">' + escapeHtml(settlementLabel) + '</span></div>' + pickHtml + '</article>';
     }).join('') + '<p class="analytics-footnote">A match can finish before GoalScope settles its markets. Picks remain Pending until the settlement process confirms their outcomes.</p>';
 }
 async function loadDailyResults() {
