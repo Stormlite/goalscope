@@ -34,6 +34,8 @@ NEVER_PICK = {"Over 0.5 goals", "Home over 0.5 goals", "Away over 0.5 goals"}
 FIRST_HALF_VERSION = "poisson-firsthalf-v0.1-experimental"
 FIRST_HALF_PRIOR_MATCHES = 12.0  # half-time scores are sparser, so shrink harder
 UPCOMING_STATUSES = {"NS", "TBD"}
+ACTIVE_STATUSES = {"1H", "HT", "2H", "ET", "BT", "P", "LIVE"}
+TERMINAL_STATUSES = {"FT", "AET", "PEN", "CANC", "PST", "ABD", "AWD", "WO"}
 
 def api_get(api_key, endpoint, params):
     query = urllib.parse.urlencode(params)
@@ -432,14 +434,14 @@ def main_football_data(token):
     fixtures, competition_keys = [], []
     for item in matches_payload.get("matches", []):
         status = item.get("status")
-        if status not in {"SCHEDULED", "TIMED"}:
+        if status not in {"SCHEDULED", "TIMED", "IN_PLAY", "PAUSED", "FINISHED", "POSTPONED", "CANCELLED", "SUSPENDED"}:
             continue
         kickoff_text = item.get("utcDate") or ""
         try:
             kickoff = datetime.fromisoformat(kickoff_text.replace("Z", "+00:00"))
         except ValueError:
             continue
-        if kickoff <= now:
+        if kickoff.date() not in {today, tomorrow, today + timedelta(days=2)}:
             continue
         comp = item.get("competition") or {}
         season = item.get("season") or {}
@@ -462,6 +464,10 @@ def main_football_data(token):
             "away_team_logo": team_crest_url(away),
             "kickoff_utc": kickoff.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
             "status": status,
+            "match_status": ("live" if status in {"IN_PLAY", "PAUSED"} else
+                             "finished" if status == "FINISHED" else
+                             "scheduled" if status in {"SCHEDULED", "TIMED"} else status.lower()),
+            "elapsed_minute": None,
             "selections": [],
             "model_status": "pending",
         }
@@ -506,6 +512,9 @@ def main_football_data(token):
 
     modeled = qualified = 0
     for fixture in fixtures:
+        if fixture.get("status") not in {"SCHEDULED", "TIMED"} or datetime.strptime(fixture["kickoff_utc"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc) <= now:
+            fixture["model_status"] = "not_applicable_live_or_finished"
+            continue
         estimate, reason = estimate_fixture(fixture, league_models)
         if estimate:
             fixture.update(estimate)
@@ -637,7 +646,9 @@ def main():
             kickoff = datetime.fromisoformat(kickoff_text.replace("Z", "+00:00"))
         except ValueError:
             continue
-        if status not in UPCOMING_STATUSES or kickoff <= now:
+        if status not in UPCOMING_STATUSES | ACTIVE_STATUSES | TERMINAL_STATUSES:
+            continue
+        if kickoff.date() not in {today, tomorrow, day_after_tomorrow}:
             continue
         teams = item.get("teams") or {}
         league = item.get("league") or {}
@@ -656,6 +667,12 @@ def main():
             "away_team": away.get("name") or "Away team",
             "kickoff_utc": kickoff.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
             "status": status,
+            "match_status": ("live" if status in ACTIVE_STATUSES else
+                             "finished" if status in {"FT", "AET", "PEN"} else
+                             "scheduled" if status in UPCOMING_STATUSES else status.lower()),
+            "elapsed_minute": (fixture.get("status") or {}).get("elapsed"),
+            "home_goals": (item.get("goals") or {}).get("home"),
+            "away_goals": (item.get("goals") or {}).get("away"),
             "selections": [],
             "model_status": "pending",
         }
