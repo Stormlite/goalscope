@@ -127,7 +127,7 @@ function renderDayOverview(host, offset) {
         const resultClass = selection.result === 'won' ? 'won' : selection.result === 'lost' ? 'lost' : 'unsettled';
         return '<div class="daily-pick-row"><span>' + escapeHtml(selection.market) + '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong><em class="' + resultClass + '">' + result + '</em></div>';
       }).join('') + '</div>' : (record ? '<p class="daily-no-pick">No selection met the publication rule for this fixture.</p>' : '<p class="daily-no-pick">No archived GoalScope prediction for this fixture.</p>');
-      const resultLabel = settled ? 'Settled' : voided ? 'Void' : (item.status || 'Pending settlement');
+      const resultLabel = settled ? 'Settled' : voided ? 'Void' : record ? 'Pending settlement' : (item.status || 'Scheduled');
       return '<article class="daily-result-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition unavailable') + ' · ' + escapeHtml(item.country || '') + '</div><div class="daily-result-matchup">' +
         teamMark(item.home_team, item.home_logo, 'H') + '<strong>' + escapeHtml(item.home_team || 'Home') + '</strong>' + score +
         '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, item.away_logo, 'A') +
