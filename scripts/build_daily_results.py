@@ -65,22 +65,32 @@ def build_report(response, target_date, generated_at=None):
 
 
 def fetch(api_key, target_date):
-    query = urllib.parse.urlencode({"date": target_date.isoformat(), "timezone": "Africa/Accra"})
-    request = urllib.request.Request(
-        f"{BASE_URL}/fixtures?{query}",
-        headers={"x-apisports-key": api_key, "Accept": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"API_FOOTBALL_HTTP_{exc.code}") from exc
-    except (urllib.error.URLError, TimeoutError) as exc:
-        raise RuntimeError("API_FOOTBALL_NETWORK_ERROR") from exc
-    if payload.get("errors"):
-        raise RuntimeError("API_FOOTBALL_RESPONSE_ERROR")
-    return payload.get("response") or []
-
+    fixtures = []
+    page = 1
+    total_pages = 1
+    while page <= total_pages:
+        query = urllib.parse.urlencode({"date": target_date.isoformat(), "timezone": "Africa/Accra", "page": page})
+        request = urllib.request.Request(
+            f"{BASE_URL}/fixtures?{query}",
+            headers={"x-apisports-key": api_key, "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raise RuntimeError(f"API_FOOTBALL_HTTP_{exc.code}") from exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            raise RuntimeError("API_FOOTBALL_NETWORK_ERROR") from exc
+        if payload.get("errors"):
+            raise RuntimeError("API_FOOTBALL_RESPONSE_ERROR")
+        fixtures.extend(payload.get("response") or [])
+        paging = payload.get("paging") or {}
+        total_pages = max(1, int(paging.get("total") or 1))
+        page += 1
+        if page <= total_pages:
+            import time
+            time.sleep(6.5)
+    return fixtures
 
 def main():
     key = os.environ.get("API_FOOTBALL_KEY", "").strip()
