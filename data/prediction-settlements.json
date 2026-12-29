@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T23:12:25+00:00",
+  "updated_at": "2026-12-29T04:39:54+00:00",
   "retention_days": 14,
   "fixtures": {
     "560703": {
@@ -8,7 +8,7 @@
       "home_team": "Manchester United FC",
       "away_team": "Nottingham Forest FC",
       "competition": "Premier League",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 2,
       "away_goals": 0,
@@ -60,7 +60,7 @@
       "home_team": "Crystal Palace FC",
       "away_team": "Arsenal FC",
       "competition": "Premier League",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 1,
       "away_goals": 1,
@@ -112,7 +112,7 @@
       "home_team": "Coventry City FC",
       "away_team": "Chelsea FC",
       "competition": "Premier League",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 1,
       "away_goals": 3,
@@ -164,7 +164,7 @@
       "home_team": "FC Porto",
       "away_team": "CD Nacional",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 3,
       "away_goals": 1,
@@ -216,7 +216,7 @@
       "home_team": "CD Santa Clara",
       "away_team": "CF Estrela da Amadora",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 4,
       "away_goals": 0,
@@ -268,7 +268,7 @@
       "home_team": "Gil Vicente FC",
       "away_team": "FC Arouca",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 1,
       "away_goals": 1,
@@ -320,7 +320,7 @@
       "home_team": "CS Marítimo",
       "away_team": "Sporting Clube de Braga",
       "competition": "Primeira Liga",
-      "updated_at": "2026-12-28T23:12:25+00:00",
+      "updated_at": "2026-12-29T04:39:54+00:00",
       "settlement_status": "settled",
       "home_goals": 0,
       "away_goals": 2,
@@ -365,6 +365,176 @@
       },
       "settled_at": "2026-12-28T20:02:15+00:00",
       "correction_count": 0
+    },
+    "567393": {
+      "fixture_id": 567393,
+      "status": "TIMED",
+      "home_team": "Casa Pia AC",
+      "away_team": "FC Famalicão",
+      "competition": "Primeira Liga",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "560719": {
+      "fixture_id": 560719,
+      "status": "TIMED",
+      "home_team": "Tottenham Hotspur FC",
+      "away_team": "Brighton & Hove Albion FC",
+      "competition": "Premier League",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "560716": {
+      "fixture_id": 560716,
+      "status": "TIMED",
+      "home_team": "Hull City AFC",
+      "away_team": "Leeds United FC",
+      "competition": "Premier League",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562048": {
+      "fixture_id": 562048,
+      "status": "SCHEDULED",
+      "home_team": "Millwall FC",
+      "away_team": "Portsmouth FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "560720": {
+      "fixture_id": 560720,
+      "status": "TIMED",
+      "home_team": "Everton FC",
+      "away_team": "Manchester City FC",
+      "competition": "Premier League",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "567397": {
+      "fixture_id": 567397,
+      "status": "TIMED",
+      "home_team": "Sport Lisboa e Benfica",
+      "away_team": "Sporting Clube de Portugal",
+      "competition": "Primeira Liga",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562044": {
+      "fixture_id": 562044,
+      "status": "SCHEDULED",
+      "home_team": "Wrexham AFC",
+      "away_team": "Blackburn Rovers FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562038": {
+      "fixture_id": 562038,
+      "status": "SCHEDULED",
+      "home_team": "Derby County FC",
+      "away_team": "Sheffield United FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562040": {
+      "fixture_id": 562040,
+      "status": "SCHEDULED",
+      "home_team": "Watford FC",
+      "away_team": "Wolverhampton Wanderers FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562046": {
+      "fixture_id": 562046,
+      "status": "SCHEDULED",
+      "home_team": "Middlesbrough FC",
+      "away_team": "Bolton Wanderers FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562042": {
+      "fixture_id": 562042,
+      "status": "SCHEDULED",
+      "home_team": "Norwich City FC",
+      "away_team": "Charlton Athletic FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562043": {
+      "fixture_id": 562043,
+      "status": "SCHEDULED",
+      "home_team": "Burnley FC",
+      "away_team": "Lincoln City FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562039": {
+      "fixture_id": 562039,
+      "status": "SCHEDULED",
+      "home_team": "Swansea City AFC",
+      "away_team": "Queens Park Rangers FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562037": {
+      "fixture_id": 562037,
+      "status": "SCHEDULED",
+      "home_team": "West Bromwich Albion FC",
+      "away_team": "Preston North End FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562047": {
+      "fixture_id": 562047,
+      "status": "SCHEDULED",
+      "home_team": "Bristol City FC",
+      "away_team": "Stoke City FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562045": {
+      "fixture_id": 562045,
+      "status": "SCHEDULED",
+      "home_team": "Birmingham City FC",
+      "away_team": "Cardiff City FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
+    },
+    "562041": {
+      "fixture_id": 562041,
+      "status": "SCHEDULED",
+      "home_team": "Southampton FC",
+      "away_team": "West Ham United FC",
+      "competition": "Championship",
+      "updated_at": "2026-12-29T04:39:54+00:00",
+      "settlement_status": "pending",
+      "reason": "Awaiting final result"
     }
   }
 }
