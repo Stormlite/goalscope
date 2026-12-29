@@ -100,7 +100,14 @@ function renderDayOverview(host, offset) {
       predictionRecord: record
     });
   });
-  const rows = [...rowsById.values()].sort((a,b) => String(a.kickoff || a.kickoff_utc || '').localeCompare(String(b.kickoff || b.kickoff_utc || '')));
+  const rows = [...rowsById.values()].sort((a,b) => {
+    if (offset === -1) {
+      const aPicked = (a.predictionRecord?.selections || []).some(selection => selection.qualifies === true);
+      const bPicked = (b.predictionRecord?.selections || []).some(selection => selection.qualifies === true);
+      if (aPicked !== bPicked) return aPicked ? -1 : 1;
+    }
+    return String(a.kickoff || a.kickoff_utc || '').localeCompare(String(b.kickoff || b.kickoff_utc || ''));
+  });
   if (!rows.length) {
     const waiting = offset === -1 && dailyResultsLoadError;
     host.innerHTML = '<div class="empty-state">' + (waiting
