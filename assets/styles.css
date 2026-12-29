@@ -388,3 +388,7 @@ button,input,select{font:inherit}
 .daily-pick-row>strong{font-variant-numeric:tabular-nums}
 .daily-pick-row>em{font-style:normal;font-size:11px;font-weight:650}
 .daily-no-pick{font-size:11px;color:var(--muted);margin:10px 0 0}
+
+.daily-live{color:#62dca3;font-weight:750}
+.daily-pending{color:#e9bd68;font-weight:650}
+.daily-status-separator{color:var(--muted);padding:0 2px}
