@@ -653,21 +653,22 @@ async function loadPredictionHistory() {
         : 'Kickoff unavailable';
       const score = state === 'settled' && row.home_goals != null && row.away_goals != null
         ? '<span class="history-score">Final: ' + row.home_goals + '–' + row.away_goals + '</span>' : '';
-      const selections = (row.selections || []).filter(item => selectedMarket === 'all' || item.market === selectedMarket)
-        .map(item => {
-          const result = item.result;
-          const resultLabel = result === 'won' ? 'Won' : result === 'lost' ? 'Lost' : 'Unsettled';
-          const resultClass = result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'unsettled';
-          return '<div class="history-selection"><span>' + escapeHtml(item.market) +
-            (item.qualifies ? ' <em>80%+ pick</em>' : '') + '</span><strong>' +
-            Number(item.probability).toFixed(1) + '%</strong><small class="' + resultClass + '">' + resultLabel + '</small></div>';
-        }).join('');
+      const allSelections = (row.selections || []).filter(item => selectedMarket === 'all' || item.market === selectedMarket);
+      const visibleSelections = selectedMarket === 'all' ? allSelections.filter(item => item.qualifies === true) : allSelections;
+      const renderHistorySelection = item => {
+        const result = item.result;
+        const resultLabel = result === 'won' ? 'Won' : result === 'lost' ? 'Lost' : 'Unsettled';
+        const resultClass = result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'unsettled';
+        return '<div class="history-selection"><span>' + escapeHtml(item.market) + (item.qualifies ? ' <em>80%+ pick</em>' : '') + '</span><strong>' + Number(item.probability).toFixed(1) + '%</strong><small class="' + resultClass + '">' + resultLabel + '</small></div>';
+      };
+      const selections = visibleSelections.map(renderHistorySelection).join('');
+      const fullMarketBreakdown = selectedMarket === 'all' && allSelections.length ? '<details class="history-all-markets"><summary>All model markets · ' + allSelections.length + '</summary><div class="history-selections">' + allSelections.map(renderHistorySelection).join('') + '</div></details>' : '';
       return '<article class="history-card"><div class="history-card-top"><span class="fixture-league">' +
         escapeHtml(row.competition || 'Competition unavailable') + '</span><span class="history-status ' +
         stateClass + '">' + stateLabel + '</span></div><h3>' + escapeHtml(row.home_team || 'Home') +
         ' <span>vs</span> ' + escapeHtml(row.away_team || 'Away') + '</h3><div class="history-meta">' +
         escapeHtml(dateLabel) + ' · ' + escapeHtml(row.model_version || 'Model unavailable') + ' ' + score +
-        '</div>' + (selections ? '<div class="history-selections">' + selections + '</div>' : '') +
+        '</div>' + (selections ? '<div class="history-selections">' + selections + '</div>' : (selectedMarket === 'all' ? '<p class="history-reason">No published qualifying picks for this fixture.</p>' : '')) + fullMarketBreakdown +
         (row.settlement_reason && state !== 'settled' ? '<p class="history-reason">' + escapeHtml(row.settlement_reason) + '</p>' : '') +
         '</article>';
     }).join('') + (visibleRows.length < filtered.length ? '<button class="load-more-history" id="load-more-history" type="button">Load 20 more records · ' + (filtered.length - visibleRows.length) + ' remaining</button>' : '');
@@ -678,6 +679,7 @@ async function loadPredictionHistory() {
   render();
 }
 loadPredictionHistory();
+loadDailyResults();
 
 
 function renderResearchCentre() {
