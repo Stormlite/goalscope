@@ -3,6 +3,7 @@ const meta = document.getElementById('feed-meta');
 const pipelineStatus = document.getElementById('pipeline-status');
 const marketFeed = document.getElementById('market-feed');
 const marketFeedMeta = document.getElementById('market-feed-meta');
+const topPicksHost = document.getElementById('top-picks');
 let activeView = location.hash.replace('#', '') || 'dashboard';
 let marketFilter = 'all';
 let predictionData = { status: 'awaiting_data_provider', fixtures: [] };
@@ -17,6 +18,43 @@ function accraDateKey(date) {
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
   return values.year + '-' + values.month + '-' + values.day;
+}
+function teamMark(name, logo, side) {
+  const safeLogo = typeof logo === 'string' && /^https:\/\//i.test(logo) ? logo : '';
+  const initials = String(name || side).trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || side;
+  return safeLogo ? '<span class="fixture-team-mark"><img src="' + escapeHtml(safeLogo) + '" alt="" loading="lazy"></span>' : '<span class="fixture-team-mark fixture-team-initials" aria-hidden="true">' + escapeHtml(initials) + '</span>';
+}
+function renderTopPicks() {
+  if (!topPicksHost) return;
+  const now = Date.now(), bestByFixture = [];
+  (predictionData.fixtures || []).forEach(item => {
+    const kickoff = new Date(String(item.kickoff_utc || '').replace(' ', 'T') + 'Z');
+    if (!Number.isFinite(kickoff.getTime()) || kickoff.getTime() <= now) return;
+    const selections = [
+      ...(Array.isArray(item.selections) ? item.selections.map(s => ({...s,period:'Full-time'})) : []),
+      ...(Array.isArray(item.first_half?.selections) ? item.first_half.selections.map(s => ({...s,period:'First half'})) : [])
+    ].filter(s => s && s.qualifies === true && Number.isFinite(Number(s.probability)) && Number(s.probability) >= 80 &&
+      s.baseline_probability !== null && s.baseline_probability !== undefined && Number.isFinite(Number(s.baseline_probability)) && Number(s.probability) - Number(s.baseline_probability) >= 5);
+    if (!selections.length) return;
+    selections.sort((a,b) => Number(b.probability)-Number(a.probability) ||
+      (Number(b.probability)-Number(b.baseline_probability))-(Number(a.probability)-Number(a.baseline_probability)));
+    bestByFixture.push({item,selection:selections[0],kickoff});
+  });
+  bestByFixture.sort((a,b) => Number(b.selection.probability)-Number(a.selection.probability) ||
+    (Number(b.selection.probability)-Number(b.selection.baseline_probability))-(Number(a.selection.probability)-Number(a.selection.baseline_probability)));
+  const picks=bestByFixture.slice(0,5);
+  if (!picks.length) { topPicksHost.innerHTML='<div class="top-picks-empty">No upcoming selection currently meets both publication requirements. The threshold has not been lowered.</div>'; return; }
+  topPicksHost.innerHTML='<div class="top-picks-heading"><div><p class="eyebrow">HIGHEST-RANKED QUALIFIERS</p><h3>Top picks</h3><p>Up to five fixtures · strongest qualifying market per match</p></div><span class="top-picks-count">'+picks.length+' of 5</span></div>'+
+    '<div class="top-picks-list">'+picks.map(({item,selection,kickoff},index)=>{
+      const lift=Number(selection.probability)-Number(selection.baseline_probability);
+      const time=new Intl.DateTimeFormat('en-GH',{timeZone:'Africa/Accra',dateStyle:'medium',timeStyle:'short'}).format(kickoff)+' GMT';
+      return '<article class="top-pick-card"><div class="top-pick-rank">'+(index+1)+'</div><div class="top-pick-main"><div class="top-pick-teams">'+
+        teamMark(item.home_team,item.home_team_logo,'H')+'<strong>'+escapeHtml(item.home_team||'Home')+'</strong><span>vs</span><strong>'+
+        escapeHtml(item.away_team||'Away')+'</strong>'+teamMark(item.away_team,item.away_team_logo,'A')+'</div><p class="top-pick-league">'+
+        escapeHtml(item.competition||'Competition unavailable')+' · '+escapeHtml(time)+'</p><div class="top-pick-market"><span>'+
+        escapeHtml(selection.period)+' · '+escapeHtml(selection.market)+'</span><strong>'+Number(selection.probability).toFixed(1)+'%</strong></div>'+
+        '<p class="top-pick-lift">League baseline '+Number(selection.baseline_probability).toFixed(1)+'% · +'+lift.toFixed(1)+' pp</p></div></article>';
+    }).join('')+'</div><p class="top-picks-disclaimer">Experimental model estimates, not calibrated confidence scores or proven betting recommendations. Related markets are not independent.</p>';
 }
 function renderFeed() {
   const host = activeView === 'markets' ? marketFeed : feed;
@@ -121,7 +159,7 @@ function renderFeed() {
       (activeView !== 'markets' || marketFilter === 'all' || marketFilter === 'goals' ? marketGroup('Full-time total goals', goalMarkets) + marketGroup('Home and away team totals', teamTotals) : '') +
       (activeView !== 'markets' || marketFilter === 'all' || marketFilter === 'firsthalf' ? firstHalfPanel : '') + '<p class="detail-note">Probabilities are estimates, not guarantees. Markets are related and their probabilities should not be treated as independent.</p>' +
       '</div></details>';
-    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><h3>' + escapeHtml(item.home_team) + ' <span>vs</span> ' + escapeHtml(item.away_team) + '</h3><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + firstHalf + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + detailPanel + '</article>';
+    return '<article class="fixture-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition pending') + ' · ' + escapeHtml(item.country || '') + '</div><div class="fixture-matchup">' + teamMark(item.home_team,item.home_team_logo,'H') + '<h3>' + escapeHtml(item.home_team || 'Home') + '</h3><span class="fixture-vs">vs</span><h3>' + escapeHtml(item.away_team || 'Away') + '</h3>' + teamMark(item.away_team,item.away_team_logo,'A') + '</div><p class="fixture-time">' + escapeHtml(accraTime) + ' · ' + escapeHtml(item.kickoff_utc || '') + ' UTC</p>' + estimate + firstHalf + noQualifiedMarkets + '<p class="model-caption">Model: ' + escapeHtml(modelVersion) + '</p>' + (markets ? '<div class="selections">' + markets + '</div>' : '') + detailPanel + '</article>';
   }).join('');
 }
 document.querySelectorAll('.tab').forEach(button => {
@@ -159,6 +197,7 @@ fetch('./data/predictions.json', { cache: 'no-store' })
         (data.model_version ? ' · ' + escapeHtml(data.model_version) : '');
     }
     renderFeed();
+    renderTopPicks();
     renderResearchCentre();
     const dashboardStatus = document.getElementById('dashboard-status');
     if (dashboardStatus) dashboardStatus.innerHTML = '<span class="status-dot"></span> ' + (data.fixture_count ?? (data.fixtures || []).length) + ' fixtures in the current feed · ' + (data.modeled_fixture_count ?? 0) + ' modelled · ' + (data.qualified_market_count ?? 0) + ' qualifying markets';
