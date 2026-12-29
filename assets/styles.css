@@ -380,3 +380,11 @@ button,input,select{font:inherit}
 .history-all-markets[open]>summary:after{content:"−"}
 .history-all-markets .history-selections{margin-top:9px}
 @media(max-width:420px){.daily-result-matchup{grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr) 30px;gap:6px}.daily-result-matchup>strong{font-size:11px}.daily-result-score{font-size:17px}.daily-result-card{padding:12px}}
+
+.daily-picks{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.daily-picks-heading{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:7px}
+.daily-pick-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;font-size:12px}
+.daily-pick-row>span{min-width:0;overflow-wrap:anywhere}
+.daily-pick-row>strong{font-variant-numeric:tabular-nums}
+.daily-pick-row>em{font-style:normal;font-size:11px;font-weight:650}
+.daily-no-pick{font-size:11px;color:var(--muted);margin:10px 0 0}
