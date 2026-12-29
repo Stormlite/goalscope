@@ -34,7 +34,7 @@ function renderTopPicks() {
       ...(Array.isArray(item.selections) ? item.selections.map(s => ({...s,period:'Full-time'})) : []),
       ...(Array.isArray(item.first_half?.selections) ? item.first_half.selections.map(s => ({...s,period:'First half'})) : [])
     ].filter(s => s && s.qualifies === true && Number.isFinite(Number(s.probability)) && Number(s.probability) >= 80 &&
-      Number.isFinite(Number(s.baseline_probability)) && Number(s.probability) - Number(s.baseline_probability) >= 5);
+      s.baseline_probability !== null && s.baseline_probability !== undefined && Number.isFinite(Number(s.baseline_probability)) && Number(s.probability) - Number(s.baseline_probability) >= 5);
     if (!selections.length) return;
     selections.sort((a,b) => Number(b.probability)-Number(a.probability) ||
       (Number(b.probability)-Number(b.baseline_probability))-(Number(a.probability)-Number(a.baseline_probability)));
