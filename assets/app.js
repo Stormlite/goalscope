@@ -8,6 +8,10 @@ let activeView = location.hash.replace('#', '') || 'dashboard';
 let marketFilter = 'all';
 let predictionData = { status: 'awaiting_data_provider', fixtures: [] };
 let selectedDay = 'today';
+let dailyResults = null;
+let dailyResultsLoadError = false;
+let historyData = null;
+let historyLoadError = false;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -56,9 +60,109 @@ function renderTopPicks() {
         '<p class="top-pick-lift">League baseline '+Number(selection.baseline_probability).toFixed(1)+'% · +'+lift.toFixed(1)+' pp</p></div></article>';
     }).join('')+'</div><p class="top-picks-disclaimer">Experimental model estimates, not calibrated confidence scores or proven betting recommendations. Related markets are not independent.</p>';
 }
+function dateOffsetKey(offset) {
+  const parts = accraDateKey(new Date()).split('-').map(Number);
+  return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + offset)).toISOString().slice(0, 10);
+}
+function latestHistoryByFixture(dateKey) {
+  const latest = new Map();
+  (historyData?.records || []).forEach(record => {
+    const kickoff = new Date(String(record.kickoff_utc || '').replace(' ', 'T') + 'Z');
+    if (!Number.isFinite(kickoff.getTime()) || accraDateKey(kickoff) !== dateKey) return;
+    const key = String(record.fixture_id);
+    const previous = latest.get(key);
+    if (!previous || String(record.recorded_at || '') > String(previous.recorded_at || '')) latest.set(key, record);
+  });
+  return latest;
+}
+function renderDayOverview(host, offset) {
+  const dateKey = dateOffsetKey(offset);
+  const providerRows = offset === -1 && dailyResults?.date === dateKey ? (dailyResults.fixtures || []) : [];
+  const predictions = latestHistoryByFixture(dateKey);
+  const feedRows = offset === 0 ? (predictionData.fixtures || []).filter(item => {
+    const kickoff = new Date(String(item.kickoff_utc || '').replace(' ', 'T') + 'Z');
+    return Number.isFinite(kickoff.getTime()) && accraDateKey(kickoff) === dateKey;
+  }) : [];
+  const rowsById = new Map();
+  providerRows.forEach(item => rowsById.set(String(item.id), {...item}));
+  feedRows.forEach(item => rowsById.set(String(item.fixture_id ?? item.id), {
+    ...item, id: item.fixture_id ?? item.id, home_logo: item.home_team_logo, away_logo: item.away_team_logo
+  }));
+  predictions.forEach((record, id) => {
+    const previous = rowsById.get(id) || {};
+    rowsById.set(id, {
+      ...previous, id, kickoff: previous.kickoff || record.kickoff_utc,
+      competition: previous.competition || record.competition,
+      home_team: previous.home_team || record.home_team,
+      away_team: previous.away_team || record.away_team,
+      home_goals: previous.home_goals ?? record.home_goals,
+      away_goals: previous.away_goals ?? record.away_goals,
+      predictionRecord: record
+    });
+  });
+  const rows = [...rowsById.values()].sort((a,b) => {
+    if (offset === -1) {
+      const aPicked = (a.predictionRecord?.selections || []).some(selection => selection.qualifies === true);
+      const bPicked = (b.predictionRecord?.selections || []).some(selection => selection.qualifies === true);
+      if (aPicked !== bPicked) return aPicked ? -1 : 1;
+    }
+    return String(a.kickoff || a.kickoff_utc || '').localeCompare(String(b.kickoff || b.kickoff_utc || ''));
+  });
+  if (!rows.length) {
+    const waiting = offset === -1 && dailyResultsLoadError;
+    host.innerHTML = '<div class="empty-state">' + (waiting
+      ? 'Yesterday’s fixture list is temporarily unavailable.'
+      : offset === 0 && historyLoadError
+        ? 'Today’s prediction history is temporarily unavailable.'
+        : 'No fixtures were found for this date in the available feed.') + '</div>';
+    return;
+  }
+  const title = offset === -1 ? 'Yesterday’s results & picks' : 'Today’s fixtures & picks';
+  host.innerHTML = '<div class="feed-meta">' + rows.length + ' fixtures · ' + escapeHtml(dateKey) + ' · ' + title + '</div>' +
+    rows.map(item => {
+      const record = item.predictionRecord || predictions.get(String(item.id));
+      const settlementStatus = record?.settlement_status || (item.is_final ? 'pending' : 'pending');
+      const settled = settlementStatus === 'settled';
+      const voided = settlementStatus === 'void';
+      const matchStatus = item.match_status || (item.is_final ? 'finished' : item.status_code === 'NS' || item.status === 'SCHEDULED' || item.status === 'TIMED' ? 'scheduled' : 'live');
+      const liveMinute = Number.isFinite(Number(item.elapsed_minute)) && item.elapsed_minute != null ? Math.max(0, Number(item.elapsed_minute)) : null;
+      const matchLabel = matchStatus === 'live' ? (liveMinute == null ? 'Started' : 'Live · ' + liveMinute + "'") :
+        matchStatus === 'finished' ? 'Match finished' :
+        matchStatus === 'scheduled' ? 'Not started' : String(matchStatus).replaceAll('_',' ');
+      const hasScore = item.home_goals != null && item.away_goals != null;
+      const score = hasScore ? '<strong class="daily-result-score">' + item.home_goals + '–' + item.away_goals + '</strong>' : '<strong class="daily-result-status">' + (matchStatus === 'live' ? (liveMinute == null ? 'Started' : liveMinute + "'") : matchStatus === 'finished' ? 'FT' : '—') + '</strong>';
+      const settlementLabel = settled ? 'Settled' : voided ? 'Void' : record ? 'Pending settlement' : 'No published pick';
+      const settlementClass = settled ? 'daily-final' : voided ? 'daily-not-final' : 'daily-pending';
+      const kickoff = new Date(String(item.kickoff || item.kickoff_utc || '').replace(' ', 'T') + (String(item.kickoff || '').includes('+') || String(item.kickoff || '').endsWith('Z') ? '' : 'Z'));
+      const time = Number.isFinite(kickoff.getTime()) ? new Intl.DateTimeFormat('en-GH',{timeZone:'Africa/Accra',timeStyle:'short'}).format(kickoff) + ' GMT' : 'Kickoff unavailable';
+      const picks = (record?.selections || []).filter(selection => selection.qualifies === true);
+      const pickHtml = picks.length ? '<div class="daily-picks"><div class="daily-picks-heading">GoalScope qualifying picks</div>' + picks.map(selection => {
+        const result = voided ? 'Void' : selection.result === 'won' ? 'Won' : selection.result === 'lost' ? 'Lost' : 'Pending settlement';
+        const resultClass = selection.result === 'won' ? 'won' : selection.result === 'lost' ? 'lost' : 'unsettled';
+        return '<div class="daily-pick-row"><span>' + escapeHtml(selection.market) + '</span><strong>' + Number(selection.probability).toFixed(1) + '%</strong><em class="' + resultClass + '">' + result + '</em></div>';
+      }).join('') + '</div>' : (record ? '<p class="daily-no-pick">No selection met the publication rule for this fixture.</p>' : '<p class="daily-no-pick">No archived GoalScope prediction for this fixture.</p>');
+      const resultLabel = settlementLabel;
+      return '<article class="daily-result-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition unavailable') + ' · ' + escapeHtml(item.country || '') + '</div><div class="daily-result-matchup">' +
+        teamMark(item.home_team, item.home_logo, 'H') + '<strong>' + escapeHtml(item.home_team || 'Home') + '</strong>' + score +
+        '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, item.away_logo, 'A') +
+        '</div><div class="daily-result-meta">' + escapeHtml(time) + ' · <span class="' + (matchStatus === 'finished' ? 'daily-final' : matchStatus === 'live' ? 'daily-live' : 'daily-not-final') + '">' + escapeHtml(matchLabel) + '</span><span class="daily-status-separator"> · </span><span class="' + settlementClass + '">' + escapeHtml(settlementLabel) + '</span></div>' + pickHtml + '</article>';
+    }).join('') + '<p class="analytics-footnote">A match can finish before GoalScope settles its markets. Picks remain Pending until the settlement process confirms their outcomes.</p>';
+}
+async function loadDailyResults() {
+  try { const response = await fetch('./data/daily-results.json', {cache:'no-store'}); if (!response.ok) throw new Error('Unavailable'); dailyResults = await response.json(); }
+  catch (_) { dailyResultsLoadError = true; }
+  if (activeView === 'predictions' && selectedDay === 'yesterday') renderFeed();
+}
+async function loadHistoryData() {
+  try { const response = await fetch('./data/history.json', {cache:'no-store'}); if (!response.ok) throw new Error('Unavailable'); historyData = await response.json(); }
+  catch (_) { historyLoadError = true; }
+  if (activeView === 'predictions' && selectedDay !== 'tomorrow') renderFeed();
+}
 function renderFeed() {
   const host = activeView === 'markets' ? marketFeed : feed;
   if (!host) return;
+  if (activeView === 'predictions' && selectedDay === 'yesterday') return renderDayOverview(host, -1);
+  if (activeView === 'predictions' && selectedDay === 'today') return renderDayOverview(host, 0);
   const now = new Date();
   const [year, month, day] = accraDateKey(now).split('-').map(Number);
   const targetDay = new Date(Date.UTC(year, month - 1, day + (selectedDay === 'tomorrow' ? 1 : 0)))
@@ -626,21 +730,22 @@ async function loadPredictionHistory() {
         : 'Kickoff unavailable';
       const score = state === 'settled' && row.home_goals != null && row.away_goals != null
         ? '<span class="history-score">Final: ' + row.home_goals + '–' + row.away_goals + '</span>' : '';
-      const selections = (row.selections || []).filter(item => selectedMarket === 'all' || item.market === selectedMarket)
-        .map(item => {
-          const result = item.result;
-          const resultLabel = result === 'won' ? 'Won' : result === 'lost' ? 'Lost' : 'Unsettled';
-          const resultClass = result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'unsettled';
-          return '<div class="history-selection"><span>' + escapeHtml(item.market) +
-            (item.qualifies ? ' <em>80%+ pick</em>' : '') + '</span><strong>' +
-            Number(item.probability).toFixed(1) + '%</strong><small class="' + resultClass + '">' + resultLabel + '</small></div>';
-        }).join('');
+      const allSelections = (row.selections || []).filter(item => selectedMarket === 'all' || item.market === selectedMarket);
+      const visibleSelections = selectedMarket === 'all' ? allSelections.filter(item => item.qualifies === true) : allSelections;
+      const renderHistorySelection = item => {
+        const result = item.result;
+        const resultLabel = result === 'won' ? 'Won' : result === 'lost' ? 'Lost' : 'Unsettled';
+        const resultClass = result === 'won' ? 'won' : result === 'lost' ? 'lost' : 'unsettled';
+        return '<div class="history-selection"><span>' + escapeHtml(item.market) + (item.qualifies ? ' <em>80%+ pick</em>' : '') + '</span><strong>' + Number(item.probability).toFixed(1) + '%</strong><small class="' + resultClass + '">' + resultLabel + '</small></div>';
+      };
+      const selections = visibleSelections.map(renderHistorySelection).join('');
+      const fullMarketBreakdown = selectedMarket === 'all' && allSelections.length ? '<details class="history-all-markets"><summary>All model markets · ' + allSelections.length + '</summary><div class="history-selections">' + allSelections.map(renderHistorySelection).join('') + '</div></details>' : '';
       return '<article class="history-card"><div class="history-card-top"><span class="fixture-league">' +
         escapeHtml(row.competition || 'Competition unavailable') + '</span><span class="history-status ' +
         stateClass + '">' + stateLabel + '</span></div><h3>' + escapeHtml(row.home_team || 'Home') +
         ' <span>vs</span> ' + escapeHtml(row.away_team || 'Away') + '</h3><div class="history-meta">' +
         escapeHtml(dateLabel) + ' · ' + escapeHtml(row.model_version || 'Model unavailable') + ' ' + score +
-        '</div>' + (selections ? '<div class="history-selections">' + selections + '</div>' : '') +
+        '</div>' + (selections ? '<div class="history-selections">' + selections + '</div>' : (selectedMarket === 'all' ? '<p class="history-reason">No published qualifying picks for this fixture.</p>' : '')) + fullMarketBreakdown +
         (row.settlement_reason && state !== 'settled' ? '<p class="history-reason">' + escapeHtml(row.settlement_reason) + '</p>' : '') +
         '</article>';
     }).join('') + (visibleRows.length < filtered.length ? '<button class="load-more-history" id="load-more-history" type="button">Load 20 more records · ' + (filtered.length - visibleRows.length) + ' remaining</button>' : '');
@@ -651,6 +756,8 @@ async function loadPredictionHistory() {
   render();
 }
 loadPredictionHistory();
+loadDailyResults();
+loadHistoryData();
 
 
 function renderResearchCentre() {
