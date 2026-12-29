@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate Python syntax
-        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/backtest_goals.py
+        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/build_daily_results.py scripts/backtest_goals.py
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Validate browser JavaScript
@@ -67,6 +67,11 @@ jobs:
           PY
       - name: Build browser-friendly prediction history
         run: python scripts/build_history.py
+      - name: Publish yesterday fixture results
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/build_daily_results.py
       - name: Validate generated data
         run: |
           python -m json.tool data/predictions.json > /dev/null
@@ -75,6 +80,7 @@ jobs:
           python -m json.tool data/prediction-settlements.json > /dev/null
           python -m json.tool data/analytics.json > /dev/null
           python -m json.tool data/history.json > /dev/null
+          if [ -f data/daily-results.json ]; then python -m json.tool data/daily-results.json > /dev/null; fi
           python -c "import json; [json.loads(l) for l in open('data/model-evaluation.jsonl', encoding='utf-8') if l.strip()]"
           python -c "import json; rows=[json.loads(l) for l in open('data/model-evaluation.jsonl', encoding='utf-8') if l.strip()]; assert all(r.get('baseline_probability') is None or 0 <= r['baseline_probability'] <= 1 for r in rows)"
           python -m json.tool data/backtest.json > /dev/null
