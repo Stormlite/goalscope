@@ -8,6 +8,8 @@ let activeView = location.hash.replace('#', '') || 'dashboard';
 let marketFilter = 'all';
 let predictionData = { status: 'awaiting_data_provider', fixtures: [] };
 let selectedDay = 'today';
+let dailyResults = null;
+let dailyResultsLoadError = false;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -56,9 +58,34 @@ function renderTopPicks() {
         '<p class="top-pick-lift">League baseline '+Number(selection.baseline_probability).toFixed(1)+'% · +'+lift.toFixed(1)+' pp</p></div></article>';
     }).join('')+'</div><p class="top-picks-disclaimer">Experimental model estimates, not calibrated confidence scores or proven betting recommendations. Related markets are not independent.</p>';
 }
+function renderYesterdayResults(host) {
+  const parts = accraDateKey(new Date()).split('-').map(Number);
+  const expectedDate = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] - 1)).toISOString().slice(0, 10);
+  if (!dailyResults || dailyResults.date !== expectedDate) {
+    host.innerHTML = '<div class="empty-state">' + (dailyResultsLoadError ? 'Yesterday results are temporarily unavailable.' : 'Loading yesterday fixture results…') + '</div>';
+    return;
+  }
+  const rows = dailyResults.fixtures || [];
+  if (!rows.length) { host.innerHTML = '<div class="empty-state">No fixtures were returned for yesterday in the competitions available to the results provider.</div>'; return; }
+  host.innerHTML = '<div class="feed-meta">' + rows.length + ' fixtures · ' + escapeHtml(dailyResults.date) + ' · ' + escapeHtml(dailyResults.provider || 'provider') + '</div>' + rows.map(item => {
+    const final = item.is_final === true;
+    const hasScore = item.home_goals != null && item.away_goals != null;
+    const status = final && hasScore ? 'Final' : (item.status || 'Status unavailable');
+    const score = hasScore ? '<strong class="daily-result-score">' + item.home_goals + '–' + item.away_goals + '</strong>' : '<strong class="daily-result-status">' + escapeHtml(status) + '</strong>';
+    const kickoff = item.kickoff ? new Date(item.kickoff) : null;
+    const time = kickoff && Number.isFinite(kickoff.getTime()) ? new Intl.DateTimeFormat('en-GH', {timeZone:'Africa/Accra',timeStyle:'short'}).format(kickoff) + ' GMT' : 'Kickoff unavailable';
+    return '<article class="daily-result-card"><div class="fixture-league">' + escapeHtml(item.competition || 'Competition unavailable') + ' · ' + escapeHtml(item.country || '') + '</div><div class="daily-result-matchup">' + teamMark(item.home_team, item.home_logo, 'H') + '<strong>' + escapeHtml(item.home_team || 'Home') + '</strong>' + score + '<strong>' + escapeHtml(item.away_team || 'Away') + '</strong>' + teamMark(item.away_team, item.away_logo, 'A') + '</div><div class="daily-result-meta">' + escapeHtml(time) + ' · <span class="' + (final ? 'daily-final' : 'daily-not-final') + '">' + escapeHtml(status) + '</span></div></article>';
+  }).join('') + '<p class="analytics-footnote">' + escapeHtml(dailyResults.note || 'Provider coverage may vary by competition.') + '</p>';
+}
+async function loadDailyResults() {
+  try { const response = await fetch('./data/daily-results.json', {cache:'no-store'}); if (!response.ok) throw new Error('Unavailable'); dailyResults = await response.json(); }
+  catch (_) { dailyResultsLoadError = true; }
+  if (activeView === 'predictions' && selectedDay === 'yesterday') renderFeed();
+}
 function renderFeed() {
   const host = activeView === 'markets' ? marketFeed : feed;
   if (!host) return;
+  if (activeView === 'predictions' && selectedDay === 'yesterday') return renderYesterdayResults(host);
   const now = new Date();
   const [year, month, day] = accraDateKey(now).split('-').map(Number);
   const targetDay = new Date(Date.UTC(year, month - 1, day + (selectedDay === 'tomorrow' ? 1 : 0)))
