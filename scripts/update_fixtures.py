@@ -468,6 +468,8 @@ def main_football_data(token):
                              "finished" if status == "FINISHED" else
                              "scheduled" if status in {"SCHEDULED", "TIMED"} else status.lower()),
             "elapsed_minute": None,
+            "home_goals": ((item.get("score") or {}).get("fullTime") or {}).get("home"),
+            "away_goals": ((item.get("score") or {}).get("fullTime") or {}).get("away"),
             "selections": [],
             "model_status": "pending",
         }
