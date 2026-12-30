@@ -392,3 +392,19 @@ button,input,select{font:inherit}
 .daily-live{color:#62dca3;font-weight:750}
 .daily-pending{color:#e9bd68;font-weight:650}
 .daily-status-separator{color:var(--muted);padding:0 2px}
+
+
+/* Daily and Monday-to-Sunday weekly Top Picks navigation */
+.top-picks-controls{display:flex;gap:7px;margin:13px 0 10px}
+.top-picks-mode{flex:1;min-height:38px;padding:8px 12px;border:1px solid #344a63;border-radius:9px;background:#101d30;color:var(--muted);font:600 11px inherit;cursor:pointer}
+.top-picks-mode.active{border-color:#4b8068;background:#183b30;color:#b9f0d2}
+.top-picks-period{margin:8px 0;color:var(--muted);font-size:11px}
+.top-picks-week-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:9px 10px;border:1px solid #293e57;border-radius:9px;background:#101d30}
+.top-picks-week-nav strong{font-size:11px;text-align:center}
+.top-picks-week-nav button{width:32px;height:32px;border:1px solid #344a63;border-radius:8px;background:#192a40;color:var(--text);font-size:20px;cursor:pointer}
+.top-picks-week-grid{display:grid;gap:10px}
+.top-picks-week-day{min-width:0;padding:10px;border:1px solid #293e57;border-radius:10px;background:#101d30}
+.top-picks-week-day h4{margin:0 0 9px;font-size:12px}
+.top-picks-week-day .top-picks-list{gap:7px}
+.top-picks-week-day .top-pick-card{padding:9px}
+.top-picks-week-day .top-picks-empty{margin:0;padding:9px}
