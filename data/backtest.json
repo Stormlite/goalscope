@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:33:04+00:00",
+  "generated_at": "2026-12-30T18:29:18+00:00",
   "method": "Chronological walk-forward; each fixture is predicted only from finished matches with kickoff strictly earlier than its own. 90-minute outcomes only.",
   "provider": "football-data.org",
   "coverage": "Only competitions and current-season match history returned by the configured free-tier provider; not global coverage.",
