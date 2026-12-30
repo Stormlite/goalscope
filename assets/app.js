@@ -70,8 +70,7 @@ function topPickCandidates() {
   });
   (predictionData.fixtures || []).forEach(item => {
     const key = String(item.fixture_id ?? item.id);
-    const previous = byFixture.get(key);
-    if (!previous || String(item.generated_at || '') >= String(previous.recorded_at || '')) byFixture.set(key,item);
+    byFixture.set(key,item); // The current published feed takes precedence over an older archived snapshot.
   });
   const candidates = [];
   byFixture.forEach(item => {
