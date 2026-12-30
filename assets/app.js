@@ -275,6 +275,13 @@ document.querySelectorAll('.tab').forEach(button => {
     renderFeed();
   });
 });
+
+// Load the two archived sources used by the date tabs. These calls must run
+// after the renderers are defined; otherwise Yesterday has no provider slate
+// and neither day view can join archived prediction records.
+loadDailyResults();
+loadHistoryData();
+
 document.querySelectorAll('.market-filter').forEach(button => {
   button.addEventListener('click', () => {
     marketFilter = button.dataset.marketFilter;
