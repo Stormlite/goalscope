@@ -28,37 +28,110 @@ function teamMark(name, logo, side) {
   const initials = String(name || side).trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || side;
   return safeLogo ? '<span class="fixture-team-mark"><img src="' + escapeHtml(safeLogo) + '" alt="" loading="lazy"></span>' : '<span class="fixture-team-mark fixture-team-initials" aria-hidden="true">' + escapeHtml(initials) + '</span>';
 }
+let topPicksMode = 'day';
+let topPicksWeekOffset = 0;
+
+function mondayOfWeek(dateKey, weekOffset = 0) {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const mondayOffset = (date.getUTCDay() + 6) % 7;
+  date.setUTCDate(date.getUTCDate() - mondayOffset + weekOffset * 7);
+  return date.toISOString().slice(0, 10);
+}
+function shiftDateKey(dateKey, offset) {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day + offset)).toISOString().slice(0, 10);
+}
+function qualifyingTopPick(item, kickoff, record = false) {
+  const fullTime = Array.isArray(item.selections) ? item.selections : [];
+  const firstHalf = Array.isArray(item.first_half?.selections) ? item.first_half.selections : [];
+  const selections = [
+    ...fullTime.map(s => ({...s,period:'Full-time'})),
+    ...firstHalf.map(s => ({...s,period:'First half'}))
+  ].filter(s => s && s.qualifies === true && Number.isFinite(Number(s.probability)) && Number(s.probability) >= 80 &&
+    s.baseline_probability !== null && s.baseline_probability !== undefined &&
+    Number.isFinite(Number(s.baseline_probability)) && Number(s.probability) - Number(s.baseline_probability) >= 5);
+  if (!selections.length) return null;
+  selections.sort((a,b) => Number(b.probability)-Number(a.probability) ||
+    (Number(b.probability)-Number(b.baseline_probability))-(Number(a.probability)-Number(a.baseline_probability)));
+  return {item,selection:selections[0],kickoff,record};
+}
+function topPickCandidates() {
+  const byFixture = new Map();
+  (historyData?.records || []).forEach(record => {
+    const kickoff = new Date(String(record.kickoff_utc || '').replace(' ', 'T') + 'Z');
+    if (!Number.isFinite(kickoff.getTime())) return;
+    const key = String(record.fixture_id);
+    const previous = byFixture.get(key);
+    if (!previous || String(record.recorded_at || '') > String(previous.recorded_at || '')) {
+      byFixture.set(key, {...record, id:record.fixture_id, home_team_logo:record.home_team_logo || record.home_logo,
+        away_team_logo:record.away_team_logo || record.away_logo});
+    }
+  });
+  (predictionData.fixtures || []).forEach(item => {
+    const key = String(item.fixture_id ?? item.id);
+    byFixture.set(key,item); // The current published feed takes precedence over an older archived snapshot.
+  });
+  const candidates = [];
+  byFixture.forEach(item => {
+    const kickoff = new Date(String(item.kickoff_utc || '').replace(' ', 'T') + 'Z');
+    if (!Number.isFinite(kickoff.getTime())) return;
+    const pick = qualifyingTopPick(item,kickoff,Boolean(item.fixture_id));
+    if (pick) candidates.push(pick);
+  });
+  return candidates;
+}
+function renderTopPickCards(picks, limit = 5) {
+  const sorted = [...picks].sort((a,b) => Number(b.selection.probability)-Number(a.selection.probability) ||
+    (Number(b.selection.probability)-Number(b.selection.baseline_probability))-(Number(a.selection.probability)-Number(a.selection.baseline_probability)));
+  const shown = sorted.slice(0,limit);
+  if (!shown.length) return '<div class="top-picks-empty">No selection for this date currently meets both publication requirements. The threshold has not been lowered.</div>';
+  return '<div class="top-picks-list">'+shown.map(({item,selection,kickoff},index)=>{
+    const lift=Number(selection.probability)-Number(selection.baseline_probability);
+    const time=new Intl.DateTimeFormat('en-GH',{timeZone:'Africa/Accra',timeStyle:'short'}).format(kickoff)+' GMT';
+    return '<article class="top-pick-card"><div class="top-pick-rank">'+(index+1)+'</div><div class="top-pick-main"><div class="top-pick-teams">'+
+      teamMark(item.home_team,item.home_team_logo || item.home_logo,'H')+'<strong>'+escapeHtml(item.home_team||'Home')+'</strong><span>vs</span><strong>'+
+      escapeHtml(item.away_team||'Away')+'</strong>'+teamMark(item.away_team,item.away_team_logo || item.away_logo,'A')+'</div><p class="top-pick-league">'+
+      escapeHtml(item.competition||'Competition unavailable')+' · '+escapeHtml(time)+'</p><div class="top-pick-market"><span>'+
+      escapeHtml(selection.period)+' · '+escapeHtml(selection.market)+'</span><strong>'+Number(selection.probability).toFixed(1)+'%</strong></div>'+
+      '<p class="top-pick-lift">League baseline '+Number(selection.baseline_probability).toFixed(1)+'% · +'+lift.toFixed(1)+' pp</p></div></article>';
+  }).join('')+'</div>';
+}
 function renderTopPicks() {
   if (!topPicksHost) return;
-  const now = Date.now(), bestByFixture = [];
-  (predictionData.fixtures || []).forEach(item => {
-    const kickoff = new Date(String(item.kickoff_utc || '').replace(' ', 'T') + 'Z');
-    if (!Number.isFinite(kickoff.getTime()) || kickoff.getTime() <= now) return;
-    const selections = [
-      ...(Array.isArray(item.selections) ? item.selections.map(s => ({...s,period:'Full-time'})) : []),
-      ...(Array.isArray(item.first_half?.selections) ? item.first_half.selections.map(s => ({...s,period:'First half'})) : [])
-    ].filter(s => s && s.qualifies === true && Number.isFinite(Number(s.probability)) && Number(s.probability) >= 80 &&
-      s.baseline_probability !== null && s.baseline_probability !== undefined && Number.isFinite(Number(s.baseline_probability)) && Number(s.probability) - Number(s.baseline_probability) >= 5);
-    if (!selections.length) return;
-    selections.sort((a,b) => Number(b.probability)-Number(a.probability) ||
-      (Number(b.probability)-Number(b.baseline_probability))-(Number(a.probability)-Number(a.baseline_probability)));
-    bestByFixture.push({item,selection:selections[0],kickoff});
+  const today = accraDateKey(new Date());
+  const selectedKey = selectedDay === 'yesterday' ? dateOffsetKey(-1) : selectedDay === 'tomorrow' ? dateOffsetKey(1) : today;
+  const weekStart = mondayOfWeek(today,topPicksWeekOffset);
+  const weekEnd = shiftDateKey(weekStart,6);
+  const candidates = topPickCandidates();
+  const dayPicks = candidates.filter(pick => accraDateKey(pick.kickoff) === selectedKey);
+  const weekPicks = candidates.filter(pick => {
+    const key = accraDateKey(pick.kickoff);
+    return key >= weekStart && key <= weekEnd;
   });
-  bestByFixture.sort((a,b) => Number(b.selection.probability)-Number(a.selection.probability) ||
-    (Number(b.selection.probability)-Number(b.selection.baseline_probability))-(Number(a.selection.probability)-Number(a.selection.baseline_probability)));
-  const picks=bestByFixture.slice(0,5);
-  if (!picks.length) { topPicksHost.innerHTML='<div class="top-picks-empty">No upcoming selection currently meets both publication requirements. The threshold has not been lowered.</div>'; return; }
-  topPicksHost.innerHTML='<div class="top-picks-heading"><div><p class="eyebrow">HIGHEST-RANKED QUALIFIERS</p><h3>Top picks</h3><p>Up to five fixtures · strongest qualifying market per match</p></div><span class="top-picks-count">'+picks.length+' of 5</span></div>'+
-    '<div class="top-picks-list">'+picks.map(({item,selection,kickoff},index)=>{
-      const lift=Number(selection.probability)-Number(selection.baseline_probability);
-      const time=new Intl.DateTimeFormat('en-GH',{timeZone:'Africa/Accra',dateStyle:'medium',timeStyle:'short'}).format(kickoff)+' GMT';
-      return '<article class="top-pick-card"><div class="top-pick-rank">'+(index+1)+'</div><div class="top-pick-main"><div class="top-pick-teams">'+
-        teamMark(item.home_team,item.home_team_logo,'H')+'<strong>'+escapeHtml(item.home_team||'Home')+'</strong><span>vs</span><strong>'+
-        escapeHtml(item.away_team||'Away')+'</strong>'+teamMark(item.away_team,item.away_team_logo,'A')+'</div><p class="top-pick-league">'+
-        escapeHtml(item.competition||'Competition unavailable')+' · '+escapeHtml(time)+'</p><div class="top-pick-market"><span>'+
-        escapeHtml(selection.period)+' · '+escapeHtml(selection.market)+'</span><strong>'+Number(selection.probability).toFixed(1)+'%</strong></div>'+
-        '<p class="top-pick-lift">League baseline '+Number(selection.baseline_probability).toFixed(1)+'% · +'+lift.toFixed(1)+' pp</p></div></article>';
-    }).join('')+'</div><p class="top-picks-disclaimer">Experimental model estimates, not calibrated confidence scores or proven betting recommendations. Related markets are not independent.</p>';
+  const weekLabel = (dateKey, options = {}) => new Intl.DateTimeFormat('en-GH',{timeZone:'UTC',...options})
+    .format(new Date(dateKey+'T12:00:00Z'));
+  const modeControls = '<div class="top-picks-controls"><button type="button" class="top-picks-mode'+(topPicksMode==='day'?' active':'')+'" data-top-picks-mode="day" aria-pressed="'+(topPicksMode==='day')+'">Top picks · Day</button><button type="button" class="top-picks-mode'+(topPicksMode==='week'?' active':'')+'" data-top-picks-mode="week" aria-pressed="'+(topPicksMode==='week')+'">Top picks · Week</button></div>';
+  const weekControls = '<div class="top-picks-week-nav"><button type="button" data-week-shift="-1" aria-label="Previous week">‹</button><strong>'+weekLabel(weekStart,{day:'numeric',month:'short'})+' – '+weekLabel(weekEnd,{day:'numeric',month:'short',year:'numeric'})+'</strong><button type="button" data-week-shift="1" aria-label="Next week">›</button></div>';
+  let content = '';
+  if (topPicksMode === 'day') {
+    content = '<p class="top-picks-period">'+escapeHtml(weekLabel(selectedKey,{weekday:'long',day:'numeric',month:'long'}))+'</p>' + renderTopPickCards(dayPicks,5);
+  } else {
+    content = weekControls + '<div class="top-picks-week-grid">' + Array.from({length:7},(_,index)=>{
+      const dateKey=shiftDateKey(weekStart,index);
+      const picks=weekPicks.filter(pick=>accraDateKey(pick.kickoff)===dateKey);
+      return '<section class="top-picks-week-day"><h4>'+weekLabel(dateKey,{weekday:'long',day:'numeric',month:'short'})+'</h4>'+
+        (picks.length ? renderTopPickCards(picks,3) : '<p class="top-picks-empty">No qualifying picks</p>')+'</section>';
+    }).join('')+'</div>';
+  }
+  topPicksHost.innerHTML='<div class="top-picks-heading"><div><p class="eyebrow">HIGHEST-RANKED QUALIFIERS</p><h3>Top picks</h3><p>Only published selections meeting both qualification rules are shown.</p></div></div>'+
+    modeControls+content+'<p class="top-picks-disclaimer">Experimental model estimates, not calibrated confidence scores or proven betting recommendations. Related markets are not independent.</p>';
+  topPicksHost.querySelectorAll('[data-top-picks-mode]').forEach(button=>button.addEventListener('click',()=>{
+    topPicksMode=button.dataset.topPicksMode; renderTopPicks();
+  }));
+  topPicksHost.querySelectorAll('[data-week-shift]').forEach(button=>button.addEventListener('click',()=>{
+    topPicksWeekOffset+=Number(button.dataset.weekShift); renderTopPicks();
+  }));
 }
 function dateOffsetKey(offset) {
   const parts = accraDateKey(new Date()).split('-').map(Number);
@@ -156,6 +229,7 @@ async function loadDailyResults() {
 async function loadHistoryData() {
   try { const response = await fetch('./data/history.json', {cache:'no-store'}); if (!response.ok) throw new Error('Unavailable'); historyData = await response.json(); }
   catch (_) { historyLoadError = true; }
+  renderTopPicks();
   if (activeView === 'predictions' && selectedDay !== 'tomorrow') renderFeed();
 }
 function renderFeed() {
@@ -272,6 +346,7 @@ document.querySelectorAll('.tab').forEach(button => {
     button.classList.add('active');
     button.setAttribute('aria-selected', 'true');
     selectedDay = button.dataset.day;
+    renderTopPicks();
     renderFeed();
   });
 });
