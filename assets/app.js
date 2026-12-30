@@ -230,6 +230,7 @@ async function loadDailyResults() {
 async function loadHistoryData() {
   try { const response = await fetch('./data/history.json', {cache:'no-store'}); if (!response.ok) throw new Error('Unavailable'); historyData = await response.json(); }
   catch (_) { historyLoadError = true; }
+  renderTopPicks();
   if (activeView === 'predictions' && selectedDay !== 'tomorrow') renderFeed();
 }
 function renderFeed() {
