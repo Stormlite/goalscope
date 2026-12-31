@@ -39,9 +39,9 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Validate browser JavaScript
-        run: node --check assets/app.js && node --check sw.js
+        run: node --check assets/attacking-pressure.js && node --check assets/app.js && node --check sw.js
       - name: Test service worker
-        run: node --test tests/sw.test.js
+        run: node --test tests/sw.test.js tests/attacking-pressure.test.js
       - name: Fetch fixtures for today and the next two days
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
