@@ -105,7 +105,7 @@ class AttackingPressureProviderTests(unittest.TestCase):
     def test_skips_api_football_primary_provider_to_protect_quota(self):
         request_fn = Mock()
         data = {"provider": "API-Football", "fixtures": [self.feed_fixture]}
-        updated, _ = collect(data, {"fixtures": {}}, "test-key", self.now, request_fn)
+        updated, _ = collect(data, {"fixtures": {}}, "test-key", self.now, request_fn, lambda _: None)
         request_fn.assert_not_called()
         self.assertEqual(updated["attacking_pressure_collection"]["status"], "skipped")
         self.assertEqual(updated["attacking_pressure_collection"]["reason"],
@@ -114,7 +114,7 @@ class AttackingPressureProviderTests(unittest.TestCase):
     def test_skips_without_key(self):
         request_fn = Mock()
         data = {"provider": "football-data.org", "fixtures": [self.feed_fixture]}
-        updated, _ = collect(data, {"fixtures": {}}, "", self.now, request_fn)
+        updated, _ = collect(data, {"fixtures": {}}, "", self.now, request_fn, lambda _: None)
         request_fn.assert_not_called()
         self.assertEqual(updated["attacking_pressure_collection"]["reason"],
                          "api_football_key_not_configured")
@@ -142,7 +142,7 @@ class AttackingPressureProviderTests(unittest.TestCase):
             calls.append(params)
             return (provider, "98") if len(calls) == 1 else (provider[:20], "97")
         data = {"provider": "football-data.org", "fixtures": fixtures}
-        updated, archive = collect(data, {"fixtures": {}}, "test-key", self.now, request_fn)
+        updated, archive = collect(data, {"fixtures": {}}, "test-key", self.now, request_fn, lambda _: None)
         self.assertEqual(len(calls), 2)
         self.assertEqual(len(calls[1]["ids"].split("-")), 20)
         self.assertEqual(len(archive["fixtures"]), 20)
