@@ -1,5 +1,5 @@
-const CACHE_NAME = 'goalscope-shell-v7';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/styles.css', './assets/app.js', './assets/icon-180.png'];
+const CACHE_NAME = 'goalscope-shell-v8';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/styles.css', './assets/attacking-pressure.js', './assets/app.js', './assets/icon-180.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME)

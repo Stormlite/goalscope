@@ -9,6 +9,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'assets/app.js'
+      - 'assets/attacking-pressure.js'
       - 'sw.js'
       - '.github/workflows/tests.yml'
 
@@ -32,6 +33,6 @@ jobs:
       - name: Run Python tests
         run: python -m unittest discover -s tests -v
       - name: Validate JavaScript
-        run: node --check assets/app.js && node --check sw.js
+        run: node --check assets/attacking-pressure.js && node --check assets/app.js && node --check sw.js
       - name: Test service worker
-        run: node --test tests/sw.test.js
+        run: node --test tests/sw.test.js tests/attacking-pressure.test.js

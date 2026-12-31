@@ -408,3 +408,26 @@ button,input,select{font:inherit}
 .top-picks-week-day .top-picks-list{gap:7px}
 .top-picks-week-day .top-pick-card{padding:9px}
 .top-picks-week-day .top-picks-empty{margin:0;padding:9px}
+
+
+/* Attacking pressure and shooting research */
+.attacking-pressure-panel{margin-top:18px;padding:18px;background:linear-gradient(145deg,#142238,#101a2a);border:1px solid var(--line);border-radius:14px}
+.attacking-pressure-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.attacking-pressure-heading .eyebrow{margin-bottom:3px}
+.attacking-pressure-heading h3{font:600 19px 'Space Grotesk';margin:0}
+.attacking-pressure-status{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--green);border:1px solid #376a55;border-radius:20px;padding:4px 9px}
+.attacking-pressure-table{overflow-x:auto}
+.attacking-pressure-row,.attacking-pressure-player{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(2,minmax(70px,1fr));gap:8px;align-items:center;padding:9px 7px;border-bottom:1px solid #ffffff12;font-size:12px}
+.attacking-pressure-row strong,.attacking-pressure-player strong{text-align:right;font:600 13px 'Space Grotesk'}
+.attacking-pressure-row.is-header,.attacking-pressure-player.is-header{color:var(--muted);font-size:10px}
+.attacking-pressure-row.is-header strong,.attacking-pressure-player.is-header strong{font:600 10px 'DM Sans'}
+.attacking-pressure-players{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.attacking-pressure-players summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700}
+.attacking-pressure-players summary span{color:var(--muted);font-weight:400}
+.attacking-pressure-player-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.attacking-pressure-player-groups h4{font:600 13px 'Space Grotesk';margin:0 0 6px}
+.attacking-pressure-player{grid-template-columns:minmax(90px,1.4fr) repeat(2,minmax(48px,.7fr));font-size:11px}
+.attacking-pressure-player-list .attacking-pressure-player:last-child{border-bottom:0}
+.attacking-pressure-empty,.attacking-pressure-provenance{font-size:11px;color:var(--muted);margin:10px 0 0}
+.attacking-pressure-empty{padding:12px;background:#1a2a40;border-radius:9px}
+@media(max-width:560px){.attacking-pressure-player-groups{grid-template-columns:1fr}.attacking-pressure-panel{padding:14px}.attacking-pressure-row,.attacking-pressure-player{grid-template-columns:minmax(105px,1.3fr) repeat(2,minmax(58px,.8fr));gap:5px}}
