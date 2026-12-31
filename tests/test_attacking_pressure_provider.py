@@ -94,7 +94,7 @@ class AttackingPressureProviderTests(unittest.TestCase):
             return [self.provider_fixture], "94"
         data = {"provider": "football-data.org", "fixtures": [self.feed_fixture]}
         updated, archive = collect(
-            data, {"fixtures": {}}, "test-key", self.now, request_fn
+            data, {"fixtures": {}}, "test-key", self.now, request_fn, lambda _: None
         )
         self.assertEqual(len(calls), 2)
         self.assertEqual(calls[1][1]["ids"], "9001")
