@@ -168,6 +168,8 @@ function renderDayOverview(host, offset) {
       competition: previous.competition || record.competition,
       home_team: previous.home_team || record.home_team,
       away_team: previous.away_team || record.away_team,
+      home_logo: previous.home_logo || record.home_team_logo || record.home_logo,
+      away_logo: previous.away_logo || record.away_team_logo || record.away_logo,
       home_goals: previous.home_goals ?? record.home_goals,
       away_goals: previous.away_goals ?? record.away_goals,
       predictionRecord: record
