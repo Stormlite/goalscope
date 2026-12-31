@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/update_fixtures.py'
+      - 'scripts/update_attacking_pressure.py'
       - 'scripts/reconcile_results.py'
       - 'scripts/build_history.py'
       - 'scripts/backtest_goals.py'
@@ -35,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate Python syntax
-        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/build_daily_results.py scripts/backtest_goals.py
+        run: python -m py_compile scripts/update_fixtures.py scripts/reconcile_results.py scripts/build_history.py scripts/build_daily_results.py scripts/backtest_goals.py scripts/update_attacking_pressure.py
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Validate browser JavaScript
@@ -47,6 +48,11 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/update_fixtures.py
+      - name: Collect verified attacking pressure statistics
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/update_attacking_pressure.py
       - name: Reconcile completed predictions and calculate analytics
         id: reconcile
         continue-on-error: true
@@ -84,6 +90,7 @@ jobs:
           python -c "import json; [json.loads(l) for l in open('data/model-evaluation.jsonl', encoding='utf-8') if l.strip()]"
           python -c "import json; rows=[json.loads(l) for l in open('data/model-evaluation.jsonl', encoding='utf-8') if l.strip()]; assert all(r.get('baseline_probability') is None or 0 <= r['baseline_probability'] <= 1 for r in rows)"
           python -m json.tool data/backtest.json > /dev/null
+          if [ -f data/attacking-pressure.json ]; then python -m json.tool data/attacking-pressure.json > /dev/null; fi
       - name: Commit updated fixture feed
         run: |
           if [ -z "$(git status --porcelain data/)" ]; then

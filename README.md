@@ -84,6 +84,17 @@ The current Poisson scoreline distribution now publishes experimental probabilit
 Markets that need separate event data are not generated: corners and cards require reliable event-statistics coverage. They remain withheld until a suitable no-cost provider is verified. No full-time score is used to invent a first-half, corner or card estimate.
 
 
+## Attacking pressure and player shooting research
+
+The match centre can display verified team shots, shots on target, corners, crosses and possession, plus individual player shots and shots on target. The collector is deliberately separate from the goal model: it does not change goal probabilities, qualification thresholds, Top Picks, prediction history or settlements.
+
+The scheduled collector runs only when football-data.org is the primary fixture source and `API_FOOTBALL_KEY` is configured. It maps same-day finished fixtures using exact normalized home/away names and kickoff times, then retrieves up to 20 matches in one `/fixtures?ids=` request. It makes at most two API-Football requests per refresh (one same-day fixture lookup and one batched statistics request); it does not poll live matches. When API-Football is the primary fixture/standings source, collection is skipped to protect the existing 100-request/day free-tier budget. The provider supports batching up to 20 fixture IDs per request; see its [quota optimisation guidance](https://www.api-football.com/news/post/how-to-optimize-api-sports-calls-and-quota-usage) and [API documentation](https://www.api-football.com/documentation_v3).
+
+Collected records are cached in `data/attacking-pressure.json` for 30 days and attached to matching current feed fixtures. Provider IDs, capture timestamps and source match status are retained. Exact team-name/kickoff mapping is required; uncertain matches are left unlinked. Missing values remain null/unavailable, never zero. API-Football does not provide every requested indicator consistently: dangerous attacks and final-third entries are not inferred, and crosses remain unavailable unless returned by the provider. The display therefore reports partial coverage where appropriate.
+
+The provider request runs after fixture refresh and is non-blocking. A provider or cache failure must not prevent fixture, result or settlement publication. Individual player statistics are collected from the same batched fixture response when supplied; no separate per-player requests are made. This is post-match research data, not a pre-match feature and not evidence for new corner/shot probabilities. A future model integration requires a separately versioned feature set, historical data and out-of-sample validation.
+
+
 ## Pick rule p80-lift5-v1
 
 A qualifying pick needs a probability of at least 80% and at least 5 points above that league's earlier rate for the market. The 5-point margin is a chosen starting value. Keep it fixed while collecting evidence. Over 0.5 markets are never picks. Without a league rate (API-Football fallback), nothing qualifies.
