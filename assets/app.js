@@ -980,7 +980,7 @@ function renderResearchCentre() {
       '<p class="match-centre-disclaimer">Percentages are model estimates, not guarantees or calibrated confidence scores. League baseline is the comparison rate; lift is the difference in percentage points.</p>' +
       '</section><section class="match-centre-markets"><div class="match-centre-section-heading"><h3>Market probabilities</h3><p>All available estimates, including selections that do not qualify.</p></div>' +
       '<div class="match-centre-market-legend"><span>Model probability</span><span>League baseline</span><span>Lift (pp)</span></div>' +
-      markets + '</section><details class="match-centre-evidence"><summary>Model evidence and input snapshots <span>View technical details</span></summary>' +
+      markets + '</section>' + window.GoalScopeAttackingPressure.render(item.attacking_pressure || null, item.home_team, item.away_team) + '<details class="match-centre-evidence"><summary>Model evidence and input snapshots <span>View technical details</span></summary>' +
       '<div class="research-model-grid">' + panel('Full-time goals model', fullSnapshot) +
       panel('First-half goals model', halfSnapshot) + '</div></details></div></details></article>';
   }).join('');
