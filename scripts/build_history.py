@@ -104,6 +104,8 @@ def build_history(records, settlements, generated_at=None, as_of=None):
             "competition": record.get("competition"),
             "home_team": record.get("home_team"),
             "away_team": record.get("away_team"),
+            "home_team_logo": record.get("home_team_logo") or record.get("home_logo"),
+            "away_team_logo": record.get("away_team_logo") or record.get("away_logo"),
             "model_version": record.get("model_version", "unknown"),
             "experimental": record.get("experimental", True),
             "home_expected_goals": record.get("home_expected_goals"),
