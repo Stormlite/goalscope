@@ -21,7 +21,6 @@ BASE_URL = "https://v3.football.api-sports.io"
 PREDICTIONS = Path("data/predictions.json")
 ARCHIVE = Path("data/attacking-pressure.json")
 MAX_FIXTURES_PER_BATCH = 20
-MAX_FIXTURES_PER_REFRESH = 20
 MIN_REQUEST_INTERVAL = 6.5
 RETENTION_DAYS = 30
 TEAM_SUFFIXES = {"fc", "afc", "cf", "sc", "club", "football", "women", "wfc"}
@@ -303,7 +302,7 @@ def collect(data, archive, api_key, now=None, request_fn=None, sleep_fn=None):
             return data, archive
 
         # The provider supports up to 20 fixture IDs in one batched lookup.
-        chosen_ids = list(mapped.keys())[:MAX_FIXTURES_PER_REFRESH]
+        chosen_ids = list(mapped.keys())[:MAX_FIXTURES_PER_BATCH]
         provider_ids = [
             str((mapped[key].get("fixture") or {}).get("id"))
             for key in chosen_ids
