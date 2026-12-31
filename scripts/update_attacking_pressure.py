@@ -224,7 +224,7 @@ def extract_pressure_record(feed_fixture, provider_item, captured_at):
     all_values_present = all(
         teams[side][key] is not None
         for side in ("home", "away")
-        for key in ("shots_total", "shots_on_target", "corners", "possession_pct")
+        for key in ("shots_total", "shots_on_target", "corners", "crosses", "possession_pct", "dangerous_attacks", "final_third_entries")
     )
     return {
         "schema_version": "goalscope-attacking-pressure-v1",
@@ -277,12 +277,12 @@ def collect(data, archive, api_key, now=None, request_fn=None):
         return data, archive
 
     today = now.date()
-    eligible = [
-        fixture for fixture in data.get("fixtures") or []
-        if is_finished(fixture)
-        and (parse_datetime(fixture.get("kickoff_utc")) or now).date() == today
-        and str(fixture.get("id")) not in archive["fixtures"]
-    ]
+    eligible = []
+    for fixture in data.get("fixtures") or []:
+        kickoff = parse_datetime(fixture.get("kickoff_utc"))
+        if (is_finished(fixture) and kickoff and kickoff.date() == today
+                and str(fixture.get("id")) not in archive["fixtures"]):
+            eligible.append(fixture)
     if not eligible:
         metadata["reason"] = "no_uncollected_finished_fixtures_today"
         attach_archive(data, archive)
