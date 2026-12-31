@@ -34,9 +34,9 @@ jobs:
       - name: Run Python regression tests
         run: python -m unittest discover -s tests -v
       - name: Validate JavaScript and service worker
-        run: node --check assets/app.js && node --check sw.js
+        run: node --check assets/attacking-pressure.js && node --check assets/app.js && node --check sw.js
       - name: Run service-worker tests
-        run: node --test tests/sw.test.js
+        run: node --test tests/sw.test.js tests/attacking-pressure.test.js
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - name: Assemble site artifact
