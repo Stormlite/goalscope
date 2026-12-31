@@ -253,9 +253,10 @@ def attach_archive(data, archive):
         if record:
             fixture["attacking_pressure"] = record
 
-def collect(data, archive, api_key, now=None, request_fn=None):
+def collect(data, archive, api_key, now=None, request_fn=None, sleep_fn=None):
     now = now or utc_now()
     request_fn = request_fn or api_get
+    sleep_fn = sleep_fn or time.sleep
     archive.setdefault("schema_version", "goalscope-attacking-pressure-archive-v1")
     archive.setdefault("fixtures", {})
     trim_archive(archive, now)
@@ -307,7 +308,7 @@ def collect(data, archive, api_key, now=None, request_fn=None):
             str((mapped[key].get("fixture") or {}).get("id"))
             for key in chosen_ids
         ]
-        time.sleep(MIN_REQUEST_INTERVAL)
+        sleep_fn(MIN_REQUEST_INTERVAL)
         stats_items, remaining = request_fn(api_key, "fixtures", {
             "ids": "-".join(provider_ids)
         })
