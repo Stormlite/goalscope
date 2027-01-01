@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T18:48:40+00:00",
+  "generated_at": "2027-01-01T03:50:53+00:00",
   "method": "90-minute outcomes; Brier/log loss use probabilities from 0 to 1; all archived estimates included in calibration.",
-  "history_records": 207,
+  "history_records": 243,
   "settled_fixtures": 32,
-  "pending_fixtures": 35,
+  "pending_fixtures": 53,
   "void_fixtures": 0,
   "selection_rule": "p80-lift5-v1",
   "models": {
